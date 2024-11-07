@@ -1,0 +1,115 @@
+import { ServerStackIcon } from "@heroicons/react/24/solid";
+import Landing from "./pages/Landing/Landing";
+import Pricing from "./pages/Landing/Pricing";
+import Contactus from "./pages/Landing/Contactus";
+import VendorLayout from "./layouts/vendorLayout";
+import Dashboard from "./pages/Vendor/Dashboard";
+import TryNow from "./pages/Landing/TryNow";
+import ManageCustomer from "./pages/Vendor/ManageCustomer";
+import { loadStripe } from "@stripe/stripe-js";
+
+import { Elements } from "@stripe/react-stripe-js";
+import SignUp from "./widgets/Auth/SignUp";
+import UserReports from "./pages/Vendor/UserReports";
+import SignIn from "./widgets/Auth/SignIn";
+const stripePromise = loadStripe(
+  "pk_test_51OOwdlSE17r0QKkUg0Z5G0t6hMhxFhbDIL1ALHzJ53HvmS7Vdlbbw9r18CQOjzoKylH5QJ6jufRfbirbYqxz2yWg00uR1PE7gV"
+);
+const icon = {
+  className: "w-5 h-5 text-inherit",
+};
+
+const routes = [
+  {
+    title: "landing",
+    layout: "landing",
+    pages: [
+      {
+        icon: <ServerStackIcon {...icon} />,
+        name: "landing",
+        path: "/",
+        element: (
+          <>
+            <Landing />
+          </>
+        ),
+      },
+      {
+        icon: <ServerStackIcon {...icon} />,
+        name: "Pricing",
+        path: "/pricing",
+        element: (
+          <Elements stripe={stripePromise}>
+            <Pricing />
+          </Elements>
+        ),
+      },
+      {
+        icon: <ServerStackIcon {...icon} />,
+        name: "Contactus",
+        path: "/contactus",
+        element: (
+          <>
+            <Contactus />
+          </>
+        ),
+      },
+      {
+        icon: <ServerStackIcon {...icon} />,
+        name: "Contactus",
+        path: "/try",
+        element: (
+          <>
+            <TryNow />
+          </>
+        ),
+      },
+    ],
+  },
+
+  {
+    title: "Vendor",
+    layout: "Vendor",
+    pages: [
+      {
+        icon: <ServerStackIcon {...icon} />,
+        name: "Dashboard",
+        path: "/",
+        element: <Dashboard />,
+      },
+      {
+        icon: <ServerStackIcon {...icon} />,
+        name: "Vendor",
+        path: "/manage-customer",
+        element: <ManageCustomer />,
+      },
+      {
+        icon: <ServerStackIcon {...icon} />,
+        name: "report",
+        path: "/report/user-report",
+        element: <UserReports />,
+      },
+    ],
+  },
+  {
+    title: "Auth Pages",
+    layout: "auth",
+    pages: [
+      {
+        icon: <ServerStackIcon {...icon} />,
+        name: "Sign In",
+        path: "/sign-in/:name",
+        element: <SignIn />,
+      },
+      {
+        icon: <ServerStackIcon {...icon} />,
+        name: "Sign Up",
+        path: "/sign-up",
+        element: <SignUp />,
+      },
+    ],
+  },
+
+];
+
+export default routes;

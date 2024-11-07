@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: Hind;
+}
+/* :root {
+  overflow: hidden !important;
+} */
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #0f664c;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #014933;
+}
+
+.bg-image {
+  background-image: url("../src/assets/landingbg.png");
+}
+
+.bg-pricing-image {
+  background-image: url("../src/assets/pricingbg.png");
+}
+
+.text-greem-c {
+  color: #014933;
+}
+.bg-greem-c {
+  background: #014933;
+}
+
+.custom-gradient-text {
+  background-clip: text;
+  -webkit-background-clip: text; /* For Safari */
+  color: transparent;
+  background-image: linear-gradient(to right, #0a56ba, #ff8f3f);
+}
+.custom-gradient-background {
+  background-image: linear-gradient(to right, #0a56ba, #ff8f3f);
+}
+.text-grey-c {
+  color: #4f4f4f;
+}
+
+.text-gradient {
+  font: 100px sans-serif;
+  font-weight: bold;
+  background: -webkit-linear-gradient(top right, #0a56ba, #ff8f3f);
+  -webkit-background-clip: text;
+  -webkit-text-stroke: 4px transparent;
+  color: white; /* same as background */
+}
+
+.plan-gradient {
+  font: 72px sans-serif;
+  font-weight: bold;
+  background: -webkit-linear-gradient(top right, #0a56ba, #ff8f3f);
+  -webkit-background-clip: text;
+  -webkit-text-stroke: 4px transparent;
+  color: white; /* same as background */
+}
+.plan-white {
+  font: 72px sans-serif;
+  font-weight: bold;
+  background: -webkit-linear-gradient(top right, #fff, #fff);
+  -webkit-background-clip: text;
+  -webkit-text-stroke: 4px transparent;
+  color: #014933; /* same as background */
+}
+
+.show-active {
+  padding: 4px;
+  border-bottom: 1px solid;
+}
+
+.bg-login {
+  background-color: #082a20;
+  background-image: url("../src/assets/login_bg.png");
+  box-sizing: border-box;
+}
+
+.error {
+  color: rgb(214, 90, 90);
+}
+
+/* payment form css  */
+.card-element {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.loader {
+  position: fixed;
+  z-index: 999;
+  height: 2em;
+  width: 2em;
+  overflow: show;
+  margin: auto;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  
+}
+
+.loader:before {
+  content: "";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(rgba(20, 20, 20, 0.8), rgba(126, 123, 123, 0.8));
+
+  background: -webkit-radial-gradient(
+    rgba(124, 122, 122, 0.8),
+    rgba(0, 0, 0, 0.8)
+  );
+}
+
+.loader svg polyline {
+  stroke: #0f664c !important; /* Enforce the color */
+}

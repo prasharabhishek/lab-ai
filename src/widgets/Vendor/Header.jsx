@@ -1,0 +1,114 @@
+/// Header.jsx
+import React, { useState } from "react";
+import profile from "../../assets/profile.png";
+import { useLocation, useParams } from "react-router-dom";
+import routes from "../../Routes";
+const Header = ({ toggleSidebar }) => {
+  const location = useLocation();
+  const [open, setOpen] = useState(false);
+
+  const handleOpenProfile = () => {
+    setOpen(!open);
+  };
+  console.log(location, "location")
+
+
+  return (
+    <header className="bg-[#FFFFFF] text-greem-c p-4 flex justify-between items-center">
+      <div>
+        <h1 className="text-xl capitalize">{location.pathname.replace("/vendor","") ? location.pathname.replace("/vendor/",""):"dashboard"}</h1>
+      </div>
+      <div>
+        <div className="relative">
+          <button
+            type="button"
+            className="inline-flex items-center gap-x-1 text-sm font-semibold leading-6 text-gray-900"
+            aria-expanded="false"
+            onClick={handleOpenProfile}
+          >
+            <img src={profile} alt="" classNameName="px-3" />
+            <span>sanjeev</span>
+            <svg
+              className="h-5 w-5"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              aria-hidden="true"
+              data-slot="icon"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </button>
+        </div>
+        <div
+          className={
+            open
+              ? "absolute w-2/2  z-10 mt-5 flex -translate-x-5 "
+              : "hidden absolute w-2/2  z-10 mt-5 flex -translate-x-5"
+          }
+        >
+          <div className=" flex-auto overflow-hidden rounded-xl bg-white text-sm leading-6 shadow-lg ring-1 ring-gray-900/5">
+            <div className="p-4">
+              <div className="group w-100 relative flex gap-x-6 items-center rounded-lg p-4 hover:bg-gray-50">
+                <div className="mt-1 flex flex-none items-center justify-center rounded-lg bg-gray-50 group-hover:bg-white">
+                  <svg
+                    className="h-6 w-6 text-gray-600 group-hover:text-indigo-600"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                    aria-hidden="true"
+                    data-slot="icon"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h2 className="font-semibold text-gray-900 ">
+                    Profile
+                    <span className="absolute inset-0"></span>
+                  </h2>
+                </div>
+              </div>{" "}
+              <div className="group w-100 relative flex gap-x-6 items-center rounded-lg p-4 hover:bg-gray-50">
+                <div className="mt-1 flex flex-none items-center justify-center rounded-lg bg-gray-50 group-hover:bg-white">
+                  <svg
+                    className="h-6 w-6 text-gray-600 group-hover:text-indigo-600"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                    aria-hidden="true"
+                    data-slot="icon"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h2 className="font-semibold text-gray-900 pr-5">
+                    Logout
+                    <span className="absolute inset-0"></span>
+                  </h2>
+                </div>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 divide-x divide-gray-900/5 bg-gray-50"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+};
+
+export default Header;
