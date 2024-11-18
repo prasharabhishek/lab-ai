@@ -1,10 +1,11 @@
 /// Header.jsx
 import React, { useState } from "react";
 import profile from "../../assets/profile.png";
-import { useLocation, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import routes from "../../Routes";
 const Header = ({ toggleSidebar }) => {
   const location = useLocation();
+  const navigate =  useNavigate()
   const [open, setOpen] = useState(false);
 
   const handleOpenProfile = () => {
@@ -12,6 +13,9 @@ const Header = ({ toggleSidebar }) => {
   };
   console.log(location, "location")
 
+  const handlLogout  =  () =>{
+    navigate("/auth/sign-in/mehak")
+  }
 
   return (
     <header className="bg-[#FFFFFF] text-greem-c p-4 flex justify-between items-center">
@@ -95,7 +99,7 @@ const Header = ({ toggleSidebar }) => {
                     />
                   </svg>
                 </div>
-                <div>
+                <div onClick={() => {handlLogout()}}>
                   <h2 className="font-semibold text-gray-900 pr-5">
                     Logout
                     <span className="absolute inset-0"></span>

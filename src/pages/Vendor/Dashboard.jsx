@@ -60,7 +60,7 @@ const Dashboard = () => {
     name: "",
     email: "",
   });
-  console.log("alkdlskdlkasd", values)
+  console.log("alkdlskdlkasd", values);
   const [errors, setErrors] = useState({
     name: "",
     email: "",
@@ -100,9 +100,8 @@ const Dashboard = () => {
 
   useEffect(() => {
     if (submit) {
-      console.log(errors, "errors")
+      console.log(errors, "errors");
       if (Object.keys(errors).length == 0) {
-    
         dispatch(loginAsync(formData));
       }
       setSubmit(false);
@@ -206,47 +205,56 @@ const Dashboard = () => {
         <h5 className="text-3xl font-semibold text-greem-c ">Screen Damage</h5>
       </div>
 
-      <div className="grid grid-cols-2 mt-4 border-b pb-5  ">
-        <div className="ps-2">
-          <h5 className="text-xl text-greem-c pb-1">
+      <div className="grid grid-cols-1 xl:grid-cols-2 mt-4 border-b pb-5 gap-4">
+        <div className="px-2">
+          <h5 className="text-lg md:text-xl text-greem-c pb-1">
             Subscription Plan Management
           </h5>
-          <div className="bg-greem-c text-white p-5 w-full rounded-lg">
-            <div className="flex justify-between items-center">
-              <div className="flex items-center gap-5">
+          <div className="bg-greem-c text-white p-4 md:p-5 w-full rounded-lg">
+            <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+              <div className="flex items-center gap-4 md:gap-5">
                 {pricingIcon}
                 <div>
-                  <h5 className="text-white font-medium text-2xl">Starter</h5>
-                  <p className="text-[#109C73]">36 days Renaming</p>
+                  <h5 className="text-white font-medium text-xl md:text-2xl">
+                    Starter
+                  </h5>
+                  <p className="text-[#109C73] text-sm md:text-base">
+                    36 days Remaining
+                  </p>
                 </div>
               </div>
               <div>
-                <h5 className="text-white font-bold text-4xl">
+                <h5 className="text-white font-bold text-3xl md:text-4xl">
                   $20{" "}
-                  <span className="text-lg text-[#109C73] "> per month</span>
+                  <span className="text-lg md:text-base text-[#109C73]">
+                    {" "}
+                    per month
+                  </span>
                 </h5>
               </div>
             </div>
-            <button className="custom-gradient-background font-medium text-white px-6 py-2 rounded-lg   mt-4  group-hover:bg-white group-hover:text-white">
+            <button className="custom-gradient-background font-medium text-white px-4 md:px-6 py-2 rounded-lg mt-4 md:mt-6 group-hover:bg-white group-hover:text-white">
               Upgrade Subscription
             </button>
           </div>
         </div>
-        <div className="ps-2">
-          <h5 className="text-xl text-greem-c pb-1">AI Model Performance</h5>
-          <div className="bg-[#DFEAE6] text-greem-c p-5 w-full rounded-lg grid grid-cols-2 gap-5">
+        <div className="px-2">
+          <h5 className="text-lg md:text-xl text-greem-c pb-1">
+            AI Model Performance
+          </h5>
+          <div className="bg-[#DFEAE6] text-greem-c p-4 md:p-5 w-full rounded-lg grid grid-cols-1 md:grid-cols-1 xl:grid-cols-2 gap-4">
             <div className="bg-white rounded-md shadow-md p-3">
               <h5 className="text-black font-medium text-md mt-2 ms-2">
                 Accuracy
               </h5>
-              <div className="flex justify-around items-center">
-                <div>
+              <div className="flex flex-col md:flex-row justify-around items-center">
+                <div className="text-center md:text-left">
                   <h5 className="font-bold text-xl text-[#109C73]">10+</h5>
                   <p>Complete</p>
                 </div>
                 <div>
                   <LineChart
-                    width={200}
+                    width={150}
                     height={100}
                     data={data}
                     margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
@@ -266,14 +274,14 @@ const Dashboard = () => {
               <h5 className="text-black font-medium text-md mt-2 ms-2">
                 False Positives/ Negatives
               </h5>
-              <div className="flex justify-around items-center">
-                <div>
+              <div className="flex flex-col md:flex-row justify-around items-center">
+                <div className="text-center md:text-left">
                   <h5 className="font-bold text-xl text-[#109C73]">10+</h5>
                   <p>Complete</p>
                 </div>
                 <div>
                   <LineChart
-                    width={200}
+                    width={150}
                     height={100}
                     data={data}
                     margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
@@ -293,7 +301,7 @@ const Dashboard = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 mt-4 border-b pb-5  ">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4 border-b pb-5">
         <div className="ps-2">
           <div className="flex justify-between items-center mb-4">
             <h5 className="text-greem-c font-semibold text-xl mb-3">
@@ -309,33 +317,32 @@ const Dashboard = () => {
               <option value="Monthly">Monthly</option>
             </select>
           </div>
-          <LineChart
-            width={750}
-            height={300}
-            data={data}
-            margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
-          >
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="name" />
-            <YAxis />
-            <Tooltip
-              contentStyle={{ backgroundColor: "#6C7A89", color: "white" }}
-              labelStyle={{ color: "white" }}
-              cursor={false} // Optional: Disable the dotted hover line
-              formatter={(value) => [`${value}`, ""]} // Show just the value in tooltip
-            />
-
-            <Line
-              type="monotone"
-              dataKey="uv"
-              stroke="#109C73"
-              strokeWidth={2}
-              // dot={{ r: 6 }}
-            />
-          </LineChart>
+          <div className="w-full">
+            <ResponsiveContainer width="100%" height={300}>
+              <LineChart
+                data={data}
+                margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
+              >
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="name" />
+                <YAxis />
+                <Tooltip
+                  contentStyle={{ backgroundColor: "#109C73", color: "white" }}
+                  labelStyle={{ color: "white" }}
+                />
+                <Line
+                  type="monotone"
+                  dataKey="uv"
+                  stroke="#109C73"
+                  strokeWidth={2}
+                />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
         </div>
+
         <div className="ps-2">
-          <div className="flex justify-between items-center mb-4 px-10">
+          <div className="flex justify-between items-center mb-4">
             <h5 className="text-greem-c font-semibold text-xl mb-3">
               API Performance
             </h5>
@@ -349,36 +356,40 @@ const Dashboard = () => {
               <option value="Monthly">Monthly</option>
             </select>
           </div>
-          <LineChart
-            width={750}
-            height={300}
-            data={data}
-            margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
-          >
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="name" />
-            <YAxis />
-            <Tooltip
-              contentStyle={{ backgroundColor: "#109C73", color: "white" }}
-              labelStyle={{ color: "white" }}
-            />
-            <Line
-              type="monotone"
-              dataKey="uv"
-              stroke="#109C73"
-              strokeWidth={2}
-              // dot={{ r: 6 }}
-            />
-          </LineChart>
+          <div className="w-full">
+            <ResponsiveContainer width="100%" height={300}>
+              {" "}
+              {/* Use ResponsiveContainer */}
+              <LineChart
+                data={data}
+                margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
+              >
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="name" />
+                <YAxis />
+                <Tooltip
+                  contentStyle={{ backgroundColor: "#109C73", color: "white" }}
+                  labelStyle={{ color: "white" }}
+                />
+                <Line
+                  type="monotone"
+                  dataKey="uv"
+                  stroke="#109C73"
+                  strokeWidth={2}
+                />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
         </div>
       </div>
+
       <div className="ps-2 mt-2">
-        <h5 className="text-xl text-greem-c pb-1">Summary Metricst</h5>
-        <div className="grid grid-cols-4 mt-4 border-b pb-5  ">
-          <div className="ps-2 mr-3 border">
-            <div className=" text-white py-6 w-full rounded-lg">
-              <div className="flex justify-between items-center px-10">
-                <div className="flex items-center gap-5">
+        <h5 className="text-xl text-greem-c pb-1">Summary Metrics</h5>
+        <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-4 border-b pb-5">
+          <div className="ps-2 mr-3 border rounded-lg">
+            <div className="bg-white py-6 w-full rounded-lg">
+              <div className="flex justify-between items-center px-5">
+                <div className="flex items-center gap-3">
                   {TotalDiagnosticsPerformed}
                   <div>
                     <h5 className="text-[#2C2C2C] font-medium text-md">
@@ -393,10 +404,10 @@ const Dashboard = () => {
             </div>
           </div>
 
-          <div className="ps-2 mr-3  border">
-            <div className=" text-white py-6 w-full rounded-lg">
-              <div className="flex justify-between items-center px-10">
-                <div className="flex items-center gap-5">
+          <div className="ps-2 mr-3 border rounded-lg">
+            <div className="bg-white py-6 w-full rounded-lg">
+              <div className="flex justify-between items-center px-5">
+                <div className="flex items-center gap-3">
                   {TotalUserIcon}
                   <div>
                     <h5 className="text-[#2C2C2C] font-medium text-md">
@@ -411,10 +422,10 @@ const Dashboard = () => {
             </div>
           </div>
 
-          <div className="ps-2 mr-3  border">
-            <div className=" text-white py-6 w-full rounded-lg">
-              <div className="flex justify-between items-center px-10">
-                <div className="flex items-center gap-5">
+          <div className="ps-2 mr-3 border rounded-lg">
+            <div className="bg-white py-6 w-full rounded-lg">
+              <div className="flex justify-between items-center px-5">
+                <div className="flex items-center gap-3">
                   {ActiveUserIcon}
                   <div>
                     <h5 className="text-[#2C2C2C] font-medium text-md">
@@ -429,10 +440,10 @@ const Dashboard = () => {
             </div>
           </div>
 
-          <div className="ps-2 mr-3  border">
-            <div className=" text-white py-6 w-full rounded-lg">
-              <div className="flex justify-between items-center px-10">
-                <div className="flex items-center gap-5">
+          <div className="ps-2 mr-3 border rounded-lg">
+            <div className="bg-white py-6 w-full rounded-lg">
+              <div className="flex justify-between items-center px-5">
+                <div className="flex items-center gap-3">
                   {totalDevices}
                   <div>
                     <h5 className="text-[#2C2C2C] font-medium text-md">
@@ -451,7 +462,7 @@ const Dashboard = () => {
 
       <div className="ps-2 mt-2">
         <h5 className="text-xl text-greem-c pb-1">Device Breakdown</h5>
-        <div className="grid grid-cols-5 mt-4 border-b pb-5  ">
+        <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-3 xl:grid-cols-5 mt-4 border-b pb-5  ">
           <div className="ps-2 mr-3 border-r-2">
             <div className=" text-white py-6 w-full rounded-lg">
               <div className="flex justify-between items-center px-2">
