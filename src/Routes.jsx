@@ -12,6 +12,8 @@ import { Elements } from "@stripe/react-stripe-js";
 import SignUp from "./widgets/Auth/SignUp";
 import UserReports from "./pages/Vendor/UserReports";
 import SignIn from "./widgets/Auth/SignIn";
+import UserSubscription from "./pages/Vendor/UserSubscription";
+import UserApiKeys from "./pages/Vendor/UserApiKeys";
 const stripePromise = loadStripe(
   "pk_test_51OOwdlSE17r0QKkUg0Z5G0t6hMhxFhbDIL1ALHzJ53HvmS7Vdlbbw9r18CQOjzoKylH5QJ6jufRfbirbYqxz2yWg00uR1PE7gV"
 );
@@ -86,8 +88,14 @@ const routes = [
       {
         icon: <ServerStackIcon {...icon} />,
         name: "report",
-        path: "/report/user-report",
-        element: <UserReports />,
+        path: "/report/subscription",
+        element: <UserSubscription />,
+      },
+      {
+        icon: <ServerStackIcon {...icon} />,
+        name: "report",
+        path: "/report/api",
+        element: <UserApiKeys />,
       },
     ],
   },
@@ -109,7 +117,6 @@ const routes = [
       },
     ],
   },
-
 ];
 
 export default routes;

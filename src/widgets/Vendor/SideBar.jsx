@@ -22,7 +22,7 @@ const Sidebar = () => {
       path: "/vendor/manage-customer",
       icon: manageCustomerIcon,
     },
-    { label: "Report", path: "/vendor/report/user-report", icon: reportIcon },
+    { label: "Report", path: "/vendor/report/subscription", icon: reportIcon },
   ];
 
   useEffect(() => {
@@ -151,15 +151,15 @@ const Sidebar = () => {
             <div>
               {isReportOpen && (
                 <div className="ml-6 mt-2 space-y-2 text-gray-700">
-                  <button
+                  {/* <button
                     className="flex items-center space-x-2"
                     onClick={() =>
-                      handleReportNavigate("/vendor/report/user-report")
+                      handleReportNavigate("/vendor/report/subscription")
                     }
                   >
                     <span className="text-xs text-gray-400">•</span>
                     <span>User Report</span>
-                  </button>
+                  </button> */}
                   <button
                     className="flex items-center space-x-2"
                     onClick={() =>
@@ -171,7 +171,13 @@ const Sidebar = () => {
                   </button>
                   <button
                     className="flex items-center space-x-2"
+<<<<<<< HEAD
                     onClick={() => handleReportNavigate("/report/graph-api")}
+=======
+                    onClick={() => {
+                      handleReportNavigate("/vendor/report/api");
+                    }}
+>>>>>>> 36f5b10 (add desgin in generate key)
                   >
                     <span className="text-xs text-gray-400">•</span>
                     <span>API</span>
