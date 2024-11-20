@@ -171,13 +171,9 @@ const Sidebar = () => {
                   </button>
                   <button
                     className="flex items-center space-x-2"
-<<<<<<< HEAD
-                    onClick={() => handleReportNavigate("/report/graph-api")}
-=======
                     onClick={() => {
                       handleReportNavigate("/vendor/report/api");
                     }}
->>>>>>> 36f5b10 (add desgin in generate key)
                   >
                     <span className="text-xs text-gray-400">•</span>
                     <span>API</span>

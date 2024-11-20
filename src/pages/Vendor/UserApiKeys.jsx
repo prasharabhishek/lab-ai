@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   copyClipIcon,
   crossIcon,
@@ -6,50 +6,120 @@ import {
   userReportIcon,
 } from "../../assets/codSVG/AllSVG";
 import { Dialog } from "@material-tailwind/react";
+import { useDispatch, useSelector } from "react-redux";
+import { generateKeysAsync, getAllScretKeysAsync } from "../../features/actions/vendor";
+import moment from "moment/moment";
+import Loader from "../../components/Loader";
 
 export default function UserApiKeys() {
+  const dispatch = useDispatch();
+
+  const { getAllKeys , generateKeys, authLoading} = useSelector((state) => state.vendor);
+
   const [size, setSize] = useState(null);
   const [showSaveKey, setSaveKey] = useState(false);
+  const [getAllkeys, setgetAllkeys] = useState([]);
+  const [values, setValues] = useState({
+    name: "",
+  });
+  console.log(showSaveKey, "values");
+  const [errors, setErrors] = useState({
+    name: "",
+  });
+
+  const [submit, setSubmit] = useState(false);
+
   const handleOpen = (value) => setSize(value);
 
-  const tableData = [
-    {
-      id: "01",
-      name: "Nancy Martino",
-      secretkey: "kkjakdjaksjdkafiqjwedwedamda",
-      createdAt: "10 nov",
-      created_by: "sanjeev",
-    },
-    {
-      id: "01",
-      name: "Nancy Martino",
-      secretkey: "kkjakdjaksjdkafiqjwedwedamda",
-      createdAt: "10 nov",
-      created_by: "sanjeev",
-    },
-    {
-      id: "01",
-      name: "Nancy Martino",
-      secretkey: "kkjakdjaksjdkafiqjwedwedamda",
-      createdAt: "10 nov",
-      created_by: "sanjeev",
-    },
-  ];
-
-  const [apiKey, setapiKey] = useState("https://example.com");
+  const [apiKey, setapiKey] = useState();
 
   const copyToClipboard = () => {
-    navigator.clipboard.writeText(url).then(
-      () => {
-        // alert("URL copied to clipboard!");
+    navigator.clipboard.writeText(apiKey).then(
+      (resp) => {
+        console.log(resp, "resp")
+        alert("URL copied to clipboard!");
       },
       (err) => {
         console.error("Failed to copy: ", err);
       }
     );
   };
+
+  useEffect(() => {
+    let config = {
+      headers: {
+        token: localStorage.getItem("token"),
+      },
+    };
+
+    dispatch(getAllScretKeysAsync(config));
+  }, []);
+
+  useEffect(() => {
+    if (getAllKeys?.data?.length > 0) {
+      setgetAllkeys(getAllKeys?.data);
+    }
+  }, [getAllKeys]);
+
+  const inputHandler = (fieldName) => {
+    return (e) => {
+      setValues({ ...values, [fieldName]: e.target.value });
+    };
+  };
+
+  const validateForm = () => {
+    const newErrors = {};
+
+    if (!values.name) {
+      newErrors.name = "Name is required";
+    }
+    return newErrors;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setErrors(validateForm(values));
+    setSubmit(true);
+  };
+
+  useEffect(() => {
+    if (submit) {
+      if (Object.keys(errors).length == 0) {
+        let formData = new FormData(); // Resetting the formData
+        console.log(values, "valuessadas");
+        Object.keys(values).forEach((key) => {
+          formData.append(key, values[key]);
+        });
+        let config = {
+          headers: {
+            token: localStorage.getItem("token"),
+            'Content-Type' :'application/json'
+          },
+        };
+    
+        dispatch(generateKeysAsync({formData, config}));
+      }
+      setSubmit(false);
+    }
+  }, [submit]);
+
+  useEffect(()=>{
+    if(generateKeys?.data)
+      {
+        setSaveKey(true)
+        setapiKey(generateKeys?.data?.secret_key)
+        let config = {
+          headers: {
+            token: localStorage.getItem("token"),
+          },
+        };
+    
+        dispatch(getAllScretKeysAsync(config));
+      }
+  },[generateKeys])
   return (
     <div className="bg-white rounded-md p-2">
+      {/* {authLoading ? (<Loader /> )  : ''} */}
       <div className="flex items-center justify-between  gap-5 border-b pb-3 mx-2">
         <div className="flex items-center">
           <div className="bg-[#F2FFFB] py-4 rounded-full w-[4rem] flex justify-center">
@@ -84,30 +154,29 @@ export default function UserApiKeys() {
               </tr>
             </thead>
             <tbody>
-              {tableData.map((user, index) => (
-                <tr key={index} className="border-b">
-                  <td className="px-4 py-2">{user.id}</td>
-                  <td className="px-4 py-2">{user.name}</td>
+              {getAllkeys?.length > 0 &&
+                getAllkeys.map((user, index) => (
+                  <tr key={index} className="border-b">
+                    <td className="px-4 py-2">{index + 1}</td>
+                    <td className="px-4 py-2">{user.name}</td>
 
-                  <td className="px-4 py-2 flex items-center">
-                    {/* <img
-                      src={companyOneplue}
-                      alt="OnePlus"
-                      className="h-6 mr-2"
-                    /> */}
-                    {user.secretkey.slice(0, 5)}....{user.secretkey.slice(-5)}
-                  </td>
-                  <td className="px-4 py-2">{user.createdAt}</td>
-                  <td className="px-4 py-2">{user.created_by}</td>
+                    <td className="px-4 py-2 flex items-center">
+                      {user.secret_key.slice(0, 5)}....
+                      {user.secret_key.slice(-5)}
+                    </td>
+                    <td className="px-4 py-2">
+                      {moment(user.created_date).format("DD MMM, yy")}
+                    </td>
+                    <td className="px-4 py-2">{user.created_by_user}</td>
 
-                  <td
-                    className="cursor-pointer"
-                    onClick={() => handleOpen("md")}
-                  >
-                    {editIcon}
-                  </td>
-                </tr>
-              ))}
+                    <td
+                      className="cursor-pointer"
+                      onClick={() => handleOpen("md")}
+                    >
+                      {editIcon}
+                    </td>
+                  </tr>
+                ))}
             </tbody>
           </table>
         </div>
@@ -154,15 +223,24 @@ export default function UserApiKeys() {
                     id="Name"
                     class="ps-3 peer text-base font-normal text-[#3F3F3F] border bg-transparent placeholder-transparent  focus:outline-none h-[4rem] w-full "
                     placeholder="John"
+                    value={values.name}
+                    error={errors.name}
+                    onChange={inputHandler("name")}
                   />
 
                   <span class="pointer-events-none  absolute start-2.5 top-0 -translate-y-1/2  p-0.5 text-xs text-yellow peer-focus:text-[#3E3E3E] transition-all peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-sm peer-focus:top-3 peer-focus:text-xs">
                     Name
                   </span>
                 </label>
+                {errors.name ? (
+                  <span className="error">{errors.name}</span>
+                ) : null}
               </div>
               <div className="flex justify-start">
-                <button className="paymentFormBtn custom-gradient-background font-bold text-white px-6 py-4 rounded-lg mt-4">
+                <button
+                  onClick={handleSubmit}
+                  className="paymentFormBtn custom-gradient-background font-bold text-white px-6 py-4 rounded-lg mt-4"
+                >
                   Submit
                 </button>
               </div>
@@ -190,7 +268,7 @@ export default function UserApiKeys() {
               </h5>
               <div className="grid grid-cols relative text-left mt-6">
                 <input
-                  id="url"
+                  id="apiKey"
                   type="text"
                   value={apiKey}
                   readOnly
@@ -205,7 +283,7 @@ export default function UserApiKeys() {
                   {copyClipIcon}
                 </button>
               </div>
-              <div className="flex justify-end">
+              <div className="flex justify-end"  onClick={() => handleOpen(null)}>
                 <button className="paymentFormBtn custom-gradient-background font-bold text-white px-6 py-4 rounded-lg mt-4">
                   Submit
                 </button>
@@ -213,9 +291,6 @@ export default function UserApiKeys() {
             </div>
           )}
         </Dialog>
-
-
-        
       </div>
     </div>
   );
