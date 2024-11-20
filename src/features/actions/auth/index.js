@@ -7,7 +7,8 @@ import {
   secretKey,
   getUserReports, 
   getReportedIssue, 
-  reportDeviceIssue 
+  reportDeviceIssue,
+  logout
 
 } from "../../services/auth";
 
@@ -88,6 +89,18 @@ export const reportDeviceIssueAsync = createAsyncThunk("auth/reportDeviceIssue",
   try {
     const response = await reportDeviceIssue(payload);
     return response;
+  } catch (error) {
+    throw error;
+  }
+});
+
+
+// Logout
+
+export const logoutAsync = createAsyncThunk("auth/logout", async () => {
+  try {
+    const response = await logout();
+    return response.data;
   } catch (error) {
     throw error;
   }

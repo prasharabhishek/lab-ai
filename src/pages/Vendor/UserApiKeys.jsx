@@ -13,8 +13,9 @@ import Loader from "../../components/Loader";
 
 export default function UserApiKeys() {
   const dispatch = useDispatch();
+  const [isCopied, setIsCopied] = useState(false);
 
-  const { getAllKeys , generateKeys, authLoading} = useSelector((state) => state.vendor);
+  const { getAllKeys, generateKeys, authLoading } = useSelector((state) => state.vendor);
 
   const [size, setSize] = useState(null);
   const [showSaveKey, setSaveKey] = useState(false);
@@ -33,17 +34,30 @@ export default function UserApiKeys() {
 
   const [apiKey, setapiKey] = useState();
 
+  // const copyToClipboard = () => {
+  //   navigator.clipboard.writeText(apiKey).then(
+  //     (resp) => {
+  //       console.log(resp, "resp")
+  //       alert("URL copied to clipboard!");
+  //     },
+  //     (err) => {
+  //       console.error("Failed to copy: ", err);
+  //     }
+  //   );
+  // };
   const copyToClipboard = () => {
     navigator.clipboard.writeText(apiKey).then(
-      (resp) => {
-        console.log(resp, "resp")
-        alert("URL copied to clipboard!");
+      () => {
+        setIsCopied(true);
+        setTimeout(() => setIsCopied(false), 2000); // Hide tooltip after 2 seconds
       },
       (err) => {
         console.error("Failed to copy: ", err);
       }
     );
   };
+
+
 
   useEffect(() => {
     let config = {
@@ -93,30 +107,29 @@ export default function UserApiKeys() {
         let config = {
           headers: {
             token: localStorage.getItem("token"),
-            'Content-Type' :'application/json'
+            'Content-Type': 'application/json'
           },
         };
-    
-        dispatch(generateKeysAsync({formData, config}));
+
+        dispatch(generateKeysAsync({ formData, config }));
       }
       setSubmit(false);
     }
   }, [submit]);
 
-  useEffect(()=>{
-    if(generateKeys?.data)
-      {
-        setSaveKey(true)
-        setapiKey(generateKeys?.data?.secret_key)
-        let config = {
-          headers: {
-            token: localStorage.getItem("token"),
-          },
-        };
-    
-        dispatch(getAllScretKeysAsync(config));
-      }
-  },[generateKeys])
+  useEffect(() => {
+    if (generateKeys?.data) {
+      setSaveKey(true)
+      setapiKey(generateKeys?.data?.secret_key)
+      let config = {
+        headers: {
+          token: localStorage.getItem("token"),
+        },
+      };
+
+      dispatch(getAllScretKeysAsync(config));
+    }
+  }, [generateKeys])
   return (
     <div className="bg-white rounded-md p-2">
       {/* {authLoading ? (<Loader /> )  : ''} */}
@@ -275,15 +288,28 @@ export default function UserApiKeys() {
                   className="w-full p-2 py-3 pl-3 pr-10 border rounded-md outline-none "
                   placeholder="Enter URL"
                 />
-                <button
+                {/* <button
                   type="button"
                   onClick={copyToClipboard}
                   className="absolute right-2 top-1/2 transform -translate-y-1/2 p-1 text-blue-500 hover:bg-gray-100 rounded-md"
                 >
                   {copyClipIcon}
+                </button> */}
+                <button
+                  type="button"
+                  onClick={copyToClipboard}
+                  className="absolute right-2 top-1/2 transform -translate-y-1/2 p-1 text-blue-500 hover:bg-gray-100 rounded-md"
+                >
+                  {isCopied ? (
+                    <span className="flex items-center text-green-500">
+                      ✅ Copied!
+                    </span>
+                  ) : (
+                    copyClipIcon
+                  )}
                 </button>
               </div>
-              <div className="flex justify-end"  onClick={() => handleOpen(null)}>
+              <div className="flex justify-end" onClick={() => handleOpen(null)}>
                 <button className="paymentFormBtn custom-gradient-background font-bold text-white px-6 py-4 rounded-lg mt-4">
                   Submit
                 </button>

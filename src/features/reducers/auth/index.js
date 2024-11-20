@@ -7,7 +7,8 @@ import {
   secretKeyAsync,
   fetchUserReports,
   fetchReportedIssue,
-  reportDeviceIssueAsync
+  reportDeviceIssueAsync,
+  logoutAsync
 
 } from "../../actions/auth";
 const initialState = {
@@ -121,7 +122,18 @@ export const authSlice = createSlice({
         state.error = "invalid credential";
       })
 
-
+      .addCase(logoutAsync.pending, (state) => {
+        state.isLoading = true;
+        state.error = null;
+      })
+      .addCase(logoutAsync.fulfilled, (state) => {
+        state.isLoading = false;
+        state.error = null;
+      })
+      .addCase(logoutAsync.rejected, (state, action) => {
+        state.isLoading = false;
+        state.error = action.payload;
+      })
 
 
       // Fetch user reports

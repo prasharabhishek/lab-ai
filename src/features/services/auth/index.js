@@ -54,7 +54,7 @@ export const login = (userData) => {
 export const imageUpload = (useData) => {
   return new Promise((resolve, reject) => {
     axios
-      .post(`${IMAGE_UPLOAD}predict`, useData)
+      .post(`${IMAGE_UPLOAD}prediction`, useData)
       .then((response) => {
         toast.success(response.data.message);
         resolve(response.data);
@@ -160,4 +160,15 @@ export const reportDeviceIssue = (payload) => {
   });
 };
 
+
+// Logout user
+
+export const logout = () => {
+  return axios.get(`${API_URL}/logout`, {
+    headers: {
+      "Content-Type": "application/json",
+      'token': localStorage.getItem('token'), 
+    },
+  });
+};
 
