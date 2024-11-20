@@ -11,7 +11,7 @@ let IMAGE_UPLOAD = config.url.IMAGE_UPLOAD
 export const register = (userData) => {
   return new Promise((resolve, reject) => {
     axios
-      .post(`${API_URL}/register`, userData)
+      .post(`${API_URL}register`, userData)
       .then((response) => {
         toast.success(response.data.message);
         resolve(response.data);
@@ -129,5 +129,35 @@ export const saveTransaction = (payload) => {
       });
   });
 }
+
+
+// Get user reports
+export const getUserReports = () => {
+  return axios.get(`${API_URL}/getUserReports`, {
+    headers: {
+      'token': localStorage.getItem('token'),
+    },
+  });
+};
+
+// Get detailed report issue
+export const getReportedIssue = (payload) => {
+  return axios.post(`${API_URL}/getReportedIssue`, payload, {
+    headers: {
+      'Content-Type': 'application/json',
+      'token': localStorage.getItem('token'),
+    },
+  });
+};
+
+// Report a device issue
+export const reportDeviceIssue = (payload) => {
+  return axios.post(`${API_URL}/report-device-issue`, payload, {
+    headers: {
+      'Content-Type': 'application/json',
+      'token': localStorage.getItem('token'),
+    },
+  });
+};
 
 

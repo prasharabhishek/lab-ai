@@ -5,6 +5,10 @@ import {
   registerAsync,
   saveTransactionAsync,
   secretKeyAsync,
+  fetchUserReports,
+  fetchReportedIssue,
+  reportDeviceIssueAsync
+
 } from "../../actions/auth";
 const initialState = {
   status: "idle",
@@ -13,7 +17,10 @@ const initialState = {
   imageresposne: {},
   stripeKey: {},
   saveTransactions: {},
-  login: {}
+  login: {},
+  tableData: [],
+  selectedReport: null,
+
 };
 
 export const authSlice = createSlice({
@@ -113,6 +120,60 @@ export const authSlice = createSlice({
         state.authLoading = false;
         state.error = "invalid credential";
       })
+
+
+
+
+      // Fetch user reports
+      .addCase(fetchUserReports.pending, (state) => {
+        state.authLoading = true;
+        state.error = null;
+      })
+      .addCase(fetchUserReports.fulfilled, (state, action) => {
+        state.authLoading = false;
+        state.tableData = action.payload.data;
+      })
+      .addCase(fetchUserReports.rejected, (state, action) => {
+        state.authLoading = false;
+        state.error = action.error.message;
+      })
+
+      // Fetch detailed report
+      .addCase(fetchReportedIssue.pending, (state) => {
+        state.authLoading = true;
+        state.error = null;
+      })
+
+
+      // In your Redux slice
+      .addCase(fetchReportedIssue.fulfilled, (state, action) => {
+        state.authLoading = false;
+
+        // Ensure you're storing both 'data' and 'device_data' from the payload
+        state.selectedReport = {
+          userDetails: action.payload.data,
+          deviceData: action.payload.device_data,
+        };
+      })
+
+      .addCase(fetchReportedIssue.rejected, (state, action) => {
+        state.authLoading = false;
+        state.error = action.error.message;
+      })
+
+      // Report device issue
+      .addCase(reportDeviceIssueAsync.pending, (state) => {
+        state.authLoading = true;
+        state.error = null;
+      })
+      .addCase(reportDeviceIssueAsync.fulfilled, (state) => {
+        state.authLoading = false;
+      })
+      .addCase(reportDeviceIssueAsync.rejected, (state, action) => {
+        state.authLoading = false;
+        state.error = action.error.message;
+      });
+
   },
 });
 export const {
