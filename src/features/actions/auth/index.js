@@ -5,6 +5,10 @@ import {
   register,
   saveTransaction,
   secretKey,
+  getUserReports, 
+  getReportedIssue, 
+  reportDeviceIssue 
+
 } from "../../services/auth";
 
 // register
@@ -52,6 +56,37 @@ export const saveTransactionAsync = createAsyncThunk("auth/saveTransaction", asy
   try {
     console.log("jdlkaldkalskjdlaksjd", payload)
     const response = await saveTransaction(payload);
+    return response;
+  } catch (error) {
+    throw error;
+  }
+});
+
+
+// Fetch user reports
+export const fetchUserReports = createAsyncThunk("auth/fetchUserReports", async () => {
+  try {
+    const response = await getUserReports();
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+});
+
+// Fetch detailed report issue
+export const fetchReportedIssue = createAsyncThunk("auth/fetchReportedIssue", async (payload) => {
+  try {
+    const response = await getReportedIssue(payload);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+});
+
+// Report a new device issue
+export const reportDeviceIssueAsync = createAsyncThunk("auth/reportDeviceIssue", async (payload) => {
+  try {
+    const response = await reportDeviceIssue(payload);
     return response;
   } catch (error) {
     throw error;
