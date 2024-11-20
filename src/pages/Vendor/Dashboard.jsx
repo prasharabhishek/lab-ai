@@ -287,7 +287,7 @@ const Dashboard = () => {
 
   
   return (
-    <div className="bg-white rounded-md p-2">
+    <div className="bg-white rounded-md p-2 testcall">
       {/* <Loader /> */}
       <div className="flex items-center gap-5 border-b pb-3 mx-2">
         <div className="bg-[#F2FFFB] py-4 rounded-full w-[4rem] flex justify-center">
