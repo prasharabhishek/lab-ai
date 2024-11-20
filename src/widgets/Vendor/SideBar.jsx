@@ -162,9 +162,7 @@ const Sidebar = () => {
                   </button>
                   <button
                     className="flex items-center space-x-2"
-                    onClick={() => {
-                      handleReportNavigate("/vendor/report/api");
-                    }}
+                    onClick={() => handleReportNavigate("/vendor/report/api")}
                   >
                     <span className="text-xs text-gray-400">•</span>
                     <span>API</span>
