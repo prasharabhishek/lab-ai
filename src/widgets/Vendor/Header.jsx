@@ -17,6 +17,10 @@ const Header = ({ toggleSidebar }) => {
     navigate("/auth/sign-in/mehak")
   }
 
+  const handleProfile =  () =>{
+    setOpen(!open);
+    navigate("/vendor/profile")
+  }
   return (
     <header className="bg-[#FFFFFF] text-greem-c p-4 flex justify-between items-center">
       <div>
@@ -50,14 +54,14 @@ const Header = ({ toggleSidebar }) => {
         <div
           className={
             open
-              ? "absolute w-2/2  z-10 mt-5 flex -translate-x-5 "
-              : "hidden absolute w-2/2  z-10 mt-5 flex -translate-x-5"
+              ? "absolute w-2/2  z-10 mt-5 flex -translate-x-14 "
+              : "hidden absolute w-2/2  z-10 mt-5 flex -translate-x-14"
           }
         >
           <div className=" flex-auto overflow-hidden rounded-xl bg-white text-sm leading-6 shadow-lg ring-1 ring-gray-900/5">
             <div className="p-4">
-              <div className="group w-100 relative flex gap-x-6 items-center rounded-lg p-4 hover:bg-gray-50">
-                <div className="mt-1 flex flex-none items-center justify-center rounded-lg bg-gray-50 group-hover:bg-white">
+              <div className="group w-100 relative flex gap-x-6 items-center rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
+                <div className="mt-1  flex flex-none items-center justify-center rounded-lg bg-gray-50 group-hover:bg-white" >
                   <svg
                     className="h-6 w-6 text-gray-600 group-hover:text-indigo-600"
                     fill="none"
@@ -74,14 +78,14 @@ const Header = ({ toggleSidebar }) => {
                     />
                   </svg>
                 </div>
-                <div>
+                <div onClick={handleProfile} className="">
                   <h2 className="font-semibold text-gray-900 ">
                     Profile
                     <span className="absolute inset-0"></span>
                   </h2>
                 </div>
               </div>{" "}
-              <div className="group w-100 relative flex gap-x-6 items-center rounded-lg p-4 hover:bg-gray-50">
+              <div className="group w-100 relative flex gap-x-6 items-center rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
                 <div className="mt-1 flex flex-none items-center justify-center rounded-lg bg-gray-50 group-hover:bg-white">
                   <svg
                     className="h-6 w-6 text-gray-600 group-hover:text-indigo-600"

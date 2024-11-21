@@ -7,14 +7,19 @@ import {
 } from "../../assets/codSVG/AllSVG";
 import { Dialog } from "@material-tailwind/react";
 import { useDispatch, useSelector } from "react-redux";
-import { generateKeysAsync, getAllScretKeysAsync } from "../../features/actions/vendor";
+import {
+  generateKeysAsync,
+  getAllScretKeysAsync,
+} from "../../features/actions/vendor";
 import moment from "moment/moment";
 import Loader from "../../components/Loader";
 
 export default function UserApiKeys() {
   const dispatch = useDispatch();
 
-  const { getAllKeys , generateKeys, authLoading} = useSelector((state) => state.vendor);
+  const { getAllKeys, generateKeys, authLoading } = useSelector(
+    (state) => state.vendor
+  );
 
   const [size, setSize] = useState(null);
   const [showSaveKey, setSaveKey] = useState(false);
@@ -29,14 +34,19 @@ export default function UserApiKeys() {
 
   const [submit, setSubmit] = useState(false);
 
-  const handleOpen = (value) => setSize(value);
+  const handleOpen = (value) => {
+    setSize(value);
+    setSaveKey(false)
+    setapiKey("")
+    setValues({})
+  };
 
   const [apiKey, setapiKey] = useState();
 
   const copyToClipboard = () => {
     navigator.clipboard.writeText(apiKey).then(
       (resp) => {
-        console.log(resp, "resp")
+        console.log(resp, "resp");
         alert("URL copied to clipboard!");
       },
       (err) => {
@@ -93,30 +103,29 @@ export default function UserApiKeys() {
         let config = {
           headers: {
             token: localStorage.getItem("token"),
-            'Content-Type' :'application/json'
+            "Content-Type": "application/json",
           },
         };
-    
-        dispatch(generateKeysAsync({formData, config}));
+
+        dispatch(generateKeysAsync({ formData, config }));
       }
       setSubmit(false);
     }
   }, [submit]);
 
-  useEffect(()=>{
-    if(generateKeys?.data)
-      {
-        setSaveKey(true)
-        setapiKey(generateKeys?.data?.secret_key)
-        let config = {
-          headers: {
-            token: localStorage.getItem("token"),
-          },
-        };
-    
-        dispatch(getAllScretKeysAsync(config));
-      }
-  },[generateKeys])
+  useEffect(() => {
+    if (generateKeys?.data) {
+      setSaveKey(true);
+      setapiKey(generateKeys?.data?.secret_key);
+      let config = {
+        headers: {
+          token: localStorage.getItem("token"),
+        },
+      };
+
+      dispatch(getAllScretKeysAsync(config));
+    }
+  }, [generateKeys]);
   return (
     <div className="bg-white rounded-md p-2">
       {/* {authLoading ? (<Loader /> )  : ''} */}
@@ -213,7 +222,7 @@ export default function UserApiKeys() {
                 the selected project. If you are removed from the organization
                 or project, this key will be disabled.
               </h5>
-              <div className="grid grid-cols text-left   mt-6">
+              <div className="grid grid-cols text-left mt-6">
                 <label
                   for="Name"
                   class="relative block rounded-md text-[#3E3E3E]  text-base	 font-medium	 shadow-sm bg-white"
@@ -283,7 +292,10 @@ export default function UserApiKeys() {
                   {copyClipIcon}
                 </button>
               </div>
-              <div className="flex justify-end"  onClick={() => handleOpen(null)}>
+              <div
+                className="flex justify-end"
+                onClick={() => handleOpen(null)}
+              >
                 <button className="paymentFormBtn custom-gradient-background font-bold text-white px-6 py-4 rounded-lg mt-4">
                   Submit
                 </button>
