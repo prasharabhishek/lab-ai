@@ -66,9 +66,9 @@ const Dashboard = () => {
   const [values, setValues] = useState({
     name: "",
     email: "",
-    phoneNumber: '',
-    deviceName: '',
-    reportIssue: '',
+    phone_number: '',
+    device_name: '',
+    report_issue: '',
     deviceId: '',
     deviceToken: '',
     role: 'user'
@@ -78,9 +78,9 @@ const Dashboard = () => {
   const [errors, setErrors] = useState({
     name: "",
     email: "",
-    phoneNumber: '',
-    deviceName: '',
-    reportIssue: '',
+    phone_number: '',
+    device_name: '',
+    report_issue: '',
     deviceId: '',
     deviceToken: '',
     role: 'user'
@@ -121,20 +121,20 @@ const Dashboard = () => {
     // Validate phone number
     const phoneRegex = /^\d{10}$/;
 
-    if (!values.phoneNumber) {
-      newErrors.phoneNumber = "Phone number is required";
-    } else if (!phoneRegex.test(values.phoneNumber)) {
-      newErrors.phoneNumber = "Invalid phone number format";
+    if (!values.phone_number) {
+      newErrors.phone_number = "Phone number is required";
+    } else if (!phoneRegex.test(values.phone_number)) {
+      newErrors.phone_number = "Invalid phone number format";
     }
 
     // Validate device name
-    if (!values.deviceName) {
-      newErrors.deviceName = "Device name is required";
+    if (!values.device_name) {
+      newErrors.device_name = "Device name is required";
     }
 
     // Validate report issue 
-    if (!values.reportIssue) {
-      newErrors.reportIssue = "Report issue is required";
+    if (!values.report_issue) {
+      newErrors.report_issue = "Report issue is required";
     }
 
     // Validate device id
@@ -174,8 +174,8 @@ const Dashboard = () => {
   //     name: values.name,
   //     email: values.email,
   //     phone_number: values.phoneNumber,
-  //     device_name: values.deviceName,
-  //     report_issue: values.reportIssue,
+  //     device_name: values.device_name,
+  //     report_issue: values.report_issue,
   //     deviceId: values.deviceId,
   //     deviceToken: values.deviceToken,
   //     role: "user"
@@ -188,9 +188,9 @@ const Dashboard = () => {
       const payload = {
         name: values.name,
         email: values.email,
-        phone_number: values.phoneNumber,
-        device_name: values.deviceName,
-        report_issue: values.reportIssue,
+        phone_number: values.phone_number,
+        device_name: values.device_name,
+        report_issue: values.report_issue,
         deviceId: values.deviceId,
         deviceToken: values.deviceToken,
         role: "user",
@@ -260,9 +260,9 @@ const Dashboard = () => {
     setValues({
       name: "",
       email: "",
-      phoneNumber: "",
-      deviceName: "",
-      reportIssue: "",
+      phone_number: "",
+      device_name: "",
+      report_issue: "",
       deviceId: "",
       deviceToken: "",
     });
@@ -274,9 +274,9 @@ const Dashboard = () => {
       setValues({
         name: "",
         email: "",
-        phoneNumber: "",
-        deviceName: "",
-        reportIssue: "",
+        phone_number: "",
+        device_name: "",
+        report_issue: "",
         deviceId: "",
         deviceToken: "",
         role: "user",
@@ -862,12 +862,12 @@ const Dashboard = () => {
                   id="Phone Number"
                   class="ps-3 peer text-base font-normal text-[#3F3F3F] border bg-transparent placeholder-transparent focus:border-transparent focus:outline-none focus:ring-0 h-[4rem] w-full "
                   placeholder="+1 123 4567 7890"
-                  value={values.phoneNumber}
-                  error={errors.phoneNumber}
-                  onChange={inputHandler("phoneNumber")}
+                  value={values.phone_number}
+                  error={errors.phone_number}
+                  onChange={inputHandler("phone_number")}
                 />
-                {errors.phoneNumber ? (
-                  <span className="error">{errors.phoneNumber}</span>
+                {errors.phone_number ? (
+                  <span className="error">{errors.phone_number}</span>
                 ) : null}
                 <span class="pointer-events-none  absolute start-2.5 top-0 -translate-y-1/2  p-0.5 text-xs text-yellow peer-focus:text-[#3E3E3E] transition-all peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-sm peer-focus:top-3 peer-focus:text-xs">
                   Phone Number
@@ -882,12 +882,12 @@ const Dashboard = () => {
                   id="Device Name"
                   class="ps-3 peer text-base font-normal text-[#3F3F3F] border bg-transparent placeholder-transparent focus:border-transparent focus:outline-none focus:ring-0 h-[4rem] w-full "
                   placeholder="Oneplus"
-                  value={values.deviceName}
-                  error={errors.deviceName}
-                  onChange={inputHandler("deviceName")}
+                  value={values.device_name}
+                  error={errors.device_name}
+                  onChange={inputHandler("device_name")}
                 />
-                {errors.deviceName ? (
-                  <span className="error">{errors.deviceName}</span>
+                {errors.device_name ? (
+                  <span className="error">{errors.device_name}</span>
                 ) : null}
                 <span class="pointer-events-none  absolute start-2.5 top-0 -translate-y-1/2  p-0.5 text-xs text-yellow peer-focus:text-[#3E3E3E] transition-all peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-sm peer-focus:top-3 peer-focus:text-xs">
                   Device Name
@@ -905,12 +905,12 @@ const Dashboard = () => {
                   id="Report Issue"
                   class="ps-3 peer text-base font-normal text-[#3F3F3F] border bg-transparent placeholder-transparent focus:border-transparent focus:outline-none focus:ring-0 h-[4rem] w-full "
                   placeholder="Screen Damage"
-                  value={values.reportIssue}
-                  error={errors.reportIssue}
-                  onChange={inputHandler("reportIssue")}
+                  value={values.report_issue}
+                  error={errors.report_issue}
+                  onChange={inputHandler("report_issue")}
                 />
-                {errors.reportIssue ? (
-                  <span className="error">{errors.reportIssue}</span>
+                {errors.report_issue ? (
+                  <span className="error">{errors.report_issue}</span>
                 ) : null}
                 <span class="pointer-events-none  absolute start-2.5 top-0 -translate-y-1/2  p-0.5 text-xs text-yellow peer-focus:text-[#3E3E3E] transition-all peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-sm peer-focus:top-3 peer-focus:text-xs">
                   Report Issue

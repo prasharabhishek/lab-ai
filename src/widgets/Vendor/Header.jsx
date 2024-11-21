@@ -3,8 +3,12 @@ import React, { useState } from "react";
 import profile from "../../assets/profile.png";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import routes from "../../Routes";
+import { useDispatch } from "react-redux";
+import { logoutAsync } from "../../features/actions/auth/index.js"
+
 const Header = ({ toggleSidebar }) => {
   const location = useLocation();
+  const dispatch = useDispatch();
   const navigate =  useNavigate()
   const [open, setOpen] = useState(false);
 
@@ -13,9 +17,31 @@ const Header = ({ toggleSidebar }) => {
   };
   console.log(location, "location")
 
-  const handlLogout  =  () =>{
-    navigate("/auth/sign-in/mehak")
-  }
+  // const handlLogout  =  () =>{
+  //   navigate("/auth/sign-in/mehak")
+  // }
+
+
+  const handleLogout = async () => {
+    try {
+      const resultAction = await dispatch(logoutAsync()).unwrap();
+
+      // Remove token from localStorage
+      localStorage.removeItem("token");
+
+      // Extract company name and navigate to dynamic URL
+      const companyName = resultAction?.data?.companyName;
+      if (companyName) {
+        navigate(`/auth/sign-in/${companyName}`);
+      } else {
+        console.error("Company name not found in the response.");
+        navigate("/auth/sign-in");
+      }
+    } catch (error) {
+      console.error("Error during logout:", error);
+    }
+  };
+  
 
   const handleProfile =  () =>{
     setOpen(!open);
@@ -103,7 +129,7 @@ const Header = ({ toggleSidebar }) => {
                     />
                   </svg>
                 </div>
-                <div onClick={() => {handlLogout()}}>
+                <div onClick={() => {handleLogout()}}>
                   <h2 className="font-semibold text-gray-900 pr-5">
                     Logout
                     <span className="absolute inset-0"></span>
