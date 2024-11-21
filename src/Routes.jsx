@@ -106,6 +106,16 @@ const routes = [
         path: "/profile",
         element: <Profile />,
       },
+      {
+        icon: <ServerStackIcon {...icon} />,
+        name: "report",
+        path: "/profile",
+        element: (
+          <ProtectedRoute>
+            <Profile />
+          </ProtectedRoute>
+        ),
+      },
     ],
   },
   {
