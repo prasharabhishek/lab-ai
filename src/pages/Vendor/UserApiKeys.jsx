@@ -7,7 +7,10 @@ import {
 } from "../../assets/codSVG/AllSVG";
 import { Dialog } from "@material-tailwind/react";
 import { useDispatch, useSelector } from "react-redux";
-import { generateKeysAsync, getAllScretKeysAsync } from "../../features/actions/vendor";
+import {
+  generateKeysAsync,
+  getAllScretKeysAsync,
+} from "../../features/actions/vendor";
 import moment from "moment/moment";
 import Loader from "../../components/Loader";
 
@@ -30,7 +33,12 @@ export default function UserApiKeys() {
 
   const [submit, setSubmit] = useState(false);
 
-  const handleOpen = (value) => setSize(value);
+  const handleOpen = (value) => {
+    setSize(value);
+    setSaveKey(false)
+    setapiKey("")
+    setValues({})
+  };
 
   const [apiKey, setapiKey] = useState();
 
@@ -226,7 +234,7 @@ export default function UserApiKeys() {
                 the selected project. If you are removed from the organization
                 or project, this key will be disabled.
               </h5>
-              <div className="grid grid-cols text-left   mt-6">
+              <div className="grid grid-cols text-left mt-6">
                 <label
                   for="Name"
                   class="relative block rounded-md text-[#3E3E3E]  text-base	 font-medium	 shadow-sm bg-white"
