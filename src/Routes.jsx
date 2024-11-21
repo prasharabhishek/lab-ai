@@ -14,6 +14,7 @@ import UserReports from "./pages/Vendor/UserReports";
 import SignIn from "./widgets/Auth/SignIn";
 import UserSubscription from "./pages/Vendor/UserSubscription";
 import UserApiKeys from "./pages/Vendor/UserApiKeys";
+import ProtectedRoute from '../src/components/ProtectedRoute.jsx';
 const stripePromise = loadStripe(
   "pk_test_51OOwdlSE17r0QKkUg0Z5G0t6hMhxFhbDIL1ALHzJ53HvmS7Vdlbbw9r18CQOjzoKylH5QJ6jufRfbirbYqxz2yWg00uR1PE7gV"
 );
@@ -77,25 +78,41 @@ const routes = [
         icon: <ServerStackIcon {...icon} />,
         name: "Dashboard",
         path: "/",
-        element: <Dashboard />,
+        element: (
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        ),
       },
       {
         icon: <ServerStackIcon {...icon} />,
         name: "Vendor",
         path: "/manage-customer",
-        element: <ManageCustomer />,
+        element: (
+          <ProtectedRoute>
+            <ManageCustomer />
+          </ProtectedRoute>
+        ),
       },
       {
         icon: <ServerStackIcon {...icon} />,
         name: "report",
         path: "/report/subscription",
-        element: <UserSubscription />,
+        element: (
+          <ProtectedRoute>
+            <UserSubscription />
+          </ProtectedRoute>
+        ),
       },
       {
         icon: <ServerStackIcon {...icon} />,
         name: "report",
         path: "/report/api",
-        element: <UserApiKeys />,
+        element: (
+          <ProtectedRoute>
+            <UserApiKeys />
+          </ProtectedRoute>
+        ),
       },
     ],
   },
