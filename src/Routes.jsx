@@ -14,6 +14,8 @@ import UserReports from "./pages/Vendor/UserReports";
 import SignIn from "./widgets/Auth/SignIn";
 import UserSubscription from "./pages/Vendor/UserSubscription";
 import UserApiKeys from "./pages/Vendor/UserApiKeys";
+import ProtectedRoute from '../src/components/ProtectedRoute.jsx';
+import Profile from "./pages/Vendor/Profile";
 import Profile from "./pages/Vendor/Profile";
 const stripePromise = loadStripe(
   "pk_test_51OOwdlSE17r0QKkUg0Z5G0t6hMhxFhbDIL1ALHzJ53HvmS7Vdlbbw9r18CQOjzoKylH5QJ6jufRfbirbYqxz2yWg00uR1PE7gV"
