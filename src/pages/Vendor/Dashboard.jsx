@@ -214,15 +214,15 @@ const Dashboard = () => {
 
 
 
-  useEffect(() => {
-    if (submit) {
-      console.log(errors, "errors");
-      if (Object.keys(errors).length == 0) {
-        dispatch(reportDeviceIssueAsync(values));
-      }
-      setSubmit(false);
-    }
-  }, [submit]);
+  // useEffect(() => {
+  //   if (submit) {
+  //     console.log(errors, "errors");
+  //     if (Object.keys(errors).length == 0) {
+  //       dispatch(reportDeviceIssueAsync(values));
+  //     }
+  //     setSubmit(false);
+  //   }
+  // }, [submit]);
 
 
   useEffect(() => {
