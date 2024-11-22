@@ -88,6 +88,30 @@ export default function UserApiKeys() {
     };
   };
 
+
+
+  useEffect(() => {
+    let config = {
+      headers: {
+        token: localStorage.getItem("token"),
+      },
+    };
+
+    dispatch(getAllScretKeysAsync(config));
+  }, []);
+
+  useEffect(() => {
+    if (getAllKeys?.data?.length > 0) {
+      setgetAllkeys(getAllKeys?.data);
+    }
+  }, [getAllKeys]);
+
+  const inputHandler = (fieldName) => {
+    return (e) => {
+      setValues({ ...values, [fieldName]: e.target.value });
+    };
+  };
+
   const validateForm = () => {
     const newErrors = {};
 
