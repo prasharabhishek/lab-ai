@@ -16,6 +16,8 @@ import UserSubscription from "./pages/Vendor/UserSubscription";
 import UserApiKeys from "./pages/Vendor/UserApiKeys";
 import ProtectedRoute from '../src/components/ProtectedRoute.jsx';
 import Profile from "./pages/Vendor/Profile";
+import ForgotPassword from "./widgets/Auth/ForgotPassword.jsx";
+import ResetPassword from "./widgets/Auth/ResetPassword.jsx";
 const stripePromise = loadStripe(
   "pk_test_51OOwdlSE17r0QKkUg0Z5G0t6hMhxFhbDIL1ALHzJ53HvmS7Vdlbbw9r18CQOjzoKylH5QJ6jufRfbirbYqxz2yWg00uR1PE7gV"
 );
@@ -158,6 +160,18 @@ const routes = [
         name: "Sign Up",
         path: "/sign-up",
         element: <SignUp />,
+      },
+      {
+        icon: <ServerStackIcon {...icon} />,
+        name: "Forgot password",
+        path: "/forgot-password",
+        element: <ForgotPassword />,
+      },
+      {
+        icon: <ServerStackIcon {...icon} />,
+        name: "Reset password",
+        path: "/reset-password",
+        element: <ResetPassword />,
       },
     ],
   },
