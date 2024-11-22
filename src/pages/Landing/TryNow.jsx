@@ -44,7 +44,7 @@ export default function TryNow() {
         const data = response.payload; // Extract the API response
 
         // Check for statusCode and required fields
-        if (data?.statusCode === 201 && data?.status) {
+        if (data?.statusCode === 200 && data?.status) {
           setShowResult(true); // Show result if statusCode is 201
           setResponseData(data); // Store the response data
         } else {
@@ -81,7 +81,7 @@ export default function TryNow() {
           <span className="custom-gradient-text font-bold"> Screen Damage</span>{" "}
           mobile phones
         </h2>
-        <h2 className="w-60 mx-auto py-5 text-center bg-[#D9D9D9]"></h2>
+        {/* <h2 className="w-60  mx-auto py-5 text-center bg-[#D9D9D9]"></h2> */}
         <p className="w-2/3  mx-auto text-center text-[#4F4F4F] text-base">
           Experience our app's trial demo, where you can effortlessly upload up
           to five smartphone snapshots. Elevate your experience beyond the trial
