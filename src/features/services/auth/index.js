@@ -54,22 +54,24 @@ export const login = (userData) => {
 export const imageUpload = (useData) => {
   return new Promise((resolve, reject) => {
     axios
-      .post(`${IMAGE_UPLOAD}prediction`, useData)
+      .post(`${API_URL}predict`, useData)
       .then((response) => {
         toast.success(response.data.message);
         resolve(response.data);
       })
 
       .catch((error) => {
+        console.log(error.response, "error.responseerror.responseerror.response")
         if (error.response) {
           reject(error.response.data);
+          toast.error(error.response.data.error);
         } else if (error.request) {
           reject("No response received");
         } else {
           reject(error.message);
         }
       });
-  });
+  }); 
 }
 
 export const secretKey = (payload) => {

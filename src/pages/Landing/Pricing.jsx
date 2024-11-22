@@ -310,9 +310,9 @@ export default function Pricing() {
           size === "xxl"
         }
         size={size || "sm"}
-        handler={handleOpen}
+        // handler={handleOpen}
       >
-        <div className="p-5">
+        <div className="p-5 max-h-[90vh] overflow-y-auto">
           <div className="flex justify-between border-b-2 border-[#E5E5EF] mb-5">
             <h5 className="text-greem-c text-2xl font-bold mb-2">
               Payment Method

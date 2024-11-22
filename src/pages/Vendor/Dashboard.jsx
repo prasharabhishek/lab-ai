@@ -694,7 +694,7 @@ const Dashboard = () => {
             size === "xxl"
           }
           size={size || "md"}
-          handler={() => setSize(null)}
+          
         >
 
           {selectedReport && (
@@ -739,7 +739,7 @@ const Dashboard = () => {
                       <div key={index} className="flex items-center justify-between p-4 m-1">
                         {/* Key Display */}
                         <div className="flex items-center pr-2">
-                          <span className="text-base text-[#2C2C2C] font-normal">
+                          <span className="text-base text-[#2C2C2C] font-normal capitalize">
                             {key.replace(/_/g, " ")}
                           </span>
                         </div>
@@ -797,7 +797,7 @@ const Dashboard = () => {
 
       </div>
 
-      <Dialog open={addUser} size="lg" handler={handleOpenModel}>
+      <Dialog open={addUser} size="lg">
         <div className="p-10">
           <div className="flex justify-between border-b-2 border-[#E5E5EF]">
             <h5 className="text-greem-c text-[26px] font-semibold mb-2">
