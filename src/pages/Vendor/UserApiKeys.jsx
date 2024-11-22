@@ -58,13 +58,11 @@ export default function UserApiKeys() {
       () => {
         setIsCopied(true);
         setTimeout(() => setIsCopied(false), 2000); // Hide tooltip after 2 seconds
-      },
+      }),
       (err) => {
         console.error("Failed to copy: ", err);
       }
     }
-    );
-  };
 
 
 
