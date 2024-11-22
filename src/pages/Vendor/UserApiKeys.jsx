@@ -106,12 +106,6 @@ export default function UserApiKeys() {
     }
   }, [getAllKeys]);
 
-  const inputHandler = (fieldName) => {
-    return (e) => {
-      setValues({ ...values, [fieldName]: e.target.value });
-    };
-  };
-
   const validateForm = () => {
     const newErrors = {};
 
