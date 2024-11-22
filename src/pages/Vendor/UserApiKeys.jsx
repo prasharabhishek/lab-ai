@@ -18,9 +18,7 @@ export default function UserApiKeys() {
   const dispatch = useDispatch();
   const [isCopied, setIsCopied] = useState(false);
 
-  const { getAllKeys, generateKeys, authLoading } = useSelector(
-    (state) => state.vendor
-  );
+  const { getAllKeys, generateKeys, authLoading } = useSelector((state) => state.vendor);
 
   const [size, setSize] = useState(null);
   const [showSaveKey, setSaveKey] = useState(false);
@@ -57,14 +55,37 @@ export default function UserApiKeys() {
   // };
   const copyToClipboard = () => {
     navigator.clipboard.writeText(apiKey).then(
-      (resp) => {
-        console.log(resp, "resp");
-        alert("URL copied to clipboard!");
-      },
+      () => {
+        setIsCopied(true);
+        setTimeout(() => setIsCopied(false), 2000); // Hide tooltip after 2 seconds
+      }),
       (err) => {
         console.error("Failed to copy: ", err);
       }
-    );
+    }
+
+
+
+  useEffect(() => {
+    let config = {
+      headers: {
+        token: localStorage.getItem("token"),
+      },
+    };
+
+    dispatch(getAllScretKeysAsync(config));
+  }, []);
+
+  useEffect(() => {
+    if (getAllKeys?.data?.length > 0) {
+      setgetAllkeys(getAllKeys?.data);
+    }
+  }, [getAllKeys]);
+
+  const inputHandler = (fieldName) => {
+    return (e) => {
+      setValues({ ...values, [fieldName]: e.target.value });
+    };
   };
 
 
@@ -117,7 +138,7 @@ export default function UserApiKeys() {
         let config = {
           headers: {
             token: localStorage.getItem("token"),
-            "Content-Type": "application/json",
+            'Content-Type': 'application/json'
           },
         };
 
@@ -129,8 +150,8 @@ export default function UserApiKeys() {
 
   useEffect(() => {
     if (generateKeys?.data) {
-      setSaveKey(true);
-      setapiKey(generateKeys?.data?.secret_key);
+      setSaveKey(true)
+      setapiKey(generateKeys?.data?.secret_key)
       let config = {
         headers: {
           token: localStorage.getItem("token"),
@@ -139,7 +160,7 @@ export default function UserApiKeys() {
 
       dispatch(getAllScretKeysAsync(config));
     }
-  }, [generateKeys]);
+  }, [generateKeys])
   return (
     <div className="bg-white rounded-md p-2">
       {/* {authLoading ? (<Loader /> )  : ''} */}
@@ -319,10 +340,7 @@ export default function UserApiKeys() {
                   )}
                 </button>
               </div>
-              <div
-                className="flex justify-end"
-                onClick={() => handleOpen(null)}
-              >
+              <div className="flex justify-end" onClick={() => handleOpen(null)}>
                 <button className="paymentFormBtn custom-gradient-background font-bold text-white px-6 py-4 rounded-lg mt-4">
                   Submit
                 </button>

@@ -79,25 +79,51 @@ const routes = [
         icon: <ServerStackIcon {...icon} />,
         name: "Dashboard",
         path: "/",
-        element: <Dashboard />,
+        element: (
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        ),
       },
       {
         icon: <ServerStackIcon {...icon} />,
         name: "Vendor",
         path: "/manage-customer",
-        element: <ManageCustomer />,
+        element: (
+          <ProtectedRoute>
+            <ManageCustomer />
+          </ProtectedRoute>
+        ),
       },
       {
         icon: <ServerStackIcon {...icon} />,
         name: "report",
         path: "/report/subscription",
-        element: <UserSubscription />,
+        element: (
+          <ProtectedRoute>
+            <UserSubscription />
+          </ProtectedRoute>
+        ),
       },
       {
         icon: <ServerStackIcon {...icon} />,
         name: "report",
         path: "/report/api",
-        element: <UserApiKeys />,
+        element: (
+          <ProtectedRoute>
+            <UserApiKeys />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        icon: <ServerStackIcon {...icon} />,
+        name: "report",
+        path: "/profile",
+        element: (
+          <ProtectedRoute>
+            <Profile />
+          </ProtectedRoute>
+        ),
       },
       {
         icon: <ServerStackIcon {...icon} />,
