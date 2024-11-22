@@ -214,7 +214,7 @@ export default function UserApiKeys() {
             size === "xxl"
           }
           size={"md"}
-          handler={handleOpen}
+          // handler={handleOpen}
         >
           {!showSaveKey ? (
             <div className="p-10">

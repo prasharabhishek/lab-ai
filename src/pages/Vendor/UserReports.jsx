@@ -336,7 +336,7 @@ export default function UserReports() {
             size === "xxl"
           }
           size={size || "md"}
-          handler={handleOpen}
+         // handler={handleOpen}
         >
           <div className="p-5">
             <div className="flex justify-between border-b-2 border-[#E5E5EF]">
