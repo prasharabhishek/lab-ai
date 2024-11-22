@@ -62,6 +62,7 @@ export default function UserApiKeys() {
       (err) => {
         console.error("Failed to copy: ", err);
       }
+    }
     );
   };
 
