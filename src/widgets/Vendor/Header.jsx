@@ -1,6 +1,6 @@
 /// Header.jsx
 import React, { useState } from "react";
-import profile from "../../assets/profile.png";
+import profile from "../../assets/user.png";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import routes from "../../Routes";
 import { useDispatch } from "react-redux";
@@ -60,7 +60,7 @@ const Header = ({ toggleSidebar }) => {
             aria-expanded="false"
             onClick={handleOpenProfile}
           >
-            <img src={profile} alt="" classNameName="px-3" />
+            <img src={profile} alt=""  className="w-8 h-8 rounded-full object-cover" />
             <span>sanjeev</span>
             <svg
               className="h-5 w-5"

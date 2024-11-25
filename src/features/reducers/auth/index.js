@@ -15,7 +15,6 @@ const initialState = {
   status: "idle",
   authLoading: false,
   register: {},
-  imageresposne: {},
   stripeKey: {},
   saveTransactions: {},
   login: {},
@@ -69,7 +68,6 @@ export const authSlice = createSlice({
       .addCase(imageUploadAsync.fulfilled, (state, action) => {
         state.status = "200";
         state.authLoading = false;
-        state.imageresposne = action.payload;
       })
       .addCase(imageUploadAsync.rejected, (state, action) => {
         state.status = "idle";
