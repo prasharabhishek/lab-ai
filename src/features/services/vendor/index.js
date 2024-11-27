@@ -53,6 +53,32 @@ export const generateKeys = ({formData, config}) => {
 };
 
 
+// export const deleteKey = (id) => {
+//   return new Promise((resolve, reject) => {
+//     axios
+//       .delete(`${API_URL}delete-api-key`, {
+//         headers: {
+//           'Content-Type': 'application/json',
+//           'token': localStorage.getItem('token'),
+//         },  
+//         data: { id }, // Include the ID in the body as per your API
+//       })
+//       .then((response) => {
+//         toast.success(response.data.message);
+//         resolve(response.data);
+//       })
+//       .catch((error) => {
+//         if (error.response) {
+//           reject(error.response.data);
+//         } else if (error.request) {
+//           reject("No response received");
+//         } else {
+//           reject(error.message);
+//         }
+//       });
+//   });
+// }
+
 export const getProfile = () => {
   return new Promise((resolve, reject) => {
     axios
@@ -133,7 +159,7 @@ export const changePassword = (userData) => {
 export const updateProfileImage = (payload) => {
   return new Promise((resolve, reject) => {
     axios
-      .post("http://10.8.23.132:8500/assets-upload", payload, {
+      .post(`${API_URL}assets-upload`, payload, {
         headers: { "Content-Type": "multipart/form-data" },
       })
       .then((response) => {

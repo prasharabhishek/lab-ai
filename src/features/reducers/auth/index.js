@@ -20,7 +20,6 @@ const initialState = {
   login: {},
   tableData: [],
   selectedReport: null,
-
 };
 
 export const authSlice = createSlice({
@@ -178,6 +177,7 @@ export const authSlice = createSlice({
       })
       .addCase(reportDeviceIssueAsync.fulfilled, (state) => {
         state.authLoading = false;
+        // state.successMessage = action.payload?.message; 
       })
       .addCase(reportDeviceIssueAsync.rejected, (state, action) => {
         state.authLoading = false;

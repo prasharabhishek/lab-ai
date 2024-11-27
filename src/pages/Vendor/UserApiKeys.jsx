@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import {
   copyClipIcon,
   crossIcon,
-  editIcon,
   userReportIcon,
 } from "../../assets/codSVG/AllSVG";
 import { Dialog } from "@material-tailwind/react";
@@ -12,9 +11,13 @@ import {
   getAllScretKeysAsync,
 } from "../../features/actions/vendor";
 import moment from "moment/moment";
+import axios from "axios";
 import Loader from "../../components/Loader";
-
+import { toast } from "react-toastify";
 export default function UserApiKeys() {
+
+  const API_URL = "http://10.8.23.59:2000/";
+
   const dispatch = useDispatch();
   const [isCopied, setIsCopied] = useState(false);
 
@@ -62,19 +65,19 @@ export default function UserApiKeys() {
       (err) => {
         console.error("Failed to copy: ", err);
       }
-    }
+  }
 
 
 
-  useEffect(() => {
-    let config = {
-      headers: {
-        token: localStorage.getItem("token"),
-      },
-    };
+  // useEffect(() => {
+  //   let config = {
+  //     headers: {
+  //       token: localStorage.getItem("token"),
+  //     },
+  //   };
 
-    dispatch(getAllScretKeysAsync(config));
-  }, []);
+  //   dispatch(getAllScretKeysAsync(config));
+  // }, []);
 
   useEffect(() => {
     if (getAllKeys?.data?.length > 0) {
@@ -120,6 +123,34 @@ export default function UserApiKeys() {
     setErrors(validateForm(values));
     setSubmit(true);
   };
+
+  const deleteKey = async (id) => {
+    const config = {
+      headers: {
+        'Content-Type': 'application/json',
+        token: localStorage.getItem('token'),
+      },
+    };
+    try {
+      const response = await axios.delete(`${API_URL}delete-api-key`, {
+        ...config,
+        data: { id },
+      });
+      console.log("Delete Response:", response.data);
+      if (response.data.statusCode === 200) {
+        toast.success(response.data.message);
+        dispatch(getAllScretKeysAsync(config));
+      }else if (response.data.statusCode === 404) {
+        toast.error(response.data.message);
+      }else {
+        toast.error(response.data.message);
+      }
+    } catch (error) {
+      console.error("Error deleting key:", error);
+    }
+  };
+  
+
 
   useEffect(() => {
     if (submit) {
@@ -209,9 +240,9 @@ export default function UserApiKeys() {
 
                     <td
                       className="cursor-pointer"
-                      onClick={() => handleOpen("md")}
+                      onClick={() => deleteKey(user.id)}
                     >
-                      {editIcon}
+                      {crossIcon}
                     </td>
                   </tr>
                 ))}
@@ -229,7 +260,7 @@ export default function UserApiKeys() {
             size === "xxl"
           }
           size={"md"}
-          // handler={handleOpen}
+        // handler={handleOpen}
         >
           {!showSaveKey ? (
             <div className="p-10">

@@ -24,6 +24,16 @@ export const generateKeysAsync = createAsyncThunk("vendor/generateKeys", async (
   }
 });
 
+
+// export const deleteKeyAsync = createAsyncThunk("vendor/deleteKey", async (id) => {
+//   try {
+//     const response = await deleteKey(id);
+//     return response;
+//   } catch (error) {
+//     throw error;
+//   }
+// });
+
 export const getProfileAsync = createAsyncThunk("vendor/getProfile", async () => {
   try {
     const response = await getProfile();
@@ -61,3 +71,4 @@ export const updateProfileImageAsync = createAsyncThunk("vendor/updateProfileIma
     throw error;
   }
 });
+

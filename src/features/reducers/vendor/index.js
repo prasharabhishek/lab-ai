@@ -55,6 +55,24 @@ export const vendorSlice = createSlice({
         state.error = "invalid credential";
       })
 
+
+      // .addCase(deleteKeyAsync.pending, (state) => {
+      //   state.authLoading = true;
+      //   state.status = "idle";
+      // })
+      // .addCase(deleteKeyAsync.fulfilled, (state, action) => {
+      //   state.status = "200";
+      //   state.authLoading = false;
+      //   // state.generateKeys = action.payload;
+      // })
+      // .addCase(deleteKeyAsync.rejected, (state, action) => {
+      //   state.status = "idle";
+      //   state.authLoading = false;
+      //   state.error = "invalid credential";
+      // })
+
+
+
       .addCase(getProfileAsync.pending, (state) => {
         state.authLoading = true;
         state.status = "idle";
