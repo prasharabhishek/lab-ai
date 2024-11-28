@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import {
   copyClipIcon,
   crossIcon,
-  editIcon,
+  deleteIcon,
   userReportIcon,
 } from "../../assets/codSVG/AllSVG";
 import { Dialog } from "@material-tailwind/react";
@@ -10,11 +10,16 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   generateKeysAsync,
   getAllScretKeysAsync,
+  deleteKeyAsync
 } from "../../features/actions/vendor";
 import moment from "moment/moment";
+import axios from "axios";
 import Loader from "../../components/Loader";
-
+import { toast } from "react-toastify";
+import { config } from "../../constant";
 export default function UserApiKeys() {
+
+
   const dispatch = useDispatch();
   const [isCopied, setIsCopied] = useState(false);
 
@@ -62,19 +67,19 @@ export default function UserApiKeys() {
       (err) => {
         console.error("Failed to copy: ", err);
       }
-    }
+  }
 
 
 
-  useEffect(() => {
-    let config = {
-      headers: {
-        token: localStorage.getItem("token"),
-      },
-    };
+  // useEffect(() => {
+  //   let config = {
+  //     headers: {
+  //       token: localStorage.getItem("token"),
+  //     },
+  //   };
 
-    dispatch(getAllScretKeysAsync(config));
-  }, []);
+  //   dispatch(getAllScretKeysAsync(config));
+  // }, []);
 
   useEffect(() => {
     if (getAllKeys?.data?.length > 0) {
@@ -99,9 +104,10 @@ export default function UserApiKeys() {
 
     dispatch(getAllScretKeysAsync(config));
   }, []);
-
   useEffect(() => {
-    if (getAllKeys?.data?.length > 0) {
+    console.log(getAllKeys, "getAllKeys");
+    if (getAllKeys?.data?.length >= 0) {
+      
       setgetAllkeys(getAllKeys?.data);
     }
   }, [getAllKeys]);
@@ -120,6 +126,25 @@ export default function UserApiKeys() {
     setErrors(validateForm(values));
     setSubmit(true);
   };
+
+  const handleDeleteKey = (id) => {
+    dispatch(deleteKeyAsync(id))
+      .unwrap()
+      .then(() => {
+        console.log("Key deleted successfully");
+        // Refetch keys after deletion
+        const config = {
+          headers: {
+            token: localStorage.getItem("token"),
+          },
+        };
+        dispatch(getAllScretKeysAsync(config));
+      })
+      .catch((error) => {
+        console.error("Failed to delete key:", error);
+      });
+  };
+
 
   useEffect(() => {
     if (submit) {
@@ -209,9 +234,9 @@ export default function UserApiKeys() {
 
                     <td
                       className="cursor-pointer"
-                      onClick={() => handleOpen("md")}
+                      onClick={() => handleDeleteKey(user.id)}
                     >
-                      {editIcon}
+                      {deleteIcon}
                     </td>
                   </tr>
                 ))}
@@ -229,7 +254,7 @@ export default function UserApiKeys() {
             size === "xxl"
           }
           size={"md"}
-          // handler={handleOpen}
+        // handler={handleOpen}
         >
           {!showSaveKey ? (
             <div className="p-10">

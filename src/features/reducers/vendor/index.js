@@ -1,21 +1,28 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-import { generateKeysAsync, getAllScretKeysAsync } from "../../actions/vendor";
+import { generateKeysAsync, getAllScretKeysAsync, uploadImageAsync,
+getProfileAsync, updateProfileAsync, changePasswordAsync, deleteKeyAsync} from "../../actions/vendor";
 const initialState = {
   status: "idle",
   authLoading: false,
   getAllKeys:{},
-  generateKeys:{}
+  generateKeys:{},
+  profileData: {},
+  updatedProfile:{},
+  assets:{}
 };
 
 export const vendorSlice = createSlice({
-  name: "auth",
+  name: "vendor",
   initialState,
   reducers: {
     clearloginState: (state) => {
       // state.login = {};
       // state.register = {};
       // state.changePassword = {}
+    },
+    setAvatar(state, action) {
+      state.avatar = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -52,8 +59,87 @@ export const vendorSlice = createSlice({
         state.error = "invalid credential";
       })
 
+
+      .addCase(deleteKeyAsync.pending, (state) => {
+        state.authLoading = true;
+        state.status = "idle";
+        state.error = null;
+      })
+      .addCase(deleteKeyAsync.fulfilled, (state, action) => {
+        state.authLoading = false;
+        state.status = "200";
+        // Optionally handle successful deletion logic here
+      })
+      .addCase(deleteKeyAsync.rejected, (state, action) => {
+        state.authLoading = false;
+        state.status = "error";
+        state.error = action.payload;
+      })
+
+
+
+      .addCase(getProfileAsync.pending, (state) => {
+        state.authLoading = true;
+        state.status = "idle";
+      })
+      .addCase(getProfileAsync.fulfilled, (state, action) => {
+        state.status = "200";
+        state.authLoading = false;
+        state.profileData = action.payload;
+      })
+      .addCase(getProfileAsync.rejected, (state, action) => {
+        state.status = "idle";
+        state.authLoading = false;
+        state.error = "invalid credential";
+      })
+
+      .addCase(updateProfileAsync.pending, (state) => {
+        state.authLoading = true;
+        state.status = "idle";
+      })
+      .addCase(updateProfileAsync.fulfilled, (state, action) => {
+        state.status = "200";
+        state.authLoading = false;
+        state.updatedProfile = action.payload;
+      })
+      .addCase(updateProfileAsync.rejected, (state, action) => {
+        state.status = "idle";
+        state.authLoading = false;
+        state.error = "invalid credential";
+      })
+
+
+      .addCase(changePasswordAsync.pending, (state) => {
+        state.authLoading = true;
+        state.status = "idle";
+      })
+      .addCase(changePasswordAsync.fulfilled, (state, action) => {
+        state.status = "200";
+        state.authLoading = false;
+      })
+      .addCase(changePasswordAsync.rejected, (state, action) => {
+        state.status = "idle";
+        state.authLoading = false;
+        state.error = "invalid credential";
+      })
+
+      .addCase(uploadImageAsync.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(uploadImageAsync.fulfilled, (state, action) => {
+        state.loading = false;
+        state.assets = action.payload; // Update avatar with new URL
+      })
+      .addCase(uploadImageAsync.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
   },
 });
+
+
 // export const {
 //   clearloginState,
 //   clearForgotState,

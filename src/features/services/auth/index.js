@@ -135,7 +135,7 @@ export const saveTransaction = (payload) => {
 
 // Get user reports
 export const getUserReports = () => {
-  return axios.get(`${API_URL}/getUserReports`, {
+  return axios.get(`${API_URL}getUserReports`, {
     headers: {
       'token': localStorage.getItem('token'),
     },
@@ -144,7 +144,7 @@ export const getUserReports = () => {
 
 // Get detailed report issue
 export const getReportedIssue = (payload) => {
-  return axios.post(`${API_URL}/getReportedIssue`, payload, {
+  return axios.post(`${API_URL}getReportedIssue`, payload, {
     headers: {
       'Content-Type': 'application/json',
       'token': localStorage.getItem('token'),
@@ -154,7 +154,7 @@ export const getReportedIssue = (payload) => {
 
 // Report a device issue
 export const reportDeviceIssue = (payload) => {
-  return axios.post(`${API_URL}/report-device-issue`, payload, {
+  return axios.post(`${API_URL}report-device-issue`, payload, {
     headers: {
       'Content-Type': 'application/json',
       'token': localStorage.getItem('token'),
@@ -166,10 +166,32 @@ export const reportDeviceIssue = (payload) => {
 // Logout user
 
 export const logout = () => {
-  return axios.get(`${API_URL}/logout`, {
+  return axios.get(`${API_URL}logout`, {
     headers: {
       "Content-Type": "application/json",
       'token': localStorage.getItem('token'), 
+    },
+  });
+};
+
+
+// Forgot password
+
+export const forgotPassword = (payload) => {
+  return axios.post(`${API_URL}forgot-password`, payload, {
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  });
+};
+
+
+// Reset password
+
+export const resetPassword = (payload) => {
+  return axios.post(`${API_URL}reset-password`, payload, {
+    headers: {
+      'Content-Type': 'application/json',
     },
   });
 };

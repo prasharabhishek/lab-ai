@@ -8,20 +8,20 @@ import {
   fetchUserReports,
   fetchReportedIssue,
   reportDeviceIssueAsync,
-  logoutAsync
+  logoutAsync, 
+  forgotPasswordAsync,
+  resetPasswordAsync,
 
 } from "../../actions/auth";
 const initialState = {
   status: "idle",
   authLoading: false,
   register: {},
-  imageresposne: {},
   stripeKey: {},
   saveTransactions: {},
   login: {},
   tableData: [],
   selectedReport: null,
-
 };
 
 export const authSlice = createSlice({
@@ -69,7 +69,6 @@ export const authSlice = createSlice({
       .addCase(imageUploadAsync.fulfilled, (state, action) => {
         state.status = "200";
         state.authLoading = false;
-        state.imageresposne = action.payload;
       })
       .addCase(imageUploadAsync.rejected, (state, action) => {
         state.status = "idle";
@@ -180,14 +179,47 @@ export const authSlice = createSlice({
       })
       .addCase(reportDeviceIssueAsync.fulfilled, (state) => {
         state.authLoading = false;
+        // state.successMessage = action.payload?.message; 
       })
       .addCase(reportDeviceIssueAsync.rejected, (state, action) => {
         state.authLoading = false;
         state.error = action.error.message;
-      });
+      })
+
+
+      // Forgot password
+      .addCase(forgotPasswordAsync.pending, (state) => {
+        state.authLoading = true;
+        state.error = null;
+      })
+      .addCase(forgotPasswordAsync.fulfilled, (state, action) => {
+        state.authLoading = false;
+        state.forgotPassword = action.payload;
+      })
+      .addCase(forgotPasswordAsync.rejected, (state, action) => {
+        state.authLoading = false;
+        state.error = action.error.message;
+      })
+
+      // Reset password
+      .addCase(resetPasswordAsync.pending, (state) => {
+        state.authLoading = true;
+        state.error = null;
+      })
+      .addCase(resetPasswordAsync.fulfilled, (state, action) => {
+        state.authLoading = false;
+        state.resetPassword = action.payload;
+      })
+      .addCase(resetPasswordAsync.rejected, (state, action) => {
+        state.authLoading = false;
+        state.error = action.error.message;
+      })
 
   },
-});
+}
+)
+
+
 export const {
   clearloginState,
   clearForgotState,

@@ -192,7 +192,11 @@ export default function SignIn() {
               </button>
               <div className="text-center mt-5">
                 <span className="text-center mt-5 border-b-2">
-                  Forgot Password
+                  {/* Forgot Password */}
+                  <NavLink to="/auth/forgot-password">
+                    {" "}
+                    Forgot Password
+                  </NavLink>
                 </span>
               </div>
               <div className="mt-10 font-normal text-base text-center">

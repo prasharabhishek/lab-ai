@@ -59,7 +59,7 @@ const Dashboard = () => {
   const navigate = useNavigate();
 
 
-  const { tableData, selectedReport } = useSelector(state => state.auth);
+  const { tableData, selectedReport,authLoading } = useSelector(state => state.auth);
   const [timeFrame, setTimeFrame] = useState("Daily");
   const [size, setSize] = React.useState(null);
   const [addUser, setAddUser] = useState(false);
@@ -284,10 +284,11 @@ const Dashboard = () => {
       setErrors({});
     }
   };
+
   
   return (
     <div className="bg-white rounded-md p-2 testcall">
-      {/* <Loader /> */}
+      {authLoading ? (<Loader />) : ""}
       <div className="flex items-center gap-5 border-b pb-3 mx-2">
         <div className="bg-[#F2FFFB] py-4 rounded-full w-[4rem] flex justify-center">
           {screenDamageIcon}
@@ -391,7 +392,7 @@ const Dashboard = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4 border-b pb-5">
+      <div className="grid grid-cols lg:grid-cols gap-4 mt-4 border-b pb-5">
         <div className="ps-2">
           <div className="flex justify-between items-center mb-4">
             <h5 className="text-greem-c font-semibold text-xl mb-3">
@@ -430,48 +431,8 @@ const Dashboard = () => {
             </ResponsiveContainer>
           </div>
         </div>
-
-        <div className="ps-2">
-          <div className="flex justify-between items-center mb-4">
-            <h5 className="text-greem-c font-semibold text-xl mb-3">
-              API Performance
-            </h5>
-            <select
-              className="border bg-transparent p-1 rounded-full"
-              value={timeFrame}
-              onChange={(e) => setTimeFrame(e.target.value)}
-            >
-              <option value="Daily">Daily</option>
-              <option value="Weekly">Weekly</option>
-              <option value="Monthly">Monthly</option>
-            </select>
-          </div>
-          <div className="w-full">
-            <ResponsiveContainer width="100%" height={300}>
-              {" "}
-              {/* Use ResponsiveContainer */}
-              <LineChart
-                data={data}
-                margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
-              >
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="name" />
-                <YAxis />
-                <Tooltip
-                  contentStyle={{ backgroundColor: "#109C73", color: "white" }}
-                  labelStyle={{ color: "white" }}
-                />
-                <Line
-                  type="monotone"
-                  dataKey="uv"
-                  stroke="#109C73"
-                  strokeWidth={2}
-                />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-      </div>
+</div>
+      
 
       <div className="ps-2 mt-2">
         <h5 className="text-xl text-greem-c pb-1">Summary Metrics</h5>
@@ -694,7 +655,7 @@ const Dashboard = () => {
             size === "xxl"
           }
           size={size || "md"}
-          
+          handler={() => setSize(null)}
         >
 
           {selectedReport && (
@@ -739,7 +700,7 @@ const Dashboard = () => {
                       <div key={index} className="flex items-center justify-between p-4 m-1">
                         {/* Key Display */}
                         <div className="flex items-center pr-2">
-                          <span className="text-base text-[#2C2C2C] font-normal capitalize">
+                          <span className="text-base text-[#2C2C2C] font-normal">
                             {key.replace(/_/g, " ")}
                           </span>
                         </div>
@@ -797,7 +758,7 @@ const Dashboard = () => {
 
       </div>
 
-      <Dialog open={addUser} size="lg">
+      <Dialog open={addUser} size="lg" handler={handleOpenModel}>
         <div className="p-10">
           <div className="flex justify-between border-b-2 border-[#E5E5EF]">
             <h5 className="text-greem-c text-[26px] font-semibold mb-2">

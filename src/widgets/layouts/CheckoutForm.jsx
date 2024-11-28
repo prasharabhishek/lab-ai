@@ -19,6 +19,10 @@ import {
 } from "../../assets/codSVG/AllSVG";
 import Loader from "../../components/Loader";
 
+// import { getData } from "country-list";
+
+// const countryList = getData();
+
 const cardStyle = {
   style: {
     base: {
@@ -74,18 +78,50 @@ const Payment = ({ price }) => {
   const handleNextStep = () => {
     const { address, name, email, phone } = billingDetails;
 
+    // const errors = {
+    //   address: {
+
+    //     city: address.city ? "" : "City is required",
+    //     state: address.state ? "" : "State is required",
+    //     country: address.country ? "" : "Country code is required",
+    //     postal_code: address.postal_code ? "" : "Postal code is required",
+    //     line1: address.line1 ? "" : "Address is required",
+
+    //   },
+    //   name: name ? "" : "Name is required",
+    //   email: email ? "" : "Email is required",
+    //   phone: phone ? "" : "Phone number is required",
+    // };
+
     const errors = {
       address: {
-        line1: address.line1 ? "" : "Address line is required",
-        city: address.city ? "" : "City is required",
-        state: address.state ? "" : "State is required",
-        country: address.country ? "" : "Country is required",
-        postal_code: address.postal_code ? "" : "Postal code is required",
+        line1: address.line1 ? "" : "Address is required",
+        city: address.city
+          ? /^[a-zA-Z\s]*$/.test(address.city)
+            ? ""
+            : "Invalid city name(numbers are not allowed)"
+          : "City is required",
+        state: address.state
+          ? /^[a-zA-Z\s]*$/.test(address.state)
+            ? ""
+            : "Invalid state name(numbers are not allowed)"
+          : "State is required",
+          country: address.country
+          ? /^[A-Z]{2,3}$/.test(address.country)
+            ? "" 
+            : "Invalid country code (valid example: IN, USA)"
+          : "Country code is required",        
+        postal_code: address.postal_code
+          ? /^[0-9]*$/.test(address.postal_code)
+            ? "" 
+            : "Invalid postal code" 
+          : "Postal code is required",
       },
       name: name ? "" : "Name is required",
       email: email ? "" : "Email is required",
       phone: phone ? "" : "Phone number is required",
     };
+
 
     setbillingDetailsError(errors);
 
@@ -217,10 +253,11 @@ const Payment = ({ price }) => {
                 className="card-element"
                 placeholder="Enter your Address"
                 value={billingDetails.address.line1}
+                error={billingDetailsError.address.line1}
                 onChange={inputHandler("address.line1")}
               />
               {billingDetailsError.address.line1 && (
-                <span className="error-text">
+                <span className="error">
                   {billingDetailsError.address.line1}
                 </span>
               )}
@@ -278,7 +315,7 @@ const Payment = ({ price }) => {
                 htmlFor="billing-city"
                 className="text-lg font-medium mt-5"
               >
-                country
+                Country code
               </label>
               <input
                 type="text"
@@ -289,6 +326,22 @@ const Payment = ({ price }) => {
                 error={billingDetailsError.address.country}
                 onChange={inputHandler("address.country")}
               />
+              {/* <select
+                id="billing-city"
+                className="card-element"
+                value={billingDetails.address.country}
+                error={billingDetailsError.address.country}
+                onChange={inputHandler("address.country")}
+              >
+                <option value="">Select your country</option>
+                {countryList.map((country) => (
+                  <option key={country.code} value={country.code}>
+                     {country.code} - {country.name}
+                  </option>
+
+                ))}
+
+              </select> */}
               {billingDetailsError.address.country && (
                 <span className="error">
                   {billingDetailsError.address.country}
