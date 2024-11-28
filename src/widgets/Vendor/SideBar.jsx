@@ -22,7 +22,7 @@ const Sidebar = () => {
       path: "/vendor/manage-customer",
       icon: manageCustomerIcon,
     },
-    { label: "Report", path: "/vendor/report/subscription", icon: reportIcon },
+    { label: "Screen Damage", path: "/vendor/report/subscription", icon: reportIcon },
   ];
 
   useEffect(() => {
@@ -128,24 +128,16 @@ const Sidebar = () => {
                 }`}
                 key={index}
                 onClick={() =>
-                  tab.label === "Report"
-                    ? handleShowSelect(tab)
-                    : handleNavigate(tab)
+                
+                     handleNavigate(tab)
                 }
               >
-                {tab.label === "Report" ? (
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-2">
-                      <span>{tab.icon}</span>
-                      <span>{tab.label}</span>
-                    </div>
-                  </div>
-                ) : (
+                
                   <div className="flex items-center space-x-2">
                     <span>{tab.icon}</span>
                     <span>{tab.label}</span>
                   </div>
-                )}
+                
               </li>
             ))}
             <div>
@@ -167,7 +159,7 @@ const Sidebar = () => {
                     }}
                   >
                     <span className="text-xs text-gray-400">•</span>
-                    <span>API</span>
+                    <span>Create API</span>
                   </button>
                 </div>
               )}

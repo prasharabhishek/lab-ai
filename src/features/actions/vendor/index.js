@@ -1,5 +1,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { generateKeys, getAllScretKeys, getProfile, updateProfile, changePassword, updateProfileImage } from "../../services/vendor";
+import { generateKeys, getAllScretKeys, getProfile, 
+  updateProfile, changePassword, uploadImage, deleteKey
+ } from "../../services/vendor";
 
 
 
@@ -25,14 +27,16 @@ export const generateKeysAsync = createAsyncThunk("vendor/generateKeys", async (
 });
 
 
-// export const deleteKeyAsync = createAsyncThunk("vendor/deleteKey", async (id) => {
-//   try {
-//     const response = await deleteKey(id);
-//     return response;
-//   } catch (error) {
-//     throw error;
-//   }
-// });
+export const deleteKeyAsync = createAsyncThunk("vendor/deleteKey", async (id) => {
+  try {
+    const response = await deleteKey(id);
+    return response;
+  } catch (error) {
+    throw error;
+  }
+});
+
+
 
 export const getProfileAsync = createAsyncThunk("vendor/getProfile", async () => {
   try {
@@ -63,12 +67,21 @@ export const changePasswordAsync = createAsyncThunk("vendor/changePassword", asy
   }
 });
 
-export const updateProfileImageAsync = createAsyncThunk("vendor/updateProfileImage", async (payload) => {
+export const uploadImageAsync = createAsyncThunk("vendor/uploadImage", async (payload) => {
   try {
-    const response = await updateProfileImage(payload);
+    const response = await uploadImage(payload);
     return response;
   } catch (error) {
     throw error;
   }
 });
+
+// export const updateProfileImageAsync = createAsyncThunk("vendor/updateProfileImage", async (payload) => {
+//   try {
+//     const response = await updateProfileImage(payload);
+//     return response;
+//   } catch (error) {
+//     throw error;
+//   }
+// });
 

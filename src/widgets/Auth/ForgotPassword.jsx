@@ -1,27 +1,25 @@
 import React, { useEffect, useState } from "react";
 import { Logo, loginLogoIcon, userIcon } from "../../assets/codSVG/AllSVG";
 import { useDispatch, useSelector } from "react-redux";
-import { loginAsync, registerAsync } from "../../features/actions/auth";
+import { forgotPasswordAsync } from "../../features/actions/auth/index.js";
 import { NavLink, useNavigate, useParams } from "react-router-dom";
 import { FaArrowLeft } from "react-icons/fa";
 import { CiMail } from "react-icons/ci";
+import { toast } from "react-toastify";
 
 export default function ForgotPassword() {
   const dispatch = useDispatch();
   const { name } = useParams();
   const navigate = useNavigate();
-  const { login } = useSelector((state) => state.auth);
+  // const { login } = useSelector((state) => state.auth);
 
-  console.log(name, "a'dlasd");
+  console.log(name, "name");
   const [values, setValues] = useState({
-    companyName: name,
     email: "",
-    password: "",
   });
   console.log(values, "values");
   const [errors, setErrors] = useState({
     email: "",
-    password: "",
   });
 
   const [submit, setSubmit] = useState(false);
@@ -43,40 +41,71 @@ export default function ForgotPassword() {
       newErrors.email = "Invalid email format";
     }
 
-    if (!values.password) {
-      newErrors.password = "password is required";
-    }
-
     return newErrors;
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setErrors(validateForm(values));
-    setSubmit(true);
+    const validationErrors = validateForm();
+    setErrors(validationErrors);
+  
+    if (Object.keys(validationErrors).length === 0) {
+      setSubmit(true);
+    }
   };
 
   useEffect(() => {
     if (submit) {
-      if (Object.keys(errors).length == 0) {
-        let formData = new FormData(); // Resetting the formData
-        console.log(values, "valuessadas");
-        Object.keys(values).forEach((key) => {
-          formData.append(key, values[key]);
-        });
+      const payload = {
+        email: values.email,
+      };
 
-        dispatch(loginAsync(formData));
-      }
-      setSubmit(false);
-    }
-  }, [submit]);
+      dispatch(forgotPasswordAsync(payload))
+      .unwrap()
+      .then((response) => {
+        resetForm();
+        toast.success(response.message);
+      })
+      .catch((error) => {
+        const errorMessage = error.message || "Failed to send reset instructions";
+        setErrors({ email: errorMessage });
+        toast.error(errorMessage);
+      });
 
-  useEffect(() => {
-    if (login.statusCode == 200) {
-      localStorage.setItem("token", login.token);
-      navigate("/vendor");
-    }
-  }, [login]);
+    setSubmit(false);
+  }
+}, [submit, dispatch]);
+
+
+
+  const resetForm = () => {
+    setValues({
+      email: ""
+    });
+  };
+
+
+  // useEffect(() => {
+  //   if (submit) {
+  //     if (Object.keys(errors).length == 0) {
+  //       let formData = new FormData(); // Resetting the formData
+  //       console.log(values, "valuessadas");
+  //       Object.keys(values).forEach((key) => {
+  //         formData.append(key, values[key]);
+  //       });
+
+  //       dispatch(loginAsync(formData));
+  //     }
+  //     setSubmit(false);
+  //   }
+  // }, [submit]);
+
+  // useEffect(() => {
+  //   if (login.statusCode == 200) {
+  //     localStorage.setItem("token", login.token);
+  //     navigate("/vendor");
+  //   }
+  // }, [login]);
 
   return (
     <div className="grid grid-cols-12 border-r-2 p-20 h-screen	 bg-cover bg-grey bg-center bg-login text-white ">
@@ -114,7 +143,7 @@ export default function ForgotPassword() {
               </label>
               <div class="relative mb-6">
                 <div class="absolute inset-y-0 start-3 flex items-center text-3xl">
-                <CiMail />
+                  <CiMail />
 
                 </div>
 
@@ -138,13 +167,16 @@ export default function ForgotPassword() {
               >
                 Submit
               </button>
-           
-            <div>
-            <span className="font-bold mt-24  px-1 flex justify-center items-center	">
-                <FaArrowLeft />
-                <span className="px-2">Back to login</span>
-              </span>
-            </div>
+
+              <div>
+                <span
+                  className="font-bold mt-24 px-1 flex justify-center items-center cursor-pointer"
+                  onClick={() => navigate(-1)}
+                >
+                  <FaArrowLeft />
+                  <span className="px-2">Back to login</span>
+                </span>
+              </div>
             </form>
           </div>
         </div>

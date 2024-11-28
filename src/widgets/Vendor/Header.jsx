@@ -1,17 +1,22 @@
 /// Header.jsx
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import profile from "../../assets/user.png";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import routes from "../../Routes";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { logoutAsync } from "../../features/actions/auth/index.js"
+import { getProfileAsync } from "../../features/actions/vendor/index.js";
 
 const Header = ({ toggleSidebar }) => {
   const location = useLocation();
   const dispatch = useDispatch();
   const navigate =  useNavigate()
-  const [open, setOpen] = useState(false);
 
+  const { profileData, assets } = useSelector(state => state.vendor);
+
+
+  const [open, setOpen] = useState(false);
+  const [user, setUser] = useState({});
   const handleOpenProfile = () => {
     setOpen(!open);
   };
@@ -47,6 +52,23 @@ const Header = ({ toggleSidebar }) => {
     setOpen(!open);
     navigate("/vendor/profile")
   }
+
+  const handleNavigate = (data) =>{
+    navigate(data)
+  }
+
+  useEffect(() => {
+      if(profileData)
+      {
+        console.log(profileData, "profileData")
+        setUser(profileData)
+      }
+  }, [profileData])
+  
+  useEffect(() => {
+    console.log("Profile data:", profileData);
+    dispatch(getProfileAsync());
+  }, [dispatch]);
   return (
     <header className="bg-[#FFFFFF] text-greem-c p-4 flex justify-between items-center">
       <div>
@@ -60,8 +82,8 @@ const Header = ({ toggleSidebar }) => {
             aria-expanded="false"
             onClick={handleOpenProfile}
           >
-            <img src={profile} alt=""  className="w-8 h-8 rounded-full object-cover" />
-            <span>sanjeev</span>
+            <img src={user.avatar ? user.avatar : profile} alt=""  className="w-8 h-8 rounded-full object-cover" />
+            <span>{user.name ? user.name : "Guest"}</span>
             <svg
               className="h-5 w-5"
               viewBox="0 0 20 20"

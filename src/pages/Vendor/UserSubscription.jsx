@@ -8,6 +8,7 @@ import {
   ViewSunLightIcon,
   ViewVibrationIcon,
   celanderIcon,
+  copyClipIcon,
   crossIcon,
   generateApiIcon,
   pricingIcon,
@@ -37,170 +38,174 @@ import CompanyMotorola from "../../assets/CompanyMotorola.png";
 import companySamSung from "../../assets/companySamSung.png";
 import companyRedmi from "../../assets/companyRedmi.png";
 import companyOneplue from "../../assets/companyOneplue.png";
+import { useNavigate } from "react-router-dom";
 export default function UserSubscription() {
-  const [timeFrame, setTimeFrame] = useState("Daily");
+  const navigate = useNavigate()
+  const [timeFrame, setTimeFrame] = useState();
+  console.log(timeFrame, "timeFrame")
   const [size, setSize] = useState(null);
 
-  const handleOpen = (value) => setSize(value);
+  const [curlType, setcurlType] = useState([])
 
-  const data = [
-    { name: "MON", uv: 2000 },
-    { name: "TUE", uv: 1000 },
-    { name: "WED", uv: 1150 },
-    { name: "THU", uv: 2000 },
-    { name: "FRI", uv: 1500 },
-    { name: "SAT", uv: 3000 },
-    { name: "SUN", uv: 2000 },
-  ];
+  const [text, setText] = useState(`curl --location 'http://10.8.23.59:8503/prediction' \
+                --header 'api-key: <api key here>' \
+                --form 'image=@"/path/to/file"' `);
+
+  const handleCopy = () => {
+    if (text) {
+      navigator.clipboard.writeText(text)
+        .then(() => alert("Text copied to clipboard!"))
+        .catch(() => alert("Failed to copy text."));
+    } else {
+      alert("Nothing to copy!");
+    }
+  };
+
+  const handleOpenModel = () => {
+    navigate("/vendor/report/api");
+  }
+
   useEffect(() => {
-    // Initialize flatpickr on the input element
-    flatpickr("#datepicker-autohide", {
-      allowInput: true,
-      dateFormat: "Y-m-d",
-    });
-  }, []);
+    let data = [
+      {
+        label: "curl",
+        value: `curl --location 'http://10.8.23.59:8503/prediction' \
+                --header 'api-key: <api key here>' \
+                --form 'image=@"/path/to/file"'`
+      },
+      {
+        label: 'Python - request',
+        value: `import requests
+                url = "http://10.8.23.59:8503/prediction"
+                payload = {}
+                files=[
+                  ('image',('file',open('/path/to/file','rb'),'application/octet-stream'))
+                ]
+                headers = {
+                  'api-key': '<api key here>'
+                }
+                response = requests.request("POST", url, headers=headers, data=payload, files=files)
+                print(response.text)
+`
+      },
+      {
+        label: "Node- Request",
+        value: `var request = require('request');
+                var fs = require('fs');
+                var options = {
+                  'method': 'POST',
+                  'url': 'http://10.8.23.59:8503/prediction',
+                  'headers': {
+                    'api-key': '<api key here>'
+                  },
+                  formData: {
+                    'image': {
+                      'value': fs.createReadStream('/path/to/file'),
+                      'options': {
+                        'filename': 'filename'
+                        'contentType': null
+                      }
+                    }
+                  }
+                };
+                request(options, function (error, response) {
+                  if (error) throw new Error(error);
+                  console.log(response.body);
+                });
+`
+      },
+     
+      {
+        label: "PHP- Request",
+        value: `<?php
+                require_once 'HTTP/Request2.php';
+                $request = new HTTP_Request2();
+                $request->setUrl('http://10.8.23.59:8503/prediction');
+                $request->setMethod(HTTP_Request2::METHOD_POST);
+                $request->setConfig(array(
+                  'follow_redirects' => TRUE
+                ));
+                $request->setHeader(array(
+                  'api-key' => '<api key here>'
+                ));
+                $request->addUpload('image', '/path/to/file', 'file', '<Content-Type Header>');
+                try {
+                  $response = $request->send();
+                  if ($response->getStatus() == 200) {
+                    echo $response->getBody();
+                  }
+                  else {
+                    echo 'Unexpected HTTP status: ' . $response->getStatus() . ' ' .
+                    $response->getReasonPhrase();
+                  }
+                }
+                catch(HTTP_Request2_Exception $e) {
+                  echo 'Error: ' . $e->getMessage();
+                }`
+      }
+      ,]
+    setcurlType(data)
+  }, [])
 
-  const tableData = [
-    {
-      id: "01",
-      name: "Nancy Martino",
-      email: "martino@yourdomain.com",
-      phone: "+01 123 4567 890",
-      device: "ONEPLUS",
-      issues: ["Screen Damage", "Battery Issues"],
-    },
-    {
-      id: "02",
-      name: "Nancy Martino",
-      email: "martino@yourdomain.com",
-      phone: "+01 123 4567 890",
-      device: "ONEPLUS",
-      issues: ["Screen Damage", "Battery Issues"],
-    },
-    {
-      id: "03",
-      name: "Nancy Martino",
-      email: "martino@yourdomain.com",
-      phone: "+01 123 4567 890",
-      device: "ONEPLUS",
-      issues: ["Screen Damage", "Battery Issues"],
-    },
-  ];
-
-  const features = [
-    { icon: viewMicIcon, title: "Microphone & Speakers", status: true },
-    { icon: ViewCameraIcon, title: "Cameras (front and rear)", status: true },
-    {
-      icon: ViewSunLightIcon,
-      title: "Display Brightness & Dead Pixels",
-      status: true,
-    },
-    {
-      icon: ViewGyroscopeIcon,
-      title: "Gyroscope, Compass, & Accelerometer",
-      status: false,
-    },
-    { icon: ViewBluetoothIcon, title: "Bluetooth & Wi-Fi", status: false },
-    {
-      icon: ViewFlashlightIcon,
-      title: "Flashlight & Light Sensors",
-      status: false,
-    },
-    {
-      icon: viewBatteryIcon,
-      title: "Battery Health & Charge Cycles",
-      status: true,
-    },
-    {
-      icon: viewTouchscreenIcon,
-      title: "Touchscreen, 3D Touch & Buttons",
-      status: true,
-    },
-    {
-      icon: viewFaceIdIcon,
-      title: "Face ID & Fingerprint Sensors",
-      status: false,
-    },
-    {
-      icon: viewSimCardIcon,
-      title: "SIM Card Detection & Phone Call Functionality",
-      status: "X",
-    },
-    {
-      icon: ViewVibrationIcon,
-      title: "Vibration & Headphone Jack",
-      status: "X",
-    },
-  ];
+  useEffect(()=>{
+    setText(timeFrame)
+  },[timeFrame])
   return (
     <div className="bg-white rounded-md p-2">
-      <div className="flex items-center gap-5 border-b pb-3 mx-2">
-        <div className="bg-[#F2FFFB] py-4 rounded-full w-[4rem] flex justify-center">
-          {userReportIcon}
+      <div className="flex items-center justify-between gap-5 border-b px-10 pb-3 mx-2 my-2">
+        <div className="flex items-center">
+          {" "}
+          <div className="bg-[#F2FFFB] py-4 rounded-full w-[4rem] flex justify-center">
+            {userReportIcon}
+          </div>
+          <h5 className="text-3xl mr-4 font-semibold text-greem-c ">
+            User reports
+          </h5>
         </div>
-        <h5 className="text-3xl font-semibold text-greem-c ">
-          User Activity Reports{" "}
-        </h5>
+        <div>
+          {" "}
+          <button
+            onClick={handleOpenModel}
+            className="paymentFormBtn custom-gradient-background font-bold text-white px-6 py-4 rounded-lg mt-4"
+          >
+            Generate Api keys
+          </button>
+        </div>
       </div>
-
-      <div className="grid grid-cols-1 xl:grid-cols-2 mt-4 border-b pb-5 gap-4">
+      <div className="grid grid-cols-1 xl:grid-cols-2 mt-4 border-b ">
         <div className="px-2">
-          <h5 className="text-lg md:text-xl text-greem-c pb-1">Usage Trends</h5>
-          <div className="bg-[#DFEAE6] text-greem-c p-4 md:p-5 w-full rounded-lg grid grid-cols-1 md:grid-cols-1 xl:grid-cols-2 gap-4">
-            <div className="bg-white rounded-md shadow-md p-3">
-              <h5 className="text-black font-medium text-md mt-2 ms-2">
-                Accuracy
-              </h5>
-              <div className="flex flex-col md:flex-row justify-around items-center">
-                <div className="text-center md:text-left">
-                  <h5 className="font-bold text-xl text-[#109C73]">10+</h5>
-                  <p>Complete</p>
-                </div>
-                <div>
-                  <LineChart
-                    width={150}
-                    height={100}
-                    data={data}
-                    margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
-                  >
-                    <Line
-                      type="monotone"
-                      dataKey="uv"
-                      stroke="#109C73"
-                      strokeWidth={1}
-                      dot={{ r: 0 }}
-                    />
-                  </LineChart>
-                </div>
+          <div className="w-90 px-4  bg-white rounded-lg shadow-md ">
+            <div
+              className="flex justify-between items-center bg-gray-300 py-2 px-4 cursor-pointer"
+            >
+              <div>
+                <select
+                  className="border bg-transparent p-1 rounded-full"
+                  value={timeFrame}
+                  onChange={(e) => setTimeFrame(e.target.value)}
+                >
+                  {curlType?.map((ele) => {
+                    return (
+                      <option value={ele.value}>{ele.label}</option>
+                    )
+                  })}
+                </select>
               </div>
-            </div>
-            <div className="bg-white rounded-md shadow-md p-3">
-              <h5 className="text-black font-medium text-md mt-2 ms-2">
-                False Positives/ Negatives
-              </h5>
-              <div className="flex flex-col md:flex-row justify-around items-center">
-                <div className="text-center md:text-left">
-                  <h5 className="font-bold text-xl text-[#109C73]">10+</h5>
-                  <p>Complete</p>
-                </div>
-                <div>
-                  <LineChart
-                    width={150}
-                    height={100}
-                    data={data}
-                    margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
-                  >
-                    <Line
-                      type="monotone"
-                      dataKey="uv"
-                      stroke="#109C73"
-                      strokeWidth={1}
-                      dot={{ r: 0 }}
-                    />
-                  </LineChart>
-                </div>
+              <div>
+                <span onClick={handleCopy}>
+                  {copyClipIcon}
+                </span>
               </div>
+
             </div>
+            <textarea
+              className="w-full h-60 p-4 border border-gray-300 rounded-lg ursor-not-allowed focus:outline-none focus:ring-0  "
+              placeholder="Type your text here..."
+              value={text}
+              readOnly
+              onChange={(e) => setText(e.target.value)}
+            />
+
           </div>
         </div>
         <div className="px-2">
@@ -263,6 +268,11 @@ export default function UserSubscription() {
           </div>
         </div>
       </div>
+
+
+
+
+
     </div>
   );
 }

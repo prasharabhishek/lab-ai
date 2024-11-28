@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-import { generateKeysAsync, getAllScretKeysAsync, updateProfileImageAsync,
-getProfileAsync, updateProfileAsync, changePasswordAsync} from "../../actions/vendor";
+import { generateKeysAsync, getAllScretKeysAsync, uploadImageAsync,
+getProfileAsync, updateProfileAsync, changePasswordAsync, deleteKeyAsync} from "../../actions/vendor";
 const initialState = {
   status: "idle",
   authLoading: false,
@@ -9,6 +9,7 @@ const initialState = {
   generateKeys:{},
   profileData: {},
   updatedProfile:{},
+  assets:{}
 };
 
 export const vendorSlice = createSlice({
@@ -19,6 +20,9 @@ export const vendorSlice = createSlice({
       // state.login = {};
       // state.register = {};
       // state.changePassword = {}
+    },
+    setAvatar(state, action) {
+      state.avatar = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -56,20 +60,21 @@ export const vendorSlice = createSlice({
       })
 
 
-      // .addCase(deleteKeyAsync.pending, (state) => {
-      //   state.authLoading = true;
-      //   state.status = "idle";
-      // })
-      // .addCase(deleteKeyAsync.fulfilled, (state, action) => {
-      //   state.status = "200";
-      //   state.authLoading = false;
-      //   // state.generateKeys = action.payload;
-      // })
-      // .addCase(deleteKeyAsync.rejected, (state, action) => {
-      //   state.status = "idle";
-      //   state.authLoading = false;
-      //   state.error = "invalid credential";
-      // })
+      .addCase(deleteKeyAsync.pending, (state) => {
+        state.authLoading = true;
+        state.status = "idle";
+        state.error = null;
+      })
+      .addCase(deleteKeyAsync.fulfilled, (state, action) => {
+        state.authLoading = false;
+        state.status = "200";
+        // Optionally handle successful deletion logic here
+      })
+      .addCase(deleteKeyAsync.rejected, (state, action) => {
+        state.authLoading = false;
+        state.status = "error";
+        state.error = action.payload;
+      })
 
 
 
@@ -118,23 +123,23 @@ export const vendorSlice = createSlice({
         state.error = "invalid credential";
       })
 
-      .addCase(updateProfileImageAsync.pending, (state) => {
-        state.authLoading = true;
-        state.status = "idle";
+      .addCase(uploadImageAsync.pending, (state) => {
+        state.loading = true;
+        state.error = null;
       })
-      .addCase(updateProfileImageAsync.fulfilled, (state, action) => {
-        state.status = "200";
-      //  state.status = action.payload.status;  Assuming status is in the response
-        state.authLoading = false;
+      .addCase(uploadImageAsync.fulfilled, (state, action) => {
+        state.loading = false;
+        state.assets = action.payload; // Update avatar with new URL
       })
-      .addCase(updateProfileImageAsync.rejected, (state, action) => {
-        state.status = "idle";
-        state.authLoading = false;
-        state.error = "invalid credential";
+      .addCase(uploadImageAsync.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
       })
 
   },
 });
+
+
 // export const {
 //   clearloginState,
 //   clearForgotState,

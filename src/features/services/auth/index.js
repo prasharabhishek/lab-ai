@@ -174,3 +174,25 @@ export const logout = () => {
   });
 };
 
+
+// Forgot password
+
+export const forgotPassword = (payload) => {
+  return axios.post(`${API_URL}forgot-password`, payload, {
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  });
+};
+
+
+// Reset password
+
+export const resetPassword = (payload) => {
+  return axios.post(`${API_URL}reset-password`, payload, {
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  });
+};
+

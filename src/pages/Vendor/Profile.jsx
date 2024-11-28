@@ -1,16 +1,17 @@
 import React, { useEffect, useState } from "react";
-import { updateProfileImageAsync } from "../../features/actions/vendor";
 import { editIcon, userIcon } from "../../assets/codSVG/AllSVG";
 import profile from "../../assets/user.png"
-import { getProfileAsync, updateProfileAsync, changePasswordAsync } from "../../features/actions/vendor";
+import { getProfileAsync, updateProfileAsync, changePasswordAsync, uploadImageAsync } from "../../features/actions/vendor";
 import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
 import { toast } from "react-toastify";
 export default function Profile() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [editProfile, setEditProfile] = useState(false);
-  const { profileData } = useSelector(state => state.vendor);
 
+  const { profileData, assets,updatedProfile } = useSelector(state => state.vendor);
+
+  console.log(updatedProfile, "updatedProfile")
   const [imageUrl, setImageUrl] = useState(profile); // Default to static image
   // const [uploading, setUploading] = useState(false); // For showing loading state
 
@@ -58,14 +59,27 @@ export default function Profile() {
     if (!values.phone_number) {
       newErrors.phone_number = "Phone number is required";
     }
+
+    if(!values.old_password){
+      newErrors.old_password = "Old password is required"
+    }
+
+    if(!values.new_password){
+      newErrors.new_password = "New password is required"
+    }
+
+    if(!values.confirm_password){
+      newErrors.confirm_password = "Confirm password is required"
+    }
+      
     return newErrors;
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setErrors(validateForm(values));
-    setSubmit(true);
-  };
+  // const handleSubmit = async (e) => {
+  //   e.preventDefault();
+  //   setErrors(validateForm(values));
+  //   setSubmit(true);
+  // };
 
 
   useEffect(() => {
@@ -74,38 +88,18 @@ export default function Profile() {
   }, [dispatch]);
 
 
-  //  Update form values when profileData changes
-  useEffect(() => {
-    if (profileData) {
-      setValues({
-        name: profileData.name || "",
-        email: profileData.email || "",
-        phone_number: profileData.phone_number || "",
-      });
-    }
-  }, [profileData]);
+ // Update form values and avatar when profileData changes
+ useEffect(() => {
+  if (profileData) {
+    setValues({
+      name: profileData.name || "",
+      email: profileData.email || "",
+      phone_number: profileData.phone_number || "",
+    });
 
+  }
+}, [profileData, dispatch]);
 
-  // useEffect(() => {
-  //   if (submit) {
-  //     if (Object.keys(errors).length == 0) {
-  //       let formData = new FormData(); // Resetting the formData
-  //       console.log(values, "valuessadas");
-  //       Object.keys(values).forEach((key) => {
-  //         formData.append(key, values[key]);
-  //       });
-  //       let config = {
-  //         headers: {
-  //           token: localStorage.getItem("token"),
-  //           "Content-Type": "application/json",
-  //         },
-  //       };
-
-  //       dispatch(generateKeysAsync({ formData, config }));
-  //     }
-  //     setSubmit(false);
-  //   }
-  // }, [submit]);
 
   const handleEditProfile = (e) => {
     e.preventDefault();
@@ -114,32 +108,22 @@ export default function Profile() {
 
   const handleSaveProfile = (e) => {
     e.preventDefault();
+    
     dispatch(updateProfileAsync({ name: values.name, phone_number: values.phone_number }));
     setEditProfile(false); // Disable edit mode after saving
   };
 
-  // Function to fetch the profile image URL
-  // const fetchProfilePicture = async () => {
-  //   try {
-  //     const response = await axios.get("http://10.8.23.132:8500/assets-upload");
-  //     if (response.data.status && response.data.file_url) {
-  //       setImageUrl(response.data.file_url); // Update state with the dynamic URL
-  //     }
-  //   } catch (error) {
-  //     console.error("Error fetching profile picture:", error);
-  //   }
-  // };
+
 
   const handleFileChange = async (event) => {
     const file = event.target.files[0];
-    console.log(file, "file");
     if (!file) return;
 
     const formData = new FormData();
-    formData.append("file", file);
+    formData.append("image", file);
 
     // Dispatch Redux action for API call
-    dispatch(updateProfileImageAsync(formData))
+    dispatch(uploadImageAsync(formData))
       .unwrap()
       .then((response) => {
         if (response?.file_url) {
@@ -153,16 +137,30 @@ export default function Profile() {
   };
 
 
-
-
-  // useEffect(() => {
-  //  fetchProfilePicture(); 
-  // }, []);
-
-
   const handleSavePassword = (e) => {
-    console.log(values, "values");
+    console.log(values, "values")
     e.preventDefault();
+
+    if(values.old_password === "" || values.new_password === "" || values.confirm_password === ""){
+      toast.error("All fields are required")
+      return
+    }
+
+    if(values.new_password !== values.confirm_password){
+      toast.error("New password and confirm password do not match")
+      return
+    }
+
+    if(values.old_password === values.new_password){
+      toast.error("Old password and new password cannot be the same")
+      return
+    }
+
+    //add the condition if there is empty field
+
+
+
+
     dispatch(changePasswordAsync({
       old_password: values.old_password,
       new_password: values.new_password,
@@ -181,7 +179,17 @@ export default function Profile() {
     setEditProfile(false);
   }
 
-
+useEffect(() => {
+  if (assets.statusCode == 200) {
+    dispatch(updateProfileAsync({ avatar: assets.data.image_url }));
+  }
+}, [assets]);
+useEffect(() => {
+  if (updatedProfile.statusCode == 200) {
+console.log(updatedProfile, "updatedProfile")
+    dispatch(getProfileAsync());
+  }
+},[updatedProfile])
   const items = [
     {
       title: "Personal Information",
@@ -205,6 +213,9 @@ export default function Profile() {
                   error={errors.name}
                   onChange={inputHandler("name")}
                   disabled={!editProfile}
+                  style={{
+                    cursor: editProfile ? "text" : "not-allowed",
+                  }}
                 />
 
                 <span class="pointer-events-none  absolute start-2.5 top-0 -translate-y-1/2  p-0.5 text-xs text-yellow peer-focus:text-[#3E3E3E] transition-all peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-sm peer-focus:top-3 peer-focus:text-xs">
@@ -228,6 +239,9 @@ export default function Profile() {
                   value={values.email}
                   error={errors.email}
                   disabled
+                  style={{
+                    cursor: "not-allowed",
+                  }}
                 // onChange={inputHandler("email")}
                 />
 
@@ -235,9 +249,9 @@ export default function Profile() {
                   Email
                 </span>
               </label>
-              {errors.email ? (
+              {/* {errors.email ? (
                 <span classemail="error">{errors.email}</span>
-              ) : null}
+              ) : null} */}
             </div>
             <div className="m-4">
               <label
@@ -253,6 +267,9 @@ export default function Profile() {
                   error={errors.phone_number}
                   onChange={inputHandler("phone_number")}
                   disabled={!editProfile}
+                  style={{
+                    cursor: editProfile ? "text" : "not-allowed",
+                  }}
                 />
 
                 <span class="pointer-events-none  absolute start-2.5 top-0 -translate-y-1/2  p-0.5 text-xs text-yellow peer-focus:text-[#3E3E3E] transition-all peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-sm peer-focus:top-3 peer-focus:text-xs">
@@ -260,7 +277,7 @@ export default function Profile() {
                 </span>
               </label>
               {errors.phone_number ? (
-                <span classphoneNumber="error">{errors.phone_number}</span>
+                <span className="error">{errors.phone_number}</span>
               ) : null}
             </div>
           </div>
@@ -435,7 +452,7 @@ export default function Profile() {
         <div className="ps-2 col-span-4 mr-20">
           <div className="relative flex justify-center">
             <img
-              src={imageUrl}
+              src={assets?.statusCode== 200 ? assets?.data?.image_url :profileData.avatar ? profileData.avatar : imageUrl}
               alt="Profile"
               className="w-3/4 h-3/4 rounded-full object-cover border border-gray-300"
             />

@@ -53,31 +53,27 @@ export const generateKeys = ({formData, config}) => {
 };
 
 
-// export const deleteKey = (id) => {
-//   return new Promise((resolve, reject) => {
-//     axios
-//       .delete(`${API_URL}delete-api-key`, {
-//         headers: {
-//           'Content-Type': 'application/json',
-//           'token': localStorage.getItem('token'),
-//         },  
-//         data: { id }, // Include the ID in the body as per your API
-//       })
-//       .then((response) => {
-//         toast.success(response.data.message);
-//         resolve(response.data);
-//       })
-//       .catch((error) => {
-//         if (error.response) {
-//           reject(error.response.data);
-//         } else if (error.request) {
-//           reject("No response received");
-//         } else {
-//           reject(error.message);
-//         }
-//       });
-//   });
-// }
+export const deleteKey = async (id) => {
+  try {
+    const response = await axios.delete(`${API_URL}delete-api-key`, {
+      headers: {
+        'Content-Type': 'application/json',
+        token: localStorage.getItem('token'),
+      },
+      data: { id },
+    });
+    toast.success(response.data.message);
+    return response.data;
+  } catch (error) {
+    if (error.response) {
+      toast.error(error.response.data.message || "Something went wrong.");
+      throw new Error(error.response.data);
+    } else {
+      toast.error("An unexpected error occurred.");
+      throw new Error("No response received");
+    }
+  }
+};
 
 export const getProfile = () => {
   return new Promise((resolve, reject) => {
@@ -156,14 +152,17 @@ export const changePassword = (userData) => {
   });
 };
 
-export const updateProfileImage = (payload) => {
+
+
+export const uploadImage = (payload) => {
   return new Promise((resolve, reject) => {
     axios
-      .post(`${API_URL}assets-upload`, payload, {
+    .post(`${API_URL}assets-upload`, payload, {
         headers: { "Content-Type": "multipart/form-data" },
       })
       .then((response) => {
         // toast.success(response.data.message);
+        console.log(response, "responseresponse")
         resolve(response.data);
       })
       .catch((error) => {

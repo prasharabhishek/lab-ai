@@ -8,7 +8,9 @@ import {
   fetchUserReports,
   fetchReportedIssue,
   reportDeviceIssueAsync,
-  logoutAsync
+  logoutAsync, 
+  forgotPasswordAsync,
+  resetPasswordAsync,
 
 } from "../../actions/auth";
 const initialState = {
@@ -182,10 +184,42 @@ export const authSlice = createSlice({
       .addCase(reportDeviceIssueAsync.rejected, (state, action) => {
         state.authLoading = false;
         state.error = action.error.message;
-      });
+      })
+
+
+      // Forgot password
+      .addCase(forgotPasswordAsync.pending, (state) => {
+        state.authLoading = true;
+        state.error = null;
+      })
+      .addCase(forgotPasswordAsync.fulfilled, (state, action) => {
+        state.authLoading = false;
+        state.forgotPassword = action.payload;
+      })
+      .addCase(forgotPasswordAsync.rejected, (state, action) => {
+        state.authLoading = false;
+        state.error = action.error.message;
+      })
+
+      // Reset password
+      .addCase(resetPasswordAsync.pending, (state) => {
+        state.authLoading = true;
+        state.error = null;
+      })
+      .addCase(resetPasswordAsync.fulfilled, (state, action) => {
+        state.authLoading = false;
+        state.resetPassword = action.payload;
+      })
+      .addCase(resetPasswordAsync.rejected, (state, action) => {
+        state.authLoading = false;
+        state.error = action.error.message;
+      })
 
   },
-});
+}
+)
+
+
 export const {
   clearloginState,
   clearForgotState,
