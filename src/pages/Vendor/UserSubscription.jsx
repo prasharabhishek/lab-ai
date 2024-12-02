@@ -39,21 +39,31 @@ import companySamSung from "../../assets/companySamSung.png";
 import companyRedmi from "../../assets/companyRedmi.png";
 import companyOneplue from "../../assets/companyOneplue.png";
 import { useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { getPaymentDetailsAsync } from "../../features/actions/auth";
+import moment from "moment";
 export default function UserSubscription() {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const { authLoading, paymentDetails } = useSelector((state) => state.auth);
+
   const [timeFrame, setTimeFrame] = useState();
-  console.log(timeFrame, "timeFrame")
+
   const [size, setSize] = useState(null);
-
-  const [curlType, setcurlType] = useState([])
-
-  const [text, setText] = useState(`curl --location 'http://10.8.23.59:8503/prediction' \
+  const [payementDetail, setpayementDetail] = useState({});
+  const [curlType, setcurlType] = useState([]);
+  const [
+    text,
+    setText,
+  ] = useState(`curl --location 'http://10.8.23.59:8503/prediction' \
                 --header 'api-key: <api key here>' \
                 --form 'image=@"/path/to/file"' `);
 
   const handleCopy = () => {
     if (text) {
-      navigator.clipboard.writeText(text)
+      navigator.clipboard
+        .writeText(text)
         .then(() => alert("Text copied to clipboard!"))
         .catch(() => alert("Failed to copy text."));
     } else {
@@ -63,7 +73,7 @@ export default function UserSubscription() {
 
   const handleOpenModel = () => {
     navigate("/vendor/report/api");
-  }
+  };
 
   useEffect(() => {
     let data = [
@@ -71,10 +81,10 @@ export default function UserSubscription() {
         label: "curl",
         value: `curl --location 'http://10.8.23.59:8503/prediction' \
                 --header 'api-key: <api key here>' \
-                --form 'image=@"/path/to/file"'`
+                --form 'image=@"/path/to/file"'`,
       },
       {
-        label: 'Python - request',
+        label: "Python - request",
         value: `import requests
                 url = "http://10.8.23.59:8503/prediction"
                 payload = {}
@@ -86,7 +96,7 @@ export default function UserSubscription() {
                 }
                 response = requests.request("POST", url, headers=headers, data=payload, files=files)
                 print(response.text)
-`
+`,
       },
       {
         label: "Node- Request",
@@ -112,9 +122,9 @@ export default function UserSubscription() {
                   if (error) throw new Error(error);
                   console.log(response.body);
                 });
-`
+`,
       },
-     
+
       {
         label: "PHP- Request",
         value: `<?php
@@ -141,15 +151,30 @@ export default function UserSubscription() {
                 }
                 catch(HTTP_Request2_Exception $e) {
                   echo 'Error: ' . $e->getMessage();
-                }`
-      }
-      ,]
-    setcurlType(data)
-  }, [])
+                }`,
+      },
+    ];
+    setcurlType(data);
+  }, []);
 
-  useEffect(()=>{
-    setText(timeFrame)
-  },[timeFrame])
+  useEffect(() => {
+    setText(timeFrame);
+  }, [timeFrame]);
+
+  useEffect(() => {
+    let config = {
+      headers: {
+        token: localStorage.getItem("token"),
+      },
+    };
+    dispatch(getPaymentDetailsAsync(config));
+  }, []);
+
+  useEffect(() => {
+    if (paymentDetails.statusCode == 200) {
+      setpayementDetail(paymentDetails.data);
+    }
+  }, [paymentDetails]);
   return (
     <div className="bg-white rounded-md p-2">
       <div className="flex items-center justify-between gap-5 border-b px-10 pb-3 mx-2 my-2">
@@ -175,9 +200,7 @@ export default function UserSubscription() {
       <div className="grid grid-cols-1 xl:grid-cols-2 mt-4 border-b ">
         <div className="px-2">
           <div className="w-90 px-4  bg-white rounded-lg shadow-md ">
-            <div
-              className="flex justify-between items-center bg-gray-300 py-2 px-4 cursor-pointer"
-            >
+            <div className="flex justify-between items-center bg-gray-300 py-2 px-4 cursor-pointer">
               <div>
                 <select
                   className="border bg-transparent p-1 rounded-full"
@@ -185,18 +208,13 @@ export default function UserSubscription() {
                   onChange={(e) => setTimeFrame(e.target.value)}
                 >
                   {curlType?.map((ele) => {
-                    return (
-                      <option value={ele.value}>{ele.label}</option>
-                    )
+                    return <option value={ele.value}>{ele.label}</option>;
                   })}
                 </select>
               </div>
               <div>
-                <span onClick={handleCopy}>
-                  {copyClipIcon}
-                </span>
+                <span onClick={handleCopy}>{copyClipIcon}</span>
               </div>
-
             </div>
             <textarea
               className="w-full h-60 p-4 border border-gray-300 rounded-lg ursor-not-allowed focus:outline-none focus:ring-0  "
@@ -205,7 +223,6 @@ export default function UserSubscription() {
               readOnly
               onChange={(e) => setText(e.target.value)}
             />
-
           </div>
         </div>
         <div className="px-2">
@@ -218,16 +235,20 @@ export default function UserSubscription() {
                 {pricingIcon}
                 <div>
                   <h5 className="text-[#2C2C2C] font-medium text-xl md:text-2xl">
-                    Starter
+                    {payementDetail?.plan}
                   </h5>
                   <p className="text-[#109C73] text-sm md:text-base">
-                    36 days Remaining
+                    {moment(paymentDetails?.data?.expiration_date).diff(
+                      moment(),
+                      "days"
+                    )}{" "}
+                    days Remaining
                   </p>
                 </div>
               </div>
               <div>
                 <h5 className="text-[#2C2C2C] text-end  text-3xl md:text-4xl">
-                  <span className="font-bold">$20 </span>
+                  <span className="font-bold">${payementDetail?.amount} </span>
                   <span className="text-lg md:text-base text-[#109C73]">
                     {" "}
                     per month
@@ -248,7 +269,7 @@ export default function UserSubscription() {
                 {TotalUserIcon}
                 <div>
                   <h5 className="text-[#2C2C2C] font-medium text-base md:text-2xl">
-                    Total users
+                    Total API hits
                   </h5>
                   <p className="font-bold	text-[#2C2C2C] text-3xl	">30</p>
                 </div>
@@ -258,7 +279,7 @@ export default function UserSubscription() {
                   {userNewSignUpIcon}
                   <div>
                     <h5 className="text-[#2C2C2C] font-medium text-base md:text-2xl">
-                      Total users
+                      API hits left
                     </h5>
                     <p className="font-bold	text-[#2C2C2C] text-3xl	">30</p>
                   </div>
@@ -268,11 +289,6 @@ export default function UserSubscription() {
           </div>
         </div>
       </div>
-
-
-
-
-
     </div>
   );
 }

@@ -10,7 +10,8 @@ import {
   reportDeviceIssue,
   logout,
   forgotPassword,
-  resetPassword
+  resetPassword,
+  getPaymentDetails
 
 } from "../../services/auth";
 
@@ -125,6 +126,15 @@ export const forgotPasswordAsync = createAsyncThunk("auth/forgot-password", asyn
 export const resetPasswordAsync = createAsyncThunk("auth/reset-password", async (payload) => {
   try {
     const response = await resetPassword(payload);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+});
+
+export const getPaymentDetailsAsync = createAsyncThunk("payment/getPaymentDetails", async (payload) => {
+  try {
+    const response = await getPaymentDetails(payload);
     return response.data;
   } catch (error) {
     throw error;

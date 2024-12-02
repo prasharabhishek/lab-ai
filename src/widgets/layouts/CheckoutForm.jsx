@@ -39,7 +39,7 @@ const cardStyle = {
   },
 };
 
-const Payment = ({ price }) => {
+const Payment = ({ price, plan }) => {
   const stripe = useStripe();
   const elements = useElements();
   const navigate = useNavigate();
@@ -175,6 +175,7 @@ const Payment = ({ price }) => {
             email: billingDetails.email,
             startDate: "2024-10-24 11:09:17",
             endDate: "2024-10-24 11:09:17",
+            plan:plan
           };
           dispatch(saveTransactionAsync(payload));
         } else {

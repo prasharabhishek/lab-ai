@@ -7,8 +7,9 @@ const prod = {
 
 const dev = {
     url: {
-        // API_URL: ` http://localhost:3000`,
-        API_URL:`http://10.8.23.59:2000/`,   // gaganpreet kaur ip 
+        // API_URL: `http://10.8.18.130:6969/`,
+        API_URL:`http://10.8.23.59:6969/`,   // gaganpreet kaur ip 
+        
         IMAGE_UPLOAD : `http://10.8.23.59:2000/`
     }
 }

@@ -196,3 +196,30 @@ export const resetPassword = (payload) => {
   });
 };
 
+
+
+
+
+export const getPaymentDetails = (payload) => {
+  return new Promise((resolve, reject) => {
+
+    axios
+      .get(`${API_URL}subscription-detail`, payload)
+      .then((response) => {
+        // toast.success(response.data.message);
+        resolve(response);
+      })
+
+      .catch((error) => {
+        console.log(error.response?.data, "error ")
+        if (error.response) {
+          toast.error(error.response.data.message);
+          reject(error.response.data);
+        } else if (error.request) {
+          reject("No response received");
+        } else {
+          reject(error.message);
+        }
+      });
+  });
+}
