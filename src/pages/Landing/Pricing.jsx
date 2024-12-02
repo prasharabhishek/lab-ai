@@ -33,8 +33,11 @@ export default function Pricing() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [size, setSize] = React.useState(null);
   const [payingPrice, setPayingPrice] = useState(0);
-  const handleOpen = (value, price) => {
+  const [planName, setplanName] = useState("");
+
+  const handleOpen = (value, price, planName) => {
     setPayingPrice(price);
+    setplanName(planName)
     setSize(value);
   };
 
@@ -50,7 +53,7 @@ export default function Pricing() {
     {
       id: "01",
       price: 10,
-      planName: "Start Plan",
+      planName: "Starter Plan",
       details: [
         "Ideal for startups and small businesses with up to 2,000 API calls per month.",
         "Get started with accurate screen damage detection without breaking the bank.",
@@ -261,7 +264,7 @@ export default function Pricing() {
               : " font-bold text-white px-6 py-2 rounded-lg mt-4 bg-greem-c  group-hover:bg-white group-hover:text-white "
           }
           onClick={() => {
-            handleOpen("sm", price);
+            handleOpen("sm", price, planName);
           }}
         >
           Choose Plan
@@ -330,6 +333,7 @@ export default function Pricing() {
             >
               <CheckoutForm
                 price={payingPrice}
+                plan={planName}
               />
             </Elements>
           )}

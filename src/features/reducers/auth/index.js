@@ -11,6 +11,7 @@ import {
   logoutAsync, 
   forgotPasswordAsync,
   resetPasswordAsync,
+  getPaymentDetailsAsync,
 
 } from "../../actions/auth";
 const initialState = {
@@ -22,6 +23,7 @@ const initialState = {
   login: {},
   tableData: [],
   selectedReport: null,
+  paymentDetails:{}
 };
 
 export const authSlice = createSlice({
@@ -211,6 +213,19 @@ export const authSlice = createSlice({
         state.resetPassword = action.payload;
       })
       .addCase(resetPasswordAsync.rejected, (state, action) => {
+        state.authLoading = false;
+        state.error = action.error.message;
+      })
+
+      .addCase(getPaymentDetailsAsync.pending, (state) => {
+        state.authLoading = true;
+        state.error = null;
+      })
+      .addCase(getPaymentDetailsAsync.fulfilled, (state, action) => {
+        state.authLoading = false;
+        state.paymentDetails = action.payload;
+      })
+      .addCase(getPaymentDetailsAsync.rejected, (state, action) => {
         state.authLoading = false;
         state.error = action.error.message;
       })
