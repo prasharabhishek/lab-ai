@@ -57,6 +57,10 @@ import {
   reportDeviceIssueAsync,
   getPaymentDetailsAsync,
 } from "../../features/actions/auth/index.js";
+
+import { getVendorHistoryAsync } from "../../features/actions/vendor/index.js";
+
+
 import moment from "moment/moment.js";
 
 const Dashboard = () => {
@@ -73,6 +77,95 @@ const Dashboard = () => {
   const [timeFrame, setTimeFrame] = useState("Daily");
   const [size, setSize] = React.useState(null);
   const [payementDetail, setpayementDetail] = useState({});
+
+  const [chartData, setChartData] = useState([]);
+
+
+  const [userAnalytics, setUserAnalytics] = useState({});
+
+
+  useEffect(() => {
+
+
+    const fetchData = async () => {
+      try {
+
+        const response = await fetch("https://garfish-select-formerly.ngrok-free.app/vendor_history", {
+          method: "GET",
+          headers: {
+        'ngrok-skip-browser-warning': 'true',
+        'Content-Type': 'application/json',
+        'token': localStorage.getItem("token"),
+          },
+        });
+
+        const result = await response.json();
+
+        if (result.status) {
+          const sortedData = result.data.sort((a, b) => new Date(a.date) - new Date(b.date));
+          const transformedData = sortedData.map((item) => ({
+            name: moment(item.date).format("YYYY-MM-DD"),
+            uv: item.total_used_keys,
+          }));
+          setChartData(transformedData);
+        } else {
+          console.error("Failed to fetch data:", result.message);
+        }
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+    };
+
+
+
+    fetchData();
+  }, []);
+
+
+  useEffect(() => {
+    const fetchUserAnalytics = async () => {
+      try {
+        const response = await fetch("https://garfish-select-formerly.ngrok-free.app/user-analytics", {
+          method: "GET",
+          headers: {
+        'ngrok-skip-browser-warning': 'true',
+        'Content-Type': 'application/json',
+        'token': localStorage.getItem("token"),
+          },
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const result = await response.json();
+        console.log("Full Response:", result);
+
+        if (result.data) {
+          // Adjust accuracy and false_positives_negatives
+          const adjustedData = {
+            ...result.data,
+            accuracy:
+              result.data.accuracy > 1 ? `${result.data.accuracy - 1}+` : result.data.accuracy,
+            false_positives_negatives:
+              result.data.false_positives_negatives > 1
+                ? `${result.data.false_positives_negatives - 1}+`
+                : result.data.false_positives_negatives,
+          };
+
+          console.log("Adjusted Data:", adjustedData);
+          setUserAnalytics(adjustedData);
+        } else {
+          console.error("Failed to fetch analytics:", result.message);
+        }
+      } catch (error) {
+        console.error("Error fetching analytics:", error);
+      }
+    };
+
+    fetchUserAnalytics();
+  }, []);
+
 
   useEffect(() => {
     dispatch(fetchUserReports());
@@ -91,7 +184,9 @@ const Dashboard = () => {
   useEffect(() => {
     let config = {
       headers: {
-        token: localStorage.getItem("token"),
+        'ngrok-skip-browser-warning': 'true',
+        'Content-Type': 'application/json',
+        'token': localStorage.getItem("token"),
       },
     };
     dispatch(getPaymentDetailsAsync(config));
@@ -124,20 +219,23 @@ const Dashboard = () => {
                 {pricingIcon}
                 <div>
                   <h5 className="text-white font-medium text-xl md:text-2xl">
-                    {payementDetail?.plan}
+                    {payementDetail?.plan ? payementDetail?.plan : "Starter Plan  "}
                   </h5>
                   <p className="text-[#109C73] text-sm md:text-base">
                     {moment(paymentDetails?.data?.expiration_date).diff(
                       moment(),
                       "days"
-                    )}{" "}
+                    ) ? moment(paymentDetails?.data?.expiration_date).diff(
+                      moment(),
+                      "days"
+                    ) : 36}{" "}
                     days Remaining
                   </p>
                 </div>
               </div>
               <div>
                 <h5 className="text-white font-bold text-3xl md:text-4xl">
-                  ${payementDetail?.amount}{" "}
+                  ${payementDetail?.amount ? payementDetail?.amount : 9}{" "}
                   <span className="text-lg md:text-base text-[#109C73]">
                     {" "}
                     per month
@@ -161,7 +259,8 @@ const Dashboard = () => {
               </h5>
               <div className="flex flex-col md:flex-row justify-around items-center">
                 <div className="text-center md:text-left">
-                  <h5 className="font-bold text-xl text-[#109C73]">10+</h5>
+                  <h5 className="font-bold text-xl text-[#109C73]">{userAnalytics.accuracy
+                    }</h5>
                   <p>Complete</p>
                 </div>
                 <div>
@@ -188,7 +287,8 @@ const Dashboard = () => {
               </h5>
               <div className="flex flex-col md:flex-row justify-around items-center">
                 <div className="text-center md:text-left">
-                  <h5 className="font-bold text-xl text-[#109C73]">10+</h5>
+                  <h5 className="font-bold text-xl text-[#109C73]">{userAnalytics.false_positives_negatives
+                    }</h5>
                   <p>Complete</p>
                 </div>
                 <div>
@@ -219,7 +319,7 @@ const Dashboard = () => {
             <h5 className="text-greem-c font-semibold text-xl mb-3">
               API Performance
             </h5>
-            <select
+            {/* <select
               className="border bg-transparent p-1 rounded-full"
               value={timeFrame}
               onChange={(e) => setTimeFrame(e.target.value)}
@@ -227,9 +327,11 @@ const Dashboard = () => {
               <option value="Daily">Daily</option>
               <option value="Weekly">Weekly</option>
               <option value="Monthly">Monthly</option>
-            </select>
+            </select> */}
           </div>
-          <div className="w-full">
+
+
+          {/* <div className="w-full">
             <ResponsiveContainer width="100%" height={300}>
               <LineChart
                 data={data}
@@ -250,13 +352,39 @@ const Dashboard = () => {
                 />
               </LineChart>
             </ResponsiveContainer>
+          </div> */}
+
+
+          <div className="w-full">
+            <ResponsiveContainer width="100%" height={300}>
+              <LineChart
+                data={chartData}
+                margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
+              >
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="name" />
+                <YAxis />
+                <Tooltip
+                  contentStyle={{ backgroundColor: "#109C73", color: "white" }}
+                  labelStyle={{ color: "white" }}
+                />
+                <Line
+                  type="monotone"
+                  dataKey="uv"
+                  stroke="#109C73"
+                  strokeWidth={2}
+                />
+              </LineChart>
+            </ResponsiveContainer>
           </div>
+
+
         </div>
       </div>
 
       <div className="ps-2 mt-2">
         <h5 className="text-xl text-greem-c pb-1">Summary Metrics</h5>
-        <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-4 border-b pb-5">
+        <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-4 mt-4 border-b pb-5">
           <div className="ps-2 mr-3 border rounded-lg">
             <div className="bg-white py-6 w-full rounded-lg">
               <div className="flex justify-between items-center px-5">
@@ -269,7 +397,8 @@ const Dashboard = () => {
                   </div>
                 </div>
                 <div>
-                  <h5 className="text-black font-bold text-4xl">30</h5>
+                  <h5 className="text-black font-bold text-4xl">{userAnalytics.total_diagnostics_performed
+                  }</h5>
                 </div>
               </div>
             </div>
@@ -287,7 +416,8 @@ const Dashboard = () => {
                   </div>
                 </div>
                 <div>
-                  <h5 className="text-black font-bold text-4xl">30</h5>
+                  <h5 className="text-black font-bold text-4xl">{userAnalytics.total_users
+                    }</h5>
                 </div>
               </div>
             </div>
@@ -305,35 +435,19 @@ const Dashboard = () => {
                   </div>
                 </div>
                 <div>
-                  <h5 className="text-black font-bold text-4xl">30</h5>
+                  <h5 className="text-black font-bold text-4xl">{userAnalytics.active_users
+                    }</h5>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="ps-2 mr-3 border rounded-lg">
-            <div className="bg-white py-6 w-full rounded-lg">
-              <div className="flex justify-between items-center px-5">
-                <div className="flex items-center gap-3">
-                  {totalDevices}
-                  <div>
-                    <h5 className="text-[#2C2C2C] font-medium text-md">
-                      Total devices diagnosed
-                    </h5>
-                  </div>
-                </div>
-                <div>
-                  <h5 className="text-black font-bold text-4xl">30</h5>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
 
       <div className="ps-2 mt-2">
         <h5 className="text-xl text-greem-c pb-1">Device Breakdown</h5>
-        <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-3 xl:grid-cols-5 mt-4 border-b pb-5  ">
+        <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-3 xl:grid-cols-6 mt-4 border-b pb-5  ">
           <div className="ps-2 mr-3 border-r-2">
             <div className=" text-white py-6 w-full rounded-lg">
               <div className="flex justify-between items-center px-2">
@@ -386,6 +500,18 @@ const Dashboard = () => {
             </div>
           </div>
 
+          <div className="ps-2 mr-3 border-r-2">
+            <div className=" text-white py-6 w-full rounded-lg">
+              <div className="flex justify-between items-center px-2">
+                <div className="flex items-center gap-5">
+                  <img src={companyRedmi} alt="" />
+                </div>
+                <div>
+                  <h5 className="text-black font-bold text-4xl">75%</h5>
+                </div>
+              </div>
+            </div>
+          </div>
           <div className="ps-2 mr-3 border-r-2">
             <div className=" text-white py-6 w-full rounded-lg">
               <div className="flex justify-between items-center px-2">

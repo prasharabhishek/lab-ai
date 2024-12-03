@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 import { generateKeysAsync, getAllScretKeysAsync, uploadImageAsync,
-getProfileAsync, updateProfileAsync, changePasswordAsync, deleteKeyAsync} from "../../actions/vendor";
+getProfileAsync, updateProfileAsync, changePasswordAsync, deleteKeyAsync, getVendorHistoryAsync} from "../../actions/vendor";
 const initialState = {
   status: "idle",
   authLoading: false,
@@ -136,6 +136,21 @@ export const vendorSlice = createSlice({
         state.error = action.payload;
       })
 
+
+      .addCase(getVendorHistoryAsync.pending, (state) => {
+        state.authLoading = true;
+        state.status = "idle";
+      })
+      .addCase(getVendorHistoryAsync.fulfilled, (state, action) => {
+        state.status = "200";
+        state.authLoading = false;
+        state.vendorHistory = action.payload;
+      })
+      .addCase(getVendorHistoryAsync.rejected, (state, action) => {
+        state.status = "idle";
+        state.authLoading = false;
+        state.error = "invalid credential";
+      });
   },
 });
 

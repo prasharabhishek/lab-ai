@@ -57,8 +57,9 @@ export const deleteKey = async (id) => {
   try {
     const response = await axios.delete(`${API_URL}delete-api-key`, {
       headers: {
+        'ngrok-skip-browser-warning': 'true',
         'Content-Type': 'application/json',
-        token: localStorage.getItem('token'),
+        'token': localStorage.getItem('token'),
       },
       data: { id },
     });
@@ -80,6 +81,7 @@ export const getProfile = () => {
     axios
       .get(`${API_URL}get-profile`, {
         headers: {
+          'ngrok-skip-browser-warning': 'true',
           'Content-Type': 'application/json',
           'token': localStorage.getItem('token'),
         },
@@ -106,6 +108,7 @@ export const updateProfile = (userData) => {
     axios
       .post(`${API_URL}update-profile`, userData, {
         headers: {
+          'token': localStorage.getItem('token'),
           'Content-Type': 'application/json',
           'token': localStorage.getItem('token'),
         },
@@ -132,20 +135,36 @@ export const changePassword = (userData) => {
     axios
       .post(`${API_URL}change-password`, userData, {
         headers: {
+          'token': localStorage.getItem('token'),
           'Content-Type': 'application/json',
           'token': localStorage.getItem('token'),
         },
       })
       .then((response) => {
-        toast.success(response.data.message);
-        resolve(response.data);
+        // Check the statusCode and show corresponding toast
+        if (response.data.statusCode === 200) {
+          toast.success(response.data.message); // Success message
+          resolve(response.data);
+        } else {
+          toast.error(response.data.message); // Any unexpected status
+          reject(response.data);
+        }
       })
       .catch((error) => {
+        // Handle error responses
         if (error.response) {
-          reject(error.response.data);
+          const { data } = error.response;
+          if (data.statusCode === 400) {
+            toast.error(data.message); // Specific error message
+          } else {
+            toast.error("An unexpected error occurred"); // General error
+          }
+          reject(data);
         } else if (error.request) {
+          toast.error("No response received from the server");
           reject("No response received");
         } else {
+          toast.error("An error occurred: " + error.message);
           reject(error.message);
         }
       });
@@ -163,6 +182,32 @@ export const uploadImage = (payload) => {
       .then((response) => {
         // toast.success(response.data.message);
         console.log(response, "responseresponse")
+        resolve(response.data);
+      })
+      .catch((error) => {
+        if (error.response) {
+          reject(error.response.data);
+        } else if (error.request) {
+          reject("No response received");
+        } else {
+          reject(error.message);
+        }
+      });
+  });
+};
+
+export const getVenderHistory = () => {
+  return new Promise((resolve, reject) => {
+    axios
+      .get(`${API_URL}vendor_history`, {
+        headers: {
+          'ngrok-skip-browser-warning': 'true',
+          'Content-Type': 'application/json',
+          'token': localStorage.getItem('token'),
+        },
+      })
+      .then((response) => {
+        // toast.success(response.data.message);
         resolve(response.data);
       })
       .catch((error) => {

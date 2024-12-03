@@ -42,12 +42,15 @@ import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { getPaymentDetailsAsync } from "../../features/actions/auth";
 import moment from "moment";
+import { getAllScretKeysAsync } from "../../features/actions/vendor";
 export default function UserSubscription() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
   const { authLoading, paymentDetails } = useSelector((state) => state.auth);
+  const { getAllKeys } = useSelector((state) => state.vendor);
 
+console.log(getAllKeys, "getAllKeys")
   const [timeFrame, setTimeFrame] = useState();
 
   const [size, setSize] = useState(null);
@@ -164,7 +167,9 @@ export default function UserSubscription() {
   useEffect(() => {
     let config = {
       headers: {
-        token: localStorage.getItem("token"),
+        'ngrok-skip-browser-warning': 'true',
+        'Content-Type': 'application/json',
+        'token': localStorage.getItem("token"),
       },
     };
     dispatch(getPaymentDetailsAsync(config));
@@ -175,6 +180,17 @@ export default function UserSubscription() {
       setpayementDetail(paymentDetails.data);
     }
   }, [paymentDetails]);
+
+  useEffect(() => {
+      let config = {
+        headers: {
+           'ngrok-skip-browser-warning': 'true',
+           'token': localStorage.getItem('token'), 
+        },
+      };
+
+      dispatch(getAllScretKeysAsync(config));
+  }, [])
   return (
     <div className="bg-white rounded-md p-2">
       <div className="flex items-center justify-between gap-5 border-b px-10 pb-3 mx-2 my-2">
@@ -235,20 +251,23 @@ export default function UserSubscription() {
                 {pricingIcon}
                 <div>
                   <h5 className="text-[#2C2C2C] font-medium text-xl md:text-2xl">
-                    {payementDetail?.plan}
+                  {payementDetail?.plan ? payementDetail?.plan : "Starter Plan  " }
                   </h5>
                   <p className="text-[#109C73] text-sm md:text-base">
-                    {moment(paymentDetails?.data?.expiration_date).diff(
+                  {moment(paymentDetails?.data?.expiration_date).diff(
                       moment(),
                       "days"
-                    )}{" "}
+                    )? moment(paymentDetails?.data?.expiration_date).diff(
+                      moment(),
+                      "days"
+                    ) : 36   }{" "}
                     days Remaining
                   </p>
                 </div>
               </div>
               <div>
                 <h5 className="text-[#2C2C2C] text-end  text-3xl md:text-4xl">
-                  <span className="font-bold">${payementDetail?.amount} </span>
+                  <span className="font-bold">${payementDetail?.amount ? payementDetail?.amount : 9}{" "} </span>
                   <span className="text-lg md:text-base text-[#109C73]">
                     {" "}
                     per month
@@ -271,7 +290,7 @@ export default function UserSubscription() {
                   <h5 className="text-[#2C2C2C] font-medium text-base md:text-2xl">
                     Total API hits
                   </h5>
-                  <p className="font-bold	text-[#2C2C2C] text-3xl	">30</p>
+                  <p className="font-bold	text-[#2C2C2C] text-3xl	">{getAllKeys.total_api_key}</p>
                 </div>
               </div>
               <div>
@@ -281,7 +300,7 @@ export default function UserSubscription() {
                     <h5 className="text-[#2C2C2C] font-medium text-base md:text-2xl">
                       API hits left
                     </h5>
-                    <p className="font-bold	text-[#2C2C2C] text-3xl	">30</p>
+                    <p className="font-bold	text-[#2C2C2C] text-3xl	">{getAllKeys.api_key_left}</p>
                   </div>
                 </div>
               </div>

@@ -27,11 +27,9 @@ export default function Profile() {
     confirm_password: "",
   });
   const [errors, setErrors] = useState({
-    name: "",
-    email: "",
-    phone_number: "",
     old_password: "",
     new_password: "",
+    confirm_password: "",
   });
   const [submit, setSubmit] = useState(false);
 
@@ -47,18 +45,6 @@ export default function Profile() {
 
   const validateForm = () => {
     const newErrors = {};
-
-    if (!values.name) {
-      newErrors.name = "Name is required";
-    }
-
-    if (!values.email) {
-      newErrors.email = "Email is required";
-    }
-
-    if (!values.phone_number) {
-      newErrors.phone_number = "Phone number is required";
-    }
 
     if(!values.old_password){
       newErrors.old_password = "Old password is required"
@@ -136,37 +122,32 @@ export default function Profile() {
       });
   };
 
-
   const handleSavePassword = (e) => {
-    console.log(values, "values")
     e.preventDefault();
 
-    if(values.old_password === "" || values.new_password === "" || values.confirm_password === ""){
-      toast.error("All fields are required")
-      return
+
+    const validationErrors = validateForm();
+    setErrors(validationErrors);
+    if (Object.keys(validationErrors).length === 0) {
+      setSubmit(true);
     }
+  }
 
-    if(values.new_password !== values.confirm_password){
-      toast.error("New password and confirm password do not match")
-      return
+  useEffect(() => {
+    if(submit){
+      dispatch(changePasswordAsync({
+        old_password: values.old_password,
+        new_password: values.new_password,
+        confirm_password: values.confirm_password
+      }));
+      //clear form
+      resetForm();
+      setSubmit(false);
     }
-
-    if(values.old_password === values.new_password){
-      toast.error("Old password and new password cannot be the same")
-      return
-    }
-
-    //add the condition if there is empty field
-
-
-
-
-    dispatch(changePasswordAsync({
-      old_password: values.old_password,
-      new_password: values.new_password,
-      confirm_password: values.confirm_password
-    }));
-    //clear form
+  }, [submit, dispatch]);
+   
+  
+  const resetForm = () => {
     setValues({
       old_password: "",
       new_password: "",

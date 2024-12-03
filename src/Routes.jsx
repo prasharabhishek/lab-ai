@@ -40,16 +40,16 @@ const routes = [
           </>
         ),
       },
-      {
-        icon: <ServerStackIcon {...icon} />,
-        name: "Pricing",
-        path: "/pricing",
-        element: (
-          <Elements stripe={stripePromise}>
-            <Pricing />
-          </Elements>
-        ),
-      },
+      // {
+      //   icon: <ServerStackIcon {...icon} />,
+      //   name: "Pricing",
+      //   path: "/pricing",
+      //   element: (
+      //     <Elements stripe={stripePromise}>
+      //       <Pricing />
+      //     </Elements>
+      //   ),
+      // },
       {
         icon: <ServerStackIcon {...icon} />,
         name: "Contactus",

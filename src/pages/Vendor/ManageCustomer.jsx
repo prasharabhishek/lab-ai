@@ -61,7 +61,7 @@ const ManageCustomer = () => {
   const navigate = useNavigate();
 
 
-  const { tableData, selectedReport,authLoading } = useSelector(state => state.auth);
+  const { tableData, selectedReport, authLoading } = useSelector(state => state.auth);
   const [timeFrame, setTimeFrame] = useState("Daily");
   const [size, setSize] = React.useState(null);
   const [addUser, setAddUser] = useState(false);
@@ -162,7 +162,7 @@ const ManageCustomer = () => {
     e.preventDefault();
     const validationErrors = validateForm();
     setErrors(validationErrors);
-  
+
     if (Object.keys(validationErrors).length === 0) {
       setSubmit(true);
     }
@@ -197,7 +197,7 @@ const ManageCustomer = () => {
         deviceToken: values.deviceToken,
         role: "user",
       };
-  
+
       dispatch(reportDeviceIssueAsync(payload))
         .unwrap()
         .then(() => {
@@ -209,7 +209,7 @@ const ManageCustomer = () => {
         .catch((error) => {
           console.error("Error adding user:", error.message);
         });
-  
+
       setSubmit(false);
     }
   }, [submit, dispatch]);
@@ -287,11 +287,11 @@ const ManageCustomer = () => {
     }
   };
 
-  
+
   return (
     <div className="bg-white rounded-md p-2 testcall">
       {authLoading ? (<Loader />) : ""}
-    
+
 
       <div className="flex items-center justify-between gap-5 border-b px-10 pb-3 mx-2 my-2">
         <div className="flex items-center">
@@ -332,27 +332,36 @@ const ManageCustomer = () => {
               </tr>
             </thead>
             <tbody>
-              {tableData.map((user, index) => (
-                <tr key={user.id} className="border-b">
-                  <td className="px-4 py-2">{index + 1}</td>
-                  <td className="px-4 py-2">{user.name}</td>
-                  <td className="px-4 py-2">{user.email}</td>
-                  <td className="px-4 py-2">{user.phone_number}</td>
-                  <td className="px-4 py-2 flex items-center">
-                    {user.device_name}
-                  </td>
-                  <td className="px-4 py-2">{user.report_issue}</td>
-                  <td>
-                    <span
-                      className="custom-gradient-text underline ml-2 cursor-pointer"
-                      onClick={() => handleOpen("lg", user)}
-                    >
-                      view report
-                    </span>
+              {tableData.length === 0 ? (
+                <tr>
+                  <td colSpan="7" className="text-center py-4">
+                    No users found
                   </td>
                 </tr>
-              ))}
+              ) : (
+                tableData.map((user, index) => (
+                  <tr key={user.id} className="border-b">
+                    <td className="px-4 py-2">{index + 1}</td>
+                    <td className="px-4 py-2">{user.name}</td>
+                    <td className="px-4 py-2">{user.email}</td>
+                    <td className="px-4 py-2">{user.phone_number}</td>
+                    <td className="px-4 py-2 flex items-center">
+                      {user.device_name}
+                    </td>
+                    <td className="px-4 py-2">{user.report_issue}</td>
+                    <td>
+                      <span
+                        className="custom-gradient-text underline ml-2 cursor-pointer"
+                        onClick={() => handleOpen("lg", user)}
+                      >
+                        view report
+                      </span>
+                    </td>
+                  </tr>
+                ))
+              )}
             </tbody>
+
 
           </table>
         </div>

@@ -10,7 +10,7 @@ export default function SignIn() {
   const navigate = useNavigate();
   const { login } = useSelector((state) => state.auth);
 
-  console.log(name, "a'dlasd");
+  console.log(name, "name");
   const [values, setValues] = useState({
     companyName: name,
     email: "",

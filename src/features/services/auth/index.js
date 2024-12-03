@@ -11,7 +11,10 @@ let IMAGE_UPLOAD = config.url.IMAGE_UPLOAD
 export const register = (userData) => {
   return new Promise((resolve, reject) => {
     axios
-      .post(`${API_URL}register`, userData)
+      .post(`${API_URL}register`, userData,{
+        headers: {
+          'ngrok-skip-browser-warning': 'true',
+        }})  
       .then((response) => {
         toast.success(response.data.message);
         resolve(response.data);
@@ -32,7 +35,10 @@ export const register = (userData) => {
 export const login = (userData) => {
   return new Promise((resolve, reject) => {
     axios
-      .post(`${API_URL}login`, userData)
+      .post(`${API_URL}login`, userData,{
+        headers: {
+          'ngrok-skip-browser-warning': 'true',
+        }})  
       .then((response) => {
         toast.success(response.data.message);
         resolve(response.data);
@@ -79,6 +85,7 @@ export const secretKey = (payload) => {
 
     const config = {
       headers: {
+        'ngrok-skip-browser-warning': 'true',
         "Content-Type": "application/json"
       }
     }
@@ -108,6 +115,7 @@ export const saveTransaction = (payload) => {
 
     const config = {
       headers: {
+        'ngrok-skip-browser-warning': 'true',
         "Content-Type": "application/json"
       }
     }
@@ -137,6 +145,7 @@ export const saveTransaction = (payload) => {
 export const getUserReports = () => {
   return axios.get(`${API_URL}getUserReports`, {
     headers: {
+      'ngrok-skip-browser-warning': 'true',
       'token': localStorage.getItem('token'),
     },
   });
@@ -146,6 +155,7 @@ export const getUserReports = () => {
 export const getReportedIssue = (payload) => {
   return axios.post(`${API_URL}getReportedIssue`, payload, {
     headers: {
+      'ngrok-skip-browser-warning': 'true',
       'Content-Type': 'application/json',
       'token': localStorage.getItem('token'),
     },
@@ -156,6 +166,7 @@ export const getReportedIssue = (payload) => {
 export const reportDeviceIssue = (payload) => {
   return axios.post(`${API_URL}report-device-issue`, payload, {
     headers: {
+      'ngrok-skip-browser-warning': 'true',
       'Content-Type': 'application/json',
       'token': localStorage.getItem('token'),
     },
@@ -168,6 +179,7 @@ export const reportDeviceIssue = (payload) => {
 export const logout = () => {
   return axios.get(`${API_URL}logout`, {
     headers: {
+      'ngrok-skip-browser-warning': 'true',
       "Content-Type": "application/json",
       'token': localStorage.getItem('token'), 
     },
@@ -180,6 +192,7 @@ export const logout = () => {
 export const forgotPassword = (payload) => {
   return axios.post(`${API_URL}forgot-password`, payload, {
     headers: {
+      'ngrok-skip-browser-warning': 'true',
       'Content-Type': 'application/json',
     },
   });
@@ -191,6 +204,7 @@ export const forgotPassword = (payload) => {
 export const resetPassword = (payload) => {
   return axios.post(`${API_URL}reset-password`, payload, {
     headers: {
+      'ngrok-skip-browser-warning': 'true',
       'Content-Type': 'application/json',
     },
   });

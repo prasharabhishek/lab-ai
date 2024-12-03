@@ -98,7 +98,8 @@ export default function UserApiKeys() {
   useEffect(() => {
     let config = {
       headers: {
-        token: localStorage.getItem("token"),
+           'ngrok-skip-browser-warning': 'true',
+           'token': localStorage.getItem('token'), 
       },
     };
 
@@ -135,7 +136,8 @@ export default function UserApiKeys() {
         // Refetch keys after deletion
         const config = {
           headers: {
-            token: localStorage.getItem("token"),
+           'ngrok-skip-browser-warning': 'true',
+           'token': localStorage.getItem('token'), 
           },
         };
         dispatch(getAllScretKeysAsync(config));
@@ -156,7 +158,8 @@ export default function UserApiKeys() {
         });
         let config = {
           headers: {
-            token: localStorage.getItem("token"),
+            'ngrok-skip-browser-warning': 'true',
+            'token': localStorage.getItem('token'), 
             'Content-Type': 'application/json'
           },
         };
@@ -173,7 +176,8 @@ export default function UserApiKeys() {
       setapiKey(generateKeys?.data?.secret_key)
       let config = {
         headers: {
-          token: localStorage.getItem("token"),
+           'ngrok-skip-browser-warning': 'true',
+           'token': localStorage.getItem('token'), 
         },
       };
 
@@ -212,6 +216,7 @@ export default function UserApiKeys() {
                 <th className="px-4 py-6">Secret key </th>
                 <th className="px-4 py-6">Created Date</th>
                 <th className="px-4 py-6">Created by</th>
+                <th className="px-4 py-6">Count</th>
 
                 <th className="px-4 py-6">Action</th>
               </tr>
@@ -231,7 +236,7 @@ export default function UserApiKeys() {
                       {moment(user.created_date).format("DD MMM, yy")}
                     </td>
                     <td className="px-4 py-2">{user.created_by_user}</td>
-
+                    <td className="px-4 py-2">{user.count}</td>
                     <td
                       className="cursor-pointer"
                       onClick={() => handleDeleteKey(user.id)}

@@ -1,6 +1,6 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { generateKeys, getAllScretKeys, getProfile, 
-  updateProfile, changePassword, uploadImage, deleteKey
+  updateProfile, changePassword, uploadImage, deleteKey, getVenderHistory
  } from "../../services/vendor";
 
 
@@ -76,12 +76,11 @@ export const uploadImageAsync = createAsyncThunk("vendor/uploadImage", async (pa
   }
 });
 
-// export const updateProfileImageAsync = createAsyncThunk("vendor/updateProfileImage", async (payload) => {
-//   try {
-//     const response = await updateProfileImage(payload);
-//     return response;
-//   } catch (error) {
-//     throw error;
-//   }
-// });
-
+export const getVendorHistoryAsync = createAsyncThunk("vendor/getVendorHistory", async () => {
+  try {
+    const response = await getVenderHistory();
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+});

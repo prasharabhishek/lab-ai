@@ -7,10 +7,14 @@ const prod = {
 
 const dev = {
     url: {
-        // API_URL: `http://10.8.18.130:6969/`,
-        API_URL:`http://10.8.23.59:6969/`,   // gaganpreet kaur ip 
-        
-        IMAGE_UPLOAD : `http://10.8.23.59:2000/`
+
+         API_URL: `https://garfish-select-formerly.ngrok-free.app/`,
+        // API_URL:`http://10.8.23.59:6969/`,
+
+        IMAGE_UPLOAD : `https://garfish-select-formerly.ngrok-free.app/`
+
+        // IMAGE_UPLOAD : `http://10.8.23.59:6969/`
+
     }
 }
 
