@@ -1,7 +1,8 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 import { generateKeysAsync, getAllScretKeysAsync, uploadImageAsync,
-getProfileAsync, updateProfileAsync, changePasswordAsync, deleteKeyAsync, getVendorHistoryAsync} from "../../actions/vendor";
+getProfileAsync, updateProfileAsync, changePasswordAsync, deleteKeyAsync, getVendorHistoryAsync,
+deviceBreakdownAsync, fetchUserAnalyticsAsync } from "../../actions/vendor";
 const initialState = {
   status: "idle",
   authLoading: false,
@@ -9,7 +10,10 @@ const initialState = {
   generateKeys:{},
   profileData: {},
   updatedProfile:{},
-  assets:{}
+  assets:{},
+  vendorHistory: [],
+  deviceBreakdown:{},
+  userAnalyticsData:{},
 };
 
 export const vendorSlice = createSlice({
@@ -144,13 +148,47 @@ export const vendorSlice = createSlice({
       .addCase(getVendorHistoryAsync.fulfilled, (state, action) => {
         state.status = "200";
         state.authLoading = false;
+        console.log(action.payload, "action.payload");
         state.vendorHistory = action.payload;
       })
       .addCase(getVendorHistoryAsync.rejected, (state, action) => {
         state.status = "idle";
         state.authLoading = false;
         state.error = "invalid credential";
-      });
+      })
+
+      .addCase(deviceBreakdownAsync.pending, (state) => {
+        state.authLoading = true;
+        state.status = "idle";
+      })
+      .addCase(deviceBreakdownAsync.fulfilled, (state, action) => {
+        state.status = "200";
+        state.authLoading = false;
+        state.deviceBreakdown = action.payload;
+      })
+      .addCase(deviceBreakdownAsync.rejected, (state, action) => {
+        state.status = "idle";
+        state.authLoading = false;
+        state.error = "invalid credential";
+      })
+
+
+      .addCase(fetchUserAnalyticsAsync.pending, (state) => {
+        state.authLoading = true;
+        state.status = "idle";
+      })
+      .addCase(fetchUserAnalyticsAsync.fulfilled, (state, action) => {
+        state.status = "200";
+        state.authLoading = false;
+        state.userAnalyticsData = action.payload;
+      })
+      .addCase(fetchUserAnalyticsAsync.rejected, (state, action) => {
+        state.status = "idle";
+        state.authLoading = false;
+        state.error = "invalid credential";
+      })
+
+
   },
 });
 

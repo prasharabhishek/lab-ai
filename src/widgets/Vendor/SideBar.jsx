@@ -16,13 +16,13 @@ const Sidebar = () => {
   const [screenWidth, setScreenWidth] = useState(window.innerWidth);
 
   const sideTabs = [
-    { label: "Dashboard", path: "/vendor", icon: dashboardIcon },
+    { label: "Dashboard", path: "labai/vendor", icon: dashboardIcon },
     {
       label: "Manage Customer",
-      path: "/vendor/manage-customer",
+      path: "labai/vendor/manage-customer",
       icon: manageCustomerIcon,
     },
-    { label: "Screen Damage", path: "/vendor/report/subscription", icon: reportIcon },
+    { label: "Screen Damage", path: "labai/vendor/report/subscription", icon: reportIcon },
   ];
 
   useEffect(() => {
@@ -41,11 +41,11 @@ const Sidebar = () => {
   const handleClickSideBar = () => setOpenSideBar(!openSideBar);
 
   const handleNavigate = (tab) => {
-    navigate(`${tab.path}`);
+    navigate(`/${tab.path}`);
   };
 
   const handleReportNavigate = (path) => {
-    navigate(path);
+    navigate(`/${path}`);
   };
 
   const handleShowSelect = (tab) => {
@@ -146,7 +146,7 @@ const Sidebar = () => {
                   <button
                     className="flex items-center space-x-2"
                     onClick={() =>
-                      handleReportNavigate("/vendor/report/Subscription")
+                      handleReportNavigate("labai/vendor/report/Subscription")
                     }
                   >
                     <span className="text-xs text-gray-400">•</span>
@@ -155,7 +155,7 @@ const Sidebar = () => {
                   <button
                     className="flex items-center space-x-2"
                     onClick={() => {
-                      handleReportNavigate("/vendor/report/api");
+                      handleReportNavigate("labai/vendor/report/api");
                     }}
                   >
                     <span className="text-xs text-gray-400">•</span>

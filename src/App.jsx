@@ -14,14 +14,14 @@ function App() {
   return (
     <Routes>
       {/* Public Route */}
-      <Route path="/*" element={<Dashboard />} />
+      <Route path="labai/*" element={<Dashboard />} />
 
       {/* Auth Routes */}
-      <Route path="/auth/*" element={<Auth />} />
+      <Route path="labai/auth/*" element={<Auth />} />
 
       {/* Protected Vendor Routes */}
       <Route 
-        path="/vendor/*" 
+        path="labai/vendor/*" 
         element={
           <ProtectedRoute>
             <VendorLayout />

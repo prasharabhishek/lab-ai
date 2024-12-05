@@ -6,6 +6,7 @@ import { NavLink, useNavigate, useParams } from "react-router-dom";
 import { FaArrowLeft } from "react-icons/fa";
 import { CiMail } from "react-icons/ci";
 import { toast } from "react-toastify";
+import Loader from "../../components/Loader";
 
 export default function ForgotPassword() {
   const dispatch = useDispatch();
@@ -23,6 +24,7 @@ export default function ForgotPassword() {
   });
 
   const [submit, setSubmit] = useState(false);
+  const { authLoading } = useSelector(state => state.auth);
 
   const inputHandler = (fieldName) => {
     return (e) => {
@@ -109,6 +111,7 @@ export default function ForgotPassword() {
 
   return (
     <div className="grid grid-cols-12 border-r-2 p-20 h-screen	 bg-cover bg-grey bg-center bg-login text-white ">
+       {authLoading ? (<Loader />) : ""}
       <div className="col-span-7 text-black  ">
         <div className="flex flex-col justify-center items-center p-14 bg-cover">
           <div className="text-center text-[#FFFFFF]">

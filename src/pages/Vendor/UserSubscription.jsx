@@ -43,6 +43,10 @@ import { useDispatch, useSelector } from "react-redux";
 import { getPaymentDetailsAsync } from "../../features/actions/auth";
 import moment from "moment";
 import { getAllScretKeysAsync } from "../../features/actions/vendor";
+
+import { config } from "../../constant";
+
+let API_URL = config.url.API_URL
 export default function UserSubscription() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -59,37 +63,45 @@ console.log(getAllKeys, "getAllKeys")
   const [
     text,
     setText,
-  ] = useState(`curl --location 'http://10.8.23.59:8503/prediction' \
+  ] = useState(`curl --location 'https://garfish-select-formerly.ngrok-free.app/prediction' \
                 --header 'api-key: <api key here>' \
                 --form 'image=@"/path/to/file"' `);
 
   const handleCopy = () => {
+    console.log(text, text)
     if (text) {
       navigator.clipboard
         .writeText(text)
         .then(() => alert("Text copied to clipboard!"))
-        .catch(() => alert("Failed to copy text."));
+        .catch(() => alert("Failed to copy text.  "));
     } else {
-      alert("Nothing to copy!");
+
+          
+                navigator.clipboard
+                .writeText(`curl --location 'https://garfish-select-formerly.ngrok-free.app/prediction' \
+                --header 'api-key: <api key here>' \
+                --form 'image=@"/path/to/file"' `)
+                .then(() => alert("Text copied to clipboard!"))
+                .catch(() => alert("Failed to copy text.  "));
     }
   };
 
   const handleOpenModel = () => {
-    navigate("/vendor/report/api");
+    navigate("/labai/vendor/report/api");
   };
 
   useEffect(() => {
     let data = [
       {
         label: "curl",
-        value: `curl --location 'http://10.8.23.59:8503/prediction' \
+        value: `curl --location 'https://garfish-select-formerly.ngrok-free.app/prediction' \
                 --header 'api-key: <api key here>' \
                 --form 'image=@"/path/to/file"'`,
       },
       {
         label: "Python - request",
         value: `import requests
-                url = "http://10.8.23.59:8503/prediction"
+                url = "https://garfish-select-formerly.ngrok-free.app/prediction"
                 payload = {}
                 files=[
                   ('image',('file',open('/path/to/file','rb'),'application/octet-stream'))
@@ -107,7 +119,7 @@ console.log(getAllKeys, "getAllKeys")
                 var fs = require('fs');
                 var options = {
                   'method': 'POST',
-                  'url': 'http://10.8.23.59:8503/prediction',
+                  'url': 'https://garfish-select-formerly.ngrok-free.app/prediction',
                   'headers': {
                     'api-key': '<api key here>'
                   },
@@ -133,7 +145,7 @@ console.log(getAllKeys, "getAllKeys")
         value: `<?php
                 require_once 'HTTP/Request2.php';
                 $request = new HTTP_Request2();
-                $request->setUrl('http://10.8.23.59:8503/prediction');
+                $request->setUrl('https://garfish-select-formerly.ngrok-free.app/prediction');
                 $request->setMethod(HTTP_Request2::METHOD_POST);
                 $request->setConfig(array(
                   'follow_redirects' => TRUE
@@ -277,9 +289,13 @@ console.log(getAllKeys, "getAllKeys")
             </div>
           </div>
           <div className="px-24">
-            <p className=" mx-10 custom-gradient-text underline  cursor-pointer">
-              Plan Upgrades
-            </p>
+               {/* Render the Upgrade Subscription button only if the plan is NOT Enterprise Plan */}
+    {payementDetail?.plan !== "Enterprise Plan" && (
+      <p className=" mx-10 custom-gradient-text underline  cursor-pointer">
+        Upgrade Subscription
+        </p>
+    )}
+            
           </div>
 
           <div className=" text-white p-4 md:p-5 w-full rounded-lg">

@@ -203,11 +203,76 @@ export const getVenderHistory = () => {
         headers: {
           'ngrok-skip-browser-warning': 'true',
           'Content-Type': 'application/json',
-          'token': localStorage.getItem('token'),
+          token: localStorage.getItem("token"),
+        },
+      })
+      .then((response) => {
+        // Transform and sort data if successful
+        if (response.data.status) {
+     
+          resolve(response.data); // Resolve with transformed data
+        } else {
+          reject(response.data.message || "Failed to fetch data"); // Reject with API error message
+        }
+      })
+      .catch((error) => {
+        // Handle axios errors
+        if (error.response) {
+          reject(error.response.data.message || "API Error"); // Reject with API error response
+        } else if (error.request) {
+          reject("No response received from the server"); // Reject with network error
+        } else {
+          reject(error.message || "An unknown error occurred"); // Reject with any other errors
+        }
+      });
+  });
+};
+
+
+export const deviceBreakdown = (payload) => {
+  return new Promise((resolve, reject) => {
+    axios
+    .get(`${API_URL}device-breakdown`, {
+
+        headers: { 
+          'ngrok-skip-browser-warning': 'true',
+          'Content-Type': 'application/json',
+          token: localStorage.getItem("token"),
+        
         },
       })
       .then((response) => {
         // toast.success(response.data.message);
+        console.log(response, "responseresponse")
+        resolve(response.data);
+      })
+      .catch((error) => {
+        if (error.response) {
+          reject(error.response.data);
+        } else if (error.request) {
+          reject("No response received");
+        } else {
+          reject(error.message);
+        }
+      });
+  });
+};
+
+
+export const fetchUserAnalytics = (payload) => {
+  return new Promise((resolve, reject) => {
+    axios
+    .get(`${API_URL}user-analytics`, {
+        headers: { 
+          'ngrok-skip-browser-warning': 'true',
+          'Content-Type': 'application/json',
+          token: localStorage.getItem("token"),
+        
+        },
+      })
+      .then((response) => {
+        // toast.success(response.data.message);
+        console.log(response, "responseresponse")
         resolve(response.data);
       })
       .catch((error) => {

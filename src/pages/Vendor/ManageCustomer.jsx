@@ -98,6 +98,8 @@ const ManageCustomer = () => {
 
   const inputHandler = (fieldName) => {
     return (e) => {
+      console.log(fieldName, e.target.value, "jkaljsfkdljsal");
+      
       setValues({ ...values, [fieldName]: e.target.value });
     };
   };
@@ -559,7 +561,7 @@ const ManageCustomer = () => {
                 for="Device Name"
                 class="relative block rounded-md text-[#3E3E3E]  text-base	 font-medium	 shadow-sm bg-white"
               >
-                <input
+                {/* <input
                   type="text"
                   id="Device Name"
                   class="ps-3 peer text-base font-normal text-[#3F3F3F] border bg-transparent placeholder-transparent focus:border-transparent focus:outline-none focus:ring-0 h-[4rem] w-full "
@@ -569,6 +571,23 @@ const ManageCustomer = () => {
                   onChange={inputHandler("device_name")}
                 />
                 {errors.device_name ? (
+                  <span className="error">{errors.device_name}</span>
+                ) : null} */}
+                  <select
+              className="ps-3 peer text-base font-normal text-[#3F3F3F] border bg-transparent placeholder-transparent focus:border-transparent focus:outline-none focus:ring-0 h-[4rem] w-full"
+              // value={values.device_name}
+              onChange={inputHandler("device_name")}
+            >
+                <option selected>Device name</option>
+              <option value="i Phone">IPhone</option>
+              <option value="motorola">Motorola</option>
+              <option value="samsung">Samsung</option>
+              <option value="redmi">Redmi</option>
+              <option value="oneplus">Oneplus</option>
+              <option value="others">Others</option>
+            </select>
+            
+            {errors.device_name ? (
                   <span className="error">{errors.device_name}</span>
                 ) : null}
                 <span class="pointer-events-none  absolute start-2.5 top-0 -translate-y-1/2  p-0.5 text-xs text-yellow peer-focus:text-[#3E3E3E] transition-all peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-sm peer-focus:top-3 peer-focus:text-xs">

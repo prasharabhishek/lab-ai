@@ -1,29 +1,38 @@
 import React, { useEffect, useState } from "react";
 import { Logo, loginLogoIcon } from "../../assets/codSVG/AllSVG";
 import { useDispatch, useSelector } from "react-redux";
-import { loginAsync, registerAsync } from "../../features/actions/auth";
-import { NavLink, useNavigate, useParams } from "react-router-dom";
+import { loginAsync, registerAsync, resetPasswordAsync } from "../../features/actions/auth";
+import { NavLink, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { FaArrowLeft, FaLock } from "react-icons/fa";
+// import Loader from "../../components/Loader";
 
 export default function ResetPassword() {
   const dispatch = useDispatch();
+  const [query] = useSearchParams();
+  const {resetPassword} = useSelector((state)=>state.auth)
+  const token = query.get('token'); // Replace 'param1' with your query key
   // const { name } = useParams();
   const navigate = useNavigate();
-  // const { login } = useSelector((state) => state.auth);
-
+  console.log(token, "token")
   // console.log(name, "a'dlasd");
   const [values, setValues] = useState({
     // companyName: name,
     // email: "",
-    password: "",
-    confirmPassword: "",
+    new_password: "",
+    confirm_password: "",
+    token: token
   });
+
   console.log(values, "values");
+
   const [errors, setErrors] = useState({
     // email: "",
-    password: "",
-    confirmPassword: "",
+    new_password: "",
+    confirm_password: "",
   });
+
+
+  // const { authLoading } = useSelector(state => state.auth);
 
   const [submit, setSubmit] = useState(false);
 
@@ -44,12 +53,12 @@ export default function ResetPassword() {
     //   newErrors.email = "Invalid email format";
     // }
 
-    if (!values.password) {
-      newErrors.password = "password is required";
+    if (!values.new_password) {
+      newErrors.new_password = "new_password is required";
     }
 
-    if (!values.confirmPassword) {
-      newErrors.confirmPassword = "confirm password is required";
+    if (!values.confirm_password) {
+      newErrors.confirm_password = "confirm new_password is required";
     }
 
     return newErrors;
@@ -61,30 +70,41 @@ export default function ResetPassword() {
     setSubmit(true);
   };
 
-  // useEffect(() => {
-  //   if (submit) {
-  //     if (Object.keys(errors).length == 0) {
-  //       let formData = new FormData(); // Resetting the formData
-  //       console.log(values, "valuessadas");
-  //       Object.keys(values).forEach((key) => {
-  //         formData.append(key, values[key]);
-  //       });
 
-  //       dispatch(loginAsync(formData));
-  //     }
-  //     setSubmit(false);
-  //   }
-  // }, [submit]);
+  useEffect(() => {
+    if (submit) {
+      if (Object.keys(errors).length == 0) {
+        // let formData = new FormData(); // Resetting the formData
+        // console.log(values, "valuessadas");
+        // Object.keys(values).forEach((key) => {
+        //   formData.append(key, values[key]);
+        // });
 
-  // useEffect(() => {
-  //   if (login.statusCode == 200) {
-  //     localStorage.setItem("token", login.token);
-  //     navigate("/vendor");
-  //   }
-  // }, [login]);
+        dispatch(resetPasswordAsync(values));
+        resetForm();
+      }
+      setSubmit(false);
+    }
+  }, [submit]);
+
+  const resetForm = () => {
+    setValues({
+      new_password: "",
+      confirm_password: "",
+    });
+    setErrors({});
+  };
+
+  useEffect(()=>{
+    if(resetPassword?.statusCode == 200)
+    {
+      navigate(`/labai/auth/sign-in/${resetPassword?.company_name}`);
+    }
+  },[resetPassword])
 
   return (
     <div className="grid grid-cols-12 border-r-2 p-20 h-screen	 bg-cover bg-grey bg-center bg-login text-white ">
+          {/* {authLoading ? (<Loader />) : ""}  */}
       <div className="col-span-7 text-black  ">
         <div className="flex flex-col justify-center items-center p-14 bg-cover">
           <div className="text-center text-[#FFFFFF]">
@@ -128,12 +148,12 @@ export default function ResetPassword() {
                   id="input-group-1"
                   className="w-full pl-14 py-5 text-xl text-[#097254] border ps-10 p-2.5 bg-transparent border-[#097254] rounded-md"
                   placeholder="Enter your New Password"
-                  value={values.password}
-                  error={errors.password}
-                  onChange={inputHandler("password")}
+                  value={values.new_password}
+                  error={errors.new_password}
+                  onChange={inputHandler("new_password")}
                 />
-                 {errors.password ? (
-                  <span className="error">{errors.password}</span>
+                 {errors.new_password ? (
+                  <span className="error">{errors.new_password}</span>
                 ) : null}
               </div>
 
@@ -154,12 +174,12 @@ export default function ResetPassword() {
                   id="input-group-1"
                   className="w-full pl-14 py-5 text-xl text-[#097254] border ps-10 p-2.5 bg-transparent border-[#097254] rounded-md"
                   placeholder="Enter your confirm Password"
-                  value={values.confirmPassword}
-                  error={errors.confirmPassword}
-                  onChange={inputHandler("confirmPassword")}
+                  value={values.confirm_password}
+                  error={errors.confirm_password}
+                  onChange={inputHandler("confirm_password")}
                 />
-                 {errors.confirmPassword ? (
-                  <span className="error">{errors.confirmPassword}</span>
+                 {errors.confirm_password ? (
+                  <span className="error">{errors.confirm_password}</span>
                 ) : null}
               </div>
 
@@ -171,7 +191,7 @@ export default function ResetPassword() {
               </button>
              
 
-              <div>
+              {/* <div>
                 <span
                   className="font-bold mt-24 px-1 flex justify-center items-center cursor-pointer"
                 
@@ -179,7 +199,7 @@ export default function ResetPassword() {
                   <FaArrowLeft />
                   <span className="px-2">Back to login</span>
                 </span>
-              </div>
+              </div> */}
             </form>
           </div>
         </div>

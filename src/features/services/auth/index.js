@@ -57,6 +57,7 @@ export const login = (userData) => {
 };
 
 
+
 export const imageUpload = (useData) => {
   return new Promise((resolve, reject) => {
     axios
@@ -146,6 +147,7 @@ export const getUserReports = () => {
   return axios.get(`${API_URL}getUserReports`, {
     headers: {
       'ngrok-skip-browser-warning': 'true',
+      'Content-Type': 'application/json',
       'token': localStorage.getItem('token'),
     },
   });
@@ -153,7 +155,7 @@ export const getUserReports = () => {
 
 // Get detailed report issue
 export const getReportedIssue = (payload) => {
-  return axios.post(`${API_URL}getReportedIssue`, payload, {
+  return axios.post(`${API_URL}getReportedIssue`,payload,{
     headers: {
       'ngrok-skip-browser-warning': 'true',
       'Content-Type': 'application/json',
@@ -199,14 +201,29 @@ export const forgotPassword = (payload) => {
 };
 
 
-// Reset password
 
-export const resetPassword = (payload) => {
-  return axios.post(`${API_URL}reset-password`, payload, {
-    headers: {
-      'ngrok-skip-browser-warning': 'true',
-      'Content-Type': 'application/json',
-    },
+
+export const resetPassword = (userData) => {
+  return new Promise((resolve, reject) => {
+    axios
+      .post(`${API_URL}reset-password`, userData,{
+        headers: {
+          'ngrok-skip-browser-warning': 'true',
+        }})  
+      .then((response) => {
+        toast.success(response.data.message);
+        resolve(response.data);
+      })
+
+      .catch((error) => {
+        if (error.response) {
+          reject(error.response.data);
+        } else if (error.request) {
+          reject("No response received");
+        } else {
+          reject(error.message);
+        }
+      });
   });
 };
 

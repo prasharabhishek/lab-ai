@@ -36,6 +36,19 @@ export const loginAsync= createAsyncThunk("auth/login", async (userData) => {
     throw error;
   }
 });
+
+
+export const resetPasswordAsync= createAsyncThunk("auth/reset-password", async (userData) => {
+  try {
+    // console.log(userData, "valuesvalues")
+    const response = await resetPassword(userData);
+    return response;
+  } catch (error) {
+    throw error;
+  }
+});
+
+
 export const imageUploadAsync = createAsyncThunk("auth/imageUpload", async (userData) => {
   try {
     console.log(userData, "valuesvalues")
@@ -76,6 +89,23 @@ export const fetchUserReports = createAsyncThunk("auth/fetchUserReports", async 
     throw error;
   }
 });
+
+
+// Vendor history
+
+
+export const vendorHistoryAsync = createAsyncThunk("auth/vendorHistory", async () => {
+  try {
+    const response = await getVendorHistory();
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+})
+
+
+
+
 
 // Fetch detailed report issue
 export const fetchReportedIssue = createAsyncThunk("auth/fetchReportedIssue", async (payload) => {
@@ -123,14 +153,14 @@ export const forgotPasswordAsync = createAsyncThunk("auth/forgot-password", asyn
 
 //Reset Password
 
-export const resetPasswordAsync = createAsyncThunk("auth/reset-password", async (payload) => {
-  try {
-    const response = await resetPassword(payload);
-    return response.data;
-  } catch (error) {
-    throw error;
-  }
-});
+// export const resetPasswordAsync = createAsyncThunk("auth/reset-password", async (payload) => {
+//   try {
+//     const response = await resetPassword(payload);
+//     return response.data;
+//   } catch (error) {
+//     throw error;
+//   }
+// });
 
 export const getPaymentDetailsAsync = createAsyncThunk("payment/getPaymentDetails", async (payload) => {
   try {

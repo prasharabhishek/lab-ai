@@ -72,7 +72,7 @@ export default function SignIn() {
   useEffect(() => {
     if (login.statusCode == 200) {
       localStorage.setItem("token", login.token);
-      navigate("/vendor");
+      navigate("/labai/vendor");
     }
   }, [login]);
 
@@ -193,7 +193,7 @@ export default function SignIn() {
               <div className="text-center mt-5">
                 <span className="text-center mt-5 border-b-2">
                   {/* Forgot Password */}
-                  <NavLink to="/auth/forgot-password">
+                  <NavLink to="/labai/auth/forgot-password">
                     {" "}
                     Forgot Password
                   </NavLink>
@@ -204,7 +204,7 @@ export default function SignIn() {
                   {" "}
                   Don't have an account?{" "}
                   <span className="font-bold	">
-                    <NavLink to="/auth/sign-up">Sign Up</NavLink>
+                    <NavLink to="/labai/auth/sign-up">Sign Up</NavLink>
                   </span>
                 </h5>
               </div>

@@ -23,7 +23,8 @@ const initialState = {
   login: {},
   tableData: [],
   selectedReport: null,
-  paymentDetails:{}
+  paymentDetails:{},
+  resetPassword:{}
 };
 
 export const authSlice = createSlice({
@@ -84,7 +85,7 @@ export const authSlice = createSlice({
       })
       .addCase(secretKeyAsync.fulfilled, (state, action) => {
         state.status = "200";
-        state.authLoading = false;
+        state.authLoading = true;
         state.stripeKey = action.payload;
       })
       .addCase(secretKeyAsync.rejected, (state, action) => {
@@ -150,6 +151,7 @@ export const authSlice = createSlice({
         state.authLoading = false;
         state.error = action.error.message;
       })
+
 
       // Fetch detailed report
       .addCase(fetchReportedIssue.pending, (state) => {

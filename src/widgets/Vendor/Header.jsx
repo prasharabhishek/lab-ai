@@ -37,10 +37,10 @@ const Header = ({ toggleSidebar }) => {
       // Extract company name and navigate to dynamic URL
       const companyName = resultAction?.data?.companyName;
       if (companyName) {
-        navigate(`/auth/sign-in/${companyName}`);
+        navigate(`/labai/auth/sign-in/${companyName}`);
       } else {
         console.error("Company name not found in the response.");
-        navigate("/auth/sign-in");
+        navigate("/labai/auth/sign-in");
       }
     } catch (error) {
       console.error("Error during logout:", error);
@@ -50,7 +50,7 @@ const Header = ({ toggleSidebar }) => {
 
   const handleProfile =  () =>{
     setOpen(!open);
-    navigate("/vendor/profile")
+    navigate("/labai/vendor/profile")
   }
 
   const handleNavigate = (data) =>{
@@ -72,7 +72,7 @@ const Header = ({ toggleSidebar }) => {
   return (
     <header className="bg-[#FFFFFF] text-greem-c p-4 flex justify-between items-center">
       <div>
-        <h1 className="text-xl capitalize">{location.pathname.replace("/vendor","") ? location.pathname.replace("/vendor/",""):"dashboard"}</h1>
+        {/* <h1 className="text-xl capitalize">{location.pathname.replace("/vendor","") ? location.pathname.replace("/vendor/",""):"dashboard"}</h1> */}
       </div>
       <div>
         <div className="relative">

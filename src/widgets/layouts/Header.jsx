@@ -15,13 +15,13 @@ export default function Header() {
   return (
     <header className="flex justify-between items-center p-6">
       <div className="text-2xl font-bold flex items-center space-x-6">
-        <NavLink to="/" className="text-lg ">
+        <NavLink to="/labai" className="text-lg ">
           <img src={logo} alt="" />
         </NavLink>
         <NavLink
-          to="/pricing"
+          to="/labai/pricing"
           className={
-            location.pathname == "/pricing" ? "text-lg show-active" : "text-lg"
+            location.pathname == "/labai/pricing" ? "text-lg show-active" : "text-lg"
           }
         >
           <div className="flex space-x-2 ">
@@ -30,9 +30,9 @@ export default function Header() {
           </div>
         </NavLink>
         <NavLink
-          to="/contactus"
+          to="/labai/contactus"
           className={
-            location.pathname == "/contactus"
+            location.pathname == "/labai/contactus"
               ? "text-lg show-active"
               : "text-lg"
           }
@@ -45,10 +45,10 @@ export default function Header() {
       </div>
 
       <div className="space-x-6" >
-        <button className="bg-white text-green-900 px-6 py-2 rounded-lg" onClick={()=>{handleNavigate("/try")}}>
+        <button className="bg-white text-green-900 px-6 py-2 rounded-lg" onClick={()=>{handleNavigate("/labai/try")}}>
           Try Now
         </button>
-        <button className="bg-white text-green-900 px-6 py-2 rounded-lg" onClick={()=>{handleNavigate("/auth/sign-up")}}>
+        <button className="bg-white text-green-900 px-6 py-2 rounded-lg" onClick={()=>{handleNavigate("/labai/auth/sign-up")}}>
           Sign up
         </button>
       </div>

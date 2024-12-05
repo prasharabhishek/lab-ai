@@ -7,7 +7,7 @@ const ProtectedRoute = ({ children }) => {
 
   if (!token) {
     // Redirect to "/auth/sign-up" while preserving the original location
-    return <Navigate to={`/auth/sign-up`} state={{ from: location }} replace />;
+    return <Navigate to={`/labai/auth/sign-up`} state={{ from: location }} replace />;
   }
 
   return children; // Render the protected component
