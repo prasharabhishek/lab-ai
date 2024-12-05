@@ -85,7 +85,7 @@ export default function SignUp() {
 
   useEffect(() => {
     if (register.statusCode == 201) {
-      navigate("/labai/pricing");
+      navigate("/labai/purchaseplan");
     }
   }, [register]);
   return (

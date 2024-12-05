@@ -15,6 +15,8 @@ import {
   mastcardIcon,
 } from "../../assets/codSVG/AllSVG";
 import { useSelector } from "react-redux";
+import { useNavigate } from 'react-router-dom';
+
 
 // const STRIPE_SECRET_KEY =
 //   "sk_test_51OOwdlSE17r0QKkUELrK8x4EPoRyucQKvMyUdV88NejslzX6neO3laADDJSwoQCR1CwiE3X6KpDKCnPCwU7aXiWS00pfgklJYb";
@@ -26,7 +28,7 @@ const stripePromise = loadStripe(
 
 export default function Pricing() {
   const { saveTransactions } = useSelector((state) => state.auth);
-
+  const navigate =  useNavigate()
   const [isHovered, setIsHovered] = useState({});
   const [paymentDetail, setPaymentDetail] = useState("");
   const [subscriptionId, setSubscriptionId] = useState("");
@@ -263,15 +265,21 @@ export default function Pricing() {
               ? "custom-gradient-background font-bold text-white px-6 py-2 rounded-lg   mt-4  group-hover:bg-white group-hover:text-white"
               : " font-bold text-white px-6 py-2 rounded-lg mt-4 bg-greem-c  group-hover:bg-white group-hover:text-white "
           }
+
           onClick={() => {
-            handleOpen("sm", price, planName);
+            navigate('/labai/auth/sign-up'); // redirect to sign-up page
           }}
+  
+          // onClick={() => {
+          //   handleOpen("sm", price, planName);
+          // }}
         >
           Choose Plan
         </button>
       </div>
     </div>
   );
+
 
   useEffect(() => {
     if (Object.keys(saveTransactions).length > 0) {

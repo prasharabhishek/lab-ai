@@ -1,6 +1,10 @@
 import { ServerStackIcon } from "@heroicons/react/24/solid";
 import Landing from "./pages/Landing/Landing";
+
 import Pricing from "./pages/Landing/Pricing";
+
+import Purchaseplan from './pages/Landing/Purchaseplan'
+
 import Contactus from "./pages/Landing/Contactus";
 import VendorLayout from "./layouts/vendorLayout";
 import Dashboard from "./pages/Vendor/Dashboard";
@@ -50,6 +54,21 @@ const routes = [
           </Elements>
         ),
       },
+
+
+      {
+        icon: <ServerStackIcon {...icon} />,
+        name: "Purchaseplan",
+        path: "/purchaseplan",
+        element: (
+          <Elements stripe={stripePromise}>
+            <Purchaseplan />
+          </Elements>
+        ),
+      },
+
+
+
       {
         icon: <ServerStackIcon {...icon} />,
         name: "Contactus",
