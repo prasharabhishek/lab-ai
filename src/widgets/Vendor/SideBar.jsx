@@ -71,7 +71,11 @@ const Sidebar = () => {
           }
         >
 
-          <div className="flex justify-between items-center">
+          <div 
+          onClick={() => {
+            navigate("/labai/vendor");
+          }}
+          className="flex justify-between items-center cursor-pointer">
             {MobileLogo}
             <div onClick={handleClickSideBar}>  <svg
               width={
