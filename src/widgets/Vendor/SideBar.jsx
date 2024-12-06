@@ -71,10 +71,9 @@ const Sidebar = () => {
           }
         >
 
-          <div 
-          onClick={() => {
-            navigate("/labai/vendor");
-          }}
+          <div onClick={() => {
+              navigate("/labai/vendor");
+            }}
           className="flex justify-between items-center cursor-pointer">
             {MobileLogo}
             <div onClick={handleClickSideBar}>  <svg
@@ -91,14 +90,17 @@ const Sidebar = () => {
               <path d="M0 10H30V13H0V10Z" fill="#014933" />
             </svg></div>
           </div>
-          <div className="text-greem-c text-xl pt-10">
-            <h5>
+
+          {/* <div className="text-greem-c text-xl pt-10">
+            <h5> */}
               {/* Welcome to <span className="font-bold">LabsAi</span> */}
-            </h5>
-          </div>
+            {/* </h5>
+          </div> */}
+          
           {/* <p className="text-sm my-4">
          Intelligent Diagnostics for Advanced Device Care
        </p> */}
+
           <nav className="mt-4">
             <ul>
               {sideTabs.map((tab, index) => (
