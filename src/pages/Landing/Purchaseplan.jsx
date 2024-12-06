@@ -14,7 +14,8 @@ import {
   crossIcon,
   mastcardIcon,
 } from "../../assets/codSVG/AllSVG";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { clearloginState } from "../../features/reducers/auth";
 
 // const STRIPE_SECRET_KEY =
 //   "sk_test_51OOwdlSE17r0QKkUELrK8x4EPoRyucQKvMyUdV88NejslzX6neO3laADDJSwoQCR1CwiE3X6KpDKCnPCwU7aXiWS00pfgklJYb";
@@ -25,6 +26,7 @@ const stripePromise = loadStripe(
 );
 
 export default function Pricing() {
+  const dispatch =  useDispatch()
   const { saveTransactions } = useSelector((state) => state.auth);
 
   const [isHovered, setIsHovered] = useState({});
@@ -88,7 +90,7 @@ export default function Pricing() {
     },
     {
       id: "02",
-      price: 10,
+      price: 20,
       planName: "Business Plan",
       details: [
         "Ideal for growing businesses with up to 5,000 API calls per month.",
@@ -129,7 +131,7 @@ export default function Pricing() {
     },
     {
       id: "03",
-      price: 10,
+      price: 30,
       planName: "Enterprise Plan",
       details: [
         "Perfect for large enterprises with unlimited API calls per month.",
@@ -280,6 +282,9 @@ export default function Pricing() {
     }
   }, [saveTransactions]);
 
+  useEffect(()=>{
+    dispatch(clearloginState())
+  },[])
   return (
     <>
       <div className="h-96 bg-cover bg-center bg-pricing-image  text-white mb-10">

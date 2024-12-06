@@ -153,7 +153,7 @@ export default function ForgotPassword() {
                 <input
                   type="text"
                   id="input-group-1"
-                  className="w-full pl-14 px-16 py-5 text-xl text-[#097254] border ps-10 p-2.5 bg-transparent border-[#097254] rounded-md"
+                  className="w-full pl-14 px-16 py-5 text-xl text-white border border ps-10 p-2.5 bg-transparent border-[#097254] rounded-md"
                   placeholder="Enter your Email"
                   value={values.email}
                   error={errors.email}

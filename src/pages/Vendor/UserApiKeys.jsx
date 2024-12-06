@@ -58,17 +58,29 @@ export default function UserApiKeys() {
   //     }
   //   );
   // };
-  const copyToClipboard = () => {
-    navigator.clipboard.writeText(apiKey).then(
-      () => {
-        setIsCopied(true);
-        setTimeout(() => setIsCopied(false), 2000); // Hide tooltip after 2 seconds
-      }),
-      (err) => {
-        console.error("Failed to copy: ", err);
-      }
-  }
+  // const copyToClipboard = () => {
+  //   navigator.clipboard.writeText(apiKey).then(
+  //     () => {
+  //       setIsCopied(true);
+  //       setTimeout(() => setIsCopied(false), 2000); // Hide tooltip after 2 seconds
+  //     }),
+  //     (err) => {
+  //       console.error("Failed to copy: ", err);
+  //     }
+  // }
 
+
+  const copyToClipboard = () => {
+    // Copy the value of the input to the clipboard
+    navigator.clipboard.writeText(apiKey).then(() => {
+      setIsCopied(true);
+
+      // Reset the tooltip after 2 seconds
+      setTimeout(() => {
+        setIsCopied(false);
+      }, 2000);
+    });
+  };
 
 
   // useEffect(() => {
@@ -98,8 +110,8 @@ export default function UserApiKeys() {
   useEffect(() => {
     let config = {
       headers: {
-           'ngrok-skip-browser-warning': 'true',
-           'token': localStorage.getItem('token'), 
+        'ngrok-skip-browser-warning': 'true',
+        'token': localStorage.getItem('token'),
       },
     };
 
@@ -108,7 +120,7 @@ export default function UserApiKeys() {
   useEffect(() => {
     console.log(getAllKeys, "getAllKeys");
     if (getAllKeys?.data?.length >= 0) {
-      
+
       setgetAllkeys(getAllKeys?.data);
     }
   }, [getAllKeys]);
@@ -136,8 +148,8 @@ export default function UserApiKeys() {
         // Refetch keys after deletion
         const config = {
           headers: {
-           'ngrok-skip-browser-warning': 'true',
-           'token': localStorage.getItem('token'), 
+            'ngrok-skip-browser-warning': 'true',
+            'token': localStorage.getItem('token'),
           },
         };
         dispatch(getAllScretKeysAsync(config));
@@ -159,7 +171,7 @@ export default function UserApiKeys() {
         let config = {
           headers: {
             'ngrok-skip-browser-warning': 'true',
-            'token': localStorage.getItem('token'), 
+            'token': localStorage.getItem('token'),
             'Content-Type': 'application/json'
           },
         };
@@ -176,8 +188,8 @@ export default function UserApiKeys() {
       setapiKey(generateKeys?.data?.secret_key)
       let config = {
         headers: {
-           'ngrok-skip-browser-warning': 'true',
-           'token': localStorage.getItem('token'), 
+          'ngrok-skip-browser-warning': 'true',
+          'token': localStorage.getItem('token'),
         },
       };
 
@@ -334,39 +346,34 @@ export default function UserApiKeys() {
                 your OpenAl account. If you lose this secret key, you'll need to
                 generate a new one.
               </h5>
+
               <div className="grid grid-cols relative text-left mt-6">
                 <input
                   id="apiKey"
                   type="text"
                   value={apiKey}
                   readOnly
-                  className="w-full p-2 py-3 pl-3 pr-10 border rounded-md outline-none "
+                  className="w-full p-2 py-3 pl-3 pr-10 border rounded-md outline-none"
                   placeholder="Enter URL"
                 />
-                {/* <button
-                  type="button"
-                  onClick={copyToClipboard}
-                  className="absolute right-2 top-1/2 transform -translate-y-1/2 p-1 text-blue-500 hover:bg-gray-100 rounded-md"
-                >
-                  {copyClipIcon}
-                </button> */}
                 <button
                   type="button"
                   onClick={copyToClipboard}
                   className="absolute right-2 top-1/2 transform -translate-y-1/2 p-1 text-blue-500 hover:bg-gray-100 rounded-md"
+                  title={isCopied ? "Copied" : "Copy"}  // Tooltip text changes here
                 >
                   {isCopied ? (
-                    <span className="flex items-center text-green-500">
-                      ✅ Copied!
-                    </span>
+                    <span className="flex items-center text-green-500">Copied✅</span> // Show "Copied" icon
                   ) : (
-                    copyClipIcon
+                    copyClipIcon // Show the original copy icon
                   )}
                 </button>
               </div>
+
+
               <div className="flex justify-end" onClick={() => handleOpen(null)}>
                 <button className="paymentFormBtn custom-gradient-background font-bold text-white px-6 py-4 rounded-lg mt-4">
-                  Submit
+                  Close
                 </button>
               </div>
             </div>

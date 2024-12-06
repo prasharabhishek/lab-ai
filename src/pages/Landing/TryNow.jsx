@@ -192,7 +192,7 @@ export default function TryNow() {
         )}
       </div>
       <div className="mt-10">
-        <InnovationSection />
+        {/* <InnovationSection /> */}
       </div>
       <Footer />
     </>

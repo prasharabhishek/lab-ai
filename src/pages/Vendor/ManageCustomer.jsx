@@ -329,6 +329,7 @@ const ManageCustomer = () => {
                 <th className="px-4 py-6">Email</th>
                 <th className="px-4 py-6">Phone Number</th>
                 <th className="px-4 py-6">Device Name</th>
+                <th className="px-4 py-6">Device Token</th>
                 <th className="px-4 py-6">Report Issue</th>
                 <th className="px-4 py-6">Action</th>
               </tr>
@@ -350,6 +351,12 @@ const ManageCustomer = () => {
                     <td className="px-4 py-2 flex items-center">
                       {user.device_name}
                     </td>
+
+                    <td className="px-4 py-2">
+                      {user.deviceToken.slice(0,4)}....
+                      {user.deviceToken.slice(-4)}
+                    </td>
+
                     <td className="px-4 py-2">{user.report_issue}</td>
                     <td>
                       <span
@@ -561,21 +568,8 @@ const ManageCustomer = () => {
                 for="Device Name"
                 class="relative block rounded-md text-[#3E3E3E]  text-base	 font-medium	 shadow-sm bg-white"
               >
-                {/* <input
-                  type="text"
-                  id="Device Name"
-                  class="ps-3 peer text-base font-normal text-[#3F3F3F] border bg-transparent placeholder-transparent focus:border-transparent focus:outline-none focus:ring-0 h-[4rem] w-full "
-                  placeholder="Oneplus"
-                  value={values.device_name}
-                  error={errors.device_name}
-                  onChange={inputHandler("device_name")}
-                />
-                {errors.device_name ? (
-                  <span className="error">{errors.device_name}</span>
-                ) : null} */}
                   <select
               className="ps-3 peer text-base font-normal text-[#3F3F3F] border bg-transparent placeholder-transparent focus:border-transparent focus:outline-none focus:ring-0 h-[4rem] w-full"
-              // value={values.device_name}
               onChange={inputHandler("device_name")}
             >
                 <option selected>Device name</option>

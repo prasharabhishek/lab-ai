@@ -48,6 +48,8 @@ import CompanyMotorola from "../../assets/CompanyMotorola.png";
 import companySamSung from "../../assets/companySamSung.png";
 import companyRedmi from "../../assets/companyRedmi.png";
 import companyOneplue from "../../assets/companyOneplue.png";
+import OtherIcon from "../../assets/OtherIcon.png";
+import OtherImg from "../../assets/OtherImg.png";
 import { NavLink, useNavigate } from "react-router-dom";
 import Loader from "../../components/Loader";
 import { useDispatch, useSelector } from "react-redux";
@@ -62,6 +64,7 @@ import {
 import { getVendorHistoryAsync, deviceBreakdownAsync, fetchUserAnalyticsAsync } from "../../features/actions/vendor/index.js";
 
 import moment from "moment/moment.js";
+import { clearloginState } from "../../features/reducers/auth/index.js";
 
 const Dashboard = () => {
   const dispatch = useDispatch();
@@ -75,7 +78,7 @@ const Dashboard = () => {
   } = useSelector((state) => state.auth);
 
 
-  const { vendorHistory, deviceBreakdown, userAnalyticsData} = useSelector((state) => state.vendor);
+  const { vendorHistory, deviceBreakdown, userAnalyticsData } = useSelector((state) => state.vendor);
 
 
   console.log(vendorHistory, "chartData is here");
@@ -109,7 +112,7 @@ const Dashboard = () => {
       setChartData(transformedData);
     }
   }, [vendorHistory]);
-  
+
 
   useEffect(() => {
     dispatch(getVendorHistoryAsync());
@@ -124,8 +127,8 @@ const Dashboard = () => {
 
   useEffect(() => {
 
-     setBreakDownData(deviceBreakdown);
-     
+    setBreakDownData(deviceBreakdown);
+
   }, [deviceBreakdown]);
 
 
@@ -133,34 +136,35 @@ const Dashboard = () => {
   useEffect(() => {
     dispatch(fetchUserAnalyticsAsync());
   }, [dispatch]);
-  
 
-useEffect(() => {
-  if (userAnalyticsData) {
-    // Adjust accuracy and false_positives_negatives
-    const adjustedData = {
-      ...userAnalyticsData,
-      accuracy:
-        userAnalyticsData.accuracy > 1
-          ? `${userAnalyticsData.accuracy - 1}+`
-          : userAnalyticsData.accuracy,
-      false_positives_negatives:
-        userAnalyticsData.false_positives_negatives > 1
-          ? `${userAnalyticsData.false_positives_negatives - 1}+`
-          : userAnalyticsData.false_positives_negatives,
-    };
 
-    console.log("Adjusted Data:", adjustedData);
+  useEffect(() => {
+    if (userAnalyticsData) {
+      // Adjust accuracy and false_positives_negatives
+      const adjustedData = {
+        ...userAnalyticsData,
+        accuracy:
+          userAnalyticsData.accuracy > 1
+            ? `${userAnalyticsData.accuracy - 1}+`
+            : userAnalyticsData.accuracy,
+        false_positives_negatives:
+          userAnalyticsData.false_positives_negatives > 1
+            ? `${userAnalyticsData.false_positives_negatives - 1}+`
+            : userAnalyticsData.false_positives_negatives,
+      };
 
-    // Setting the adjusted data to state
-    setUserAnalytics(adjustedData); // Use adjustedData here, not userAnalyticsData
-  }
-}, [userAnalyticsData]);
+      console.log("Adjusted Data:", adjustedData);
+
+      // Setting the adjusted data to state
+      setUserAnalytics(adjustedData); // Use adjustedData here, not userAnalyticsData
+    }
+  }, [userAnalyticsData]);
 
 
 
   useEffect(() => {
     dispatch(fetchUserReports());
+    dispatch(clearloginState())
   }, [dispatch]);
 
   const data = [
@@ -241,51 +245,51 @@ useEffect(() => {
           </div>
         </div> */}
 
-<div className="px-2">
-  <h5 className="text-lg md:text-xl text-greem-c pb-1">
-    Subscription Plan Management
-  </h5>
-  <div className="bg-greem-c text-white p-4 md:p-5 w-full rounded-lg">
-    <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-      <div className="flex items-center gap-4 md:gap-5">
-        {pricingIcon}
-        <div>
-          <h5 className="text-white font-medium text-xl md:text-2xl">
-            {payementDetail?.plan ? payementDetail?.plan : "Starter Plan"}
+        <div className="px-2">
+          <h5 className="text-lg md:text-xl text-greem-c pb-1">
+            Subscription Plan Management
           </h5>
-          <p className="text-[#109C73] text-sm md:text-base">
-            {moment(paymentDetails?.data?.expiration_date).diff(
-              moment(),
-              "days"
-            ) 
-              ? moment(paymentDetails?.data?.expiration_date).diff(moment(), "days") 
-              : 36}{" "}
-            days Remaining
-          </p>
+          <div className="bg-greem-c text-white p-4 md:p-5 w-full rounded-lg">
+            <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+              <div className="flex items-center gap-4 md:gap-5">
+                {pricingIcon}
+                <div>
+                  <h5 className="text-white font-medium text-xl md:text-2xl">
+                    {payementDetail?.plan ? payementDetail?.plan : "Starter Plan"}
+                  </h5>
+                  <p className="text-[#109C73] text-sm md:text-base">
+                    {moment(paymentDetails?.data?.expiration_date).diff(
+                      moment(),
+                      "days"
+                    )
+                      ? moment(paymentDetails?.data?.expiration_date).diff(moment(), "days")
+                      : 36}{" "}
+                    days Remaining
+                  </p>
+                </div>
+              </div>
+              <div>
+                <h5 className="text-white font-bold text-3xl md:text-4xl">
+                  ${payementDetail?.amount ? payementDetail?.amount : 9}{" "}
+                  <span className="text-lg md:text-base text-[#109C73]">
+                    per month
+                  </span>
+                </h5>
+              </div>
+            </div>
+            {/* Render the Upgrade Subscription button only if the plan is NOT Enterprise Plan */}
+            {payementDetail?.plan !== "Enterprise Plan" && (
+              <button className="custom-gradient-background font-medium text-white px-4 md:px-6 py-2 rounded-lg mt-4 md:mt-6 group-hover:bg-white group-hover:text-white">
+                Upgrade Subscription
+              </button>
+            )}
+          </div>
         </div>
-      </div>
-      <div>
-        <h5 className="text-white font-bold text-3xl md:text-4xl">
-          ${payementDetail?.amount ? payementDetail?.amount : 9}{" "}
-          <span className="text-lg md:text-base text-[#109C73]">
-            per month
-          </span>
-        </h5>
-      </div>
-    </div>
-    {/* Render the Upgrade Subscription button only if the plan is NOT Enterprise Plan */}
-    {payementDetail?.plan !== "Enterprise Plan" && (
-      <button className="custom-gradient-background font-medium text-white px-4 md:px-6 py-2 rounded-lg mt-4 md:mt-6 group-hover:bg-white group-hover:text-white">
-        Upgrade Subscription
-      </button>
-    )}
-  </div>
-</div>
 
 
         <div
-    
-        className="px-2">
+
+          className="px-2">
           <h5 className="text-lg md:text-xl text-greem-c pb-1">
             AI Model Performance
           </h5>
@@ -297,7 +301,7 @@ useEffect(() => {
               <div className="flex flex-col md:flex-row justify-around items-center">
                 <div className="text-center md:text-left">
                   <h5 className="font-bold text-xl text-[#109C73]">{userAnalytics?.accuracy
-                    }</h5>
+                  }</h5>
                   <p>Complete</p>
                 </div>
                 <div>
@@ -325,7 +329,7 @@ useEffect(() => {
               <div className="flex flex-col md:flex-row justify-around items-center">
                 <div className="text-center md:text-left">
                   <h5 className="font-bold text-xl text-[#109C73]">{userAnalytics?.false_positives_negatives
-                    }</h5>
+                  }</h5>
                   <p>Complete</p>
                 </div>
                 <div>
@@ -362,49 +366,49 @@ useEffect(() => {
           </div>
 
 
-        
+
 
           <div className="w-full">
-  {chartData && chartData?.length > 0 ? (
-    <ResponsiveContainer width="100%" height={300}>
-      <LineChart
-        data={chartData}
-        margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
-      >
-        <CartesianGrid strokeDasharray="3 3" />
-        <XAxis dataKey="name" />
-        <YAxis />
-        <Tooltip
-          contentStyle={{ backgroundColor: "#109C73", color: "white" }}
-          labelStyle={{ color: "white" }}
-        />
-        <Line
-          type="monotone"
-          dataKey="uv"
-          stroke="#109C73"
-          strokeWidth={2}
-        />
-      </LineChart>
-    </ResponsiveContainer>
-  ) : (
-      <div className="w-full">
-            <ResponsiveContainer width="100%" height={300}>
-              <LineChart
-                data={data}
-                margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
-              >
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="name" />
-                <YAxis />
-                <Tooltip
-                  contentStyle={{ backgroundColor: "#109C73", color: "white" }}
-                  labelStyle={{ color: "white" }}
-                />
-              </LineChart>
-            </ResponsiveContainer>
+            {chartData && chartData?.length > 0 ? (
+              <ResponsiveContainer width="100%" height={300}>
+                <LineChart
+                  data={chartData}
+                  margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
+                >
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="name" />
+                  <YAxis />
+                  <Tooltip
+                    contentStyle={{ backgroundColor: "#109C73", color: "white" }}
+                    labelStyle={{ color: "white" }}
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="uv"
+                    stroke="#109C73"
+                    strokeWidth={2}
+                  />
+                </LineChart>
+              </ResponsiveContainer>
+            ) : (
+              <div className="w-full">
+                <ResponsiveContainer width="100%" height={300}>
+                  <LineChart
+                    data={data}
+                    margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
+                  >
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis dataKey="name" />
+                    <YAxis />
+                    <Tooltip
+                      contentStyle={{ backgroundColor: "#109C73", color: "white" }}
+                      labelStyle={{ color: "white" }}
+                    />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
+            )}
           </div>
-  )}
-</div>
 
 
 
@@ -446,7 +450,7 @@ useEffect(() => {
                 </div>
                 <div>
                   <h5 className="text-black font-bold text-4xl">{userAnalytics?.total_users
-                    }</h5>
+                  }</h5>
                 </div>
               </div>
             </div>
@@ -465,7 +469,7 @@ useEffect(() => {
                 </div>
                 <div>
                   <h5 className="text-black font-bold text-4xl">{userAnalytics?.active_users
-                    }</h5>
+                  }</h5>
                 </div>
               </div>
             </div>
@@ -485,12 +489,12 @@ useEffect(() => {
                 </div>
                 <div>
 
-                  <h5 className="text-black font-bold text-4xl">
+                  <h5 className="text-black font-bold text-3xl">
 
                     {
-                    breakDownData["i Phone"] ? breakDownData["i Phone"] : "" 
+                      breakDownData["i Phone"] ? breakDownData["i Phone"] : ""
                     }
-                  
+
                   </h5>
 
 
@@ -506,8 +510,8 @@ useEffect(() => {
                   <img src={companyOneplue} alt="" />
                 </div>
                 <div>
-                  <h5 className="text-black font-bold text-4xl">{
-                  breakDownData?.oneplus
+                  <h5 className="text-black font-bold text-3xl">{
+                    breakDownData?.oneplus
                   }</h5>
                 </div>
               </div>
@@ -521,8 +525,8 @@ useEffect(() => {
                   <img src={CompanyMotorola} alt="" />
                 </div>
                 <div>
-                  <h5 className="text-black font-bold text-4xl">{
-                  breakDownData?.motorola
+                  <h5 className="text-black font-bold text-3xl">{
+                    breakDownData?.motorola
                   }</h5>
                 </div>
               </div>
@@ -536,8 +540,8 @@ useEffect(() => {
                   <img src={companySamSung} alt="" />
                 </div>
                 <div>
-                  <h5 className="text-black font-bold text-4xl">{
-                  breakDownData?.samsung
+                  <h5 className="text-black font-bold text-3xl">{
+                    breakDownData?.samsung
                   }</h5>
                 </div>
               </div>
@@ -551,27 +555,30 @@ useEffect(() => {
                   <img src={companyRedmi} alt="" />
                 </div>
                 <div>
-                  <h5 className="text-black font-bold text-4xl">{
-                 breakDownData?.redmi
+                  <h5 className="text-black font-bold text-3xl">{
+                    breakDownData?.redmi
                   }</h5>
                 </div>
               </div>
             </div>
           </div>
           <div className="ps-2 mr-3 border-r-2">
-            <div className=" text-white py-6 w-full rounded-lg">
+            <div className="text-white py-6 w-full rounded-lg">
               <div className="flex justify-between items-center px-2">
-                <div className="flex items-center gap-5">
-                  <img src={companyRedmi} alt="" />
+                <div className="flex items-center gap-2">
+                  <img className="h-9 w-9" src={OtherIcon} alt="Icon" />
+                  <img className="h-4" src={OtherImg} alt="Image" />
                 </div>
                 <div>
-                  <h5 className="text-black font-bold text-4xl">{
-                 breakDownData?.others
-                  }</h5>
+                  <h5 className="text-black font-bold text-3xl">
+                    {breakDownData?.others}
+                  </h5>
                 </div>
               </div>
             </div>
           </div>
+
+
         </div>
       </div>
     </div>

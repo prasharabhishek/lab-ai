@@ -1,6 +1,11 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function InnovationSection() {
+  const naviagte =  useNavigate()
+  const handleNavigate = () =>{
+    naviagte("/labai/try")
+  }
   return (
     <section className="text-center w-3/4 mx-auto my-12">
       <h3 className="text-4xl font-normal text-greem-c mb-10">
@@ -19,7 +24,7 @@ export default function InnovationSection() {
         mobile devices and beyond, ensuring precision, efficiency, and
         innovation at every step.
       </p>
-      <button className="custom-gradient-background text-white px-6 py-2 rounded-lg">
+      <button className="custom-gradient-background text-white px-6 py-2 rounded-lg" onClick={handleNavigate}>
         Try Now
       </button>
     </section>

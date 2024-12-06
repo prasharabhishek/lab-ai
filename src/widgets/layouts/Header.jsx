@@ -15,7 +15,7 @@ export default function Header() {
   return (
     <header className="flex justify-between items-center p-6">
       <div className="text-2xl font-bold flex items-center space-x-6">
-        <NavLink to="/labai" className="text-lg ">
+        <NavLink to="/labai" className="text-lg">
           <img src={logo} alt="" />
         </NavLink>
         <NavLink

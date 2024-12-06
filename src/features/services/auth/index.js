@@ -11,26 +11,38 @@ let IMAGE_UPLOAD = config.url.IMAGE_UPLOAD
 export const register = (userData) => {
   return new Promise((resolve, reject) => {
     axios
-      .post(`${API_URL}register`, userData,{
+      .post(`${API_URL}register`, userData, {
         headers: {
           'ngrok-skip-browser-warning': 'true',
-        }})  
+        },
+      })
       .then((response) => {
         toast.success(response.data.message);
         resolve(response.data);
       })
-
       .catch((error) => {
         if (error.response) {
-          reject(error.response.data);
+          // Handle 400 status code (Email already exists)
+          if (error.response.status === 400) {
+            const errorMessage = error.response.data.message || "Email already exists";
+            toast.error(errorMessage);  // Show error toast for 400 status
+            reject(errorMessage);       // Reject the promise with the error message
+          } else {
+            const errorMessage = error.response.data.message || "An error occurred";
+            toast.error(errorMessage);  // Show general error toast
+            reject(error.response.data);
+          }
         } else if (error.request) {
+          toast.error("No response received"); // Show error toast for no response
           reject("No response received");
         } else {
+          toast.error(error.message); // Show error toast for any other errors
           reject(error.message);
         }
       });
   });
 };
+
 
 export const login = (userData) => {
   return new Promise((resolve, reject) => {
@@ -46,16 +58,26 @@ export const login = (userData) => {
 
       .catch((error) => {
         if (error.response) {
-          reject(error.response.data);
+          // Handle 401 status code (Invalid password)
+          if (error.response.status === 401) {
+            const errorMessage = error.response.data.message || "Invalid password";
+            toast.error(errorMessage);  // Show error toast for 401 status
+            reject(errorMessage);       // Reject the promise with the error message
+          } else {
+            const errorMessage = error.response.data.message || "An error occurred";
+            toast.error(errorMessage);  // Show general error toast
+            reject(error.response.data);
+          }
         } else if (error.request) {
+          toast.error("No response received"); // Show error toast for no response
           reject("No response received");
         } else {
+          toast.error(error.message); // Show error toast for any other errors
           reject(error.message);
         }
       });
   });
 };
-
 
 
 export const imageUpload = (useData) => {

@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { loginAsync, registerAsync, resetPasswordAsync } from "../../features/actions/auth";
 import { NavLink, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { FaArrowLeft, FaLock } from "react-icons/fa";
+import { FaEye, FaEyeSlash } from 'react-icons/fa';
 // import Loader from "../../components/Loader";
 
 export default function ResetPassword() {
@@ -25,12 +26,17 @@ export default function ResetPassword() {
 
   console.log(values, "values");
 
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+
   const [errors, setErrors] = useState({
     // email: "",
     new_password: "",
     confirm_password: "",
   });
 
+  const togglePasswordVisibility = () => {
+    setIsPasswordVisible(!isPasswordVisible);
+  };
 
   // const { authLoading } = useSelector(state => state.auth);
 
@@ -144,14 +150,30 @@ export default function ResetPassword() {
                 </div>
 
                 <input
-                  type="text"
+                   type={isPasswordVisible ? 'text' : 'password'}
                   id="input-group-1"
-                  className="w-full pl-14 py-5 text-xl text-[#097254] border ps-10 p-2.5 bg-transparent border-[#097254] rounded-md"
+                  className="w-full pl-14 py-5 text-xl text-white border border ps-10 p-2.5 bg-transparent border-[#097254] rounded-md"
                   placeholder="Enter your New Password"
                   value={values.new_password}
                   error={errors.new_password}
                   onChange={inputHandler("new_password")}
                 />
+
+                 {/* Eye icon for toggle */}
+                 <button
+                  type="button"
+                  onClick={togglePasswordVisibility}
+                  className="absolute top-1/2 right-4 transform -translate-y-1/2"
+                  style={{ background: 'none', border: 'none', cursor: 'pointer' }}
+                >
+                  {isPasswordVisible ? (
+                    <FaEyeSlash size={20} />
+                  ) : (
+                    <FaEye size={20} />
+                  )}
+                </button>
+
+
                  {errors.new_password ? (
                   <span className="error">{errors.new_password}</span>
                 ) : null}
@@ -170,14 +192,30 @@ export default function ResetPassword() {
                 </div>
 
                 <input
-                  type="text"
+                   type={isPasswordVisible ? 'text' : 'password'}
                   id="input-group-1"
-                  className="w-full pl-14 py-5 text-xl text-[#097254] border ps-10 p-2.5 bg-transparent border-[#097254] rounded-md"
+                  className="w-full pl-14 py-5 text-xl text-white border border ps-10 p-2.5 bg-transparent border-[#097254] rounded-md"
                   placeholder="Enter your confirm Password"
                   value={values.confirm_password}
                   error={errors.confirm_password}
                   onChange={inputHandler("confirm_password")}
                 />
+
+                 {/* Eye icon for toggle */}
+                 <button
+                  type="button"
+                  onClick={togglePasswordVisibility}
+                  className="absolute top-1/2 right-4 transform -translate-y-1/2"
+                  style={{ background: 'none', border: 'none', cursor: 'pointer' }}
+                >
+                  {isPasswordVisible ? (
+                    <FaEyeSlash size={20} />
+                  ) : (
+                    <FaEye size={20} />
+                  )}
+                </button>
+
+
                  {errors.confirm_password ? (
                   <span className="error">{errors.confirm_password}</span>
                 ) : null}

@@ -90,7 +90,7 @@ export default function Pricing() {
     },
     {
       id: "02",
-      price: 10,
+      price: 20,
       planName: "Business Plan",
       details: [
         "Ideal for growing businesses with up to 5,000 API calls per month.",
@@ -131,7 +131,7 @@ export default function Pricing() {
     },
     {
       id: "03",
-      price: 10,
+      price: 30,
       planName: "Enterprise Plan",
       details: [
         "Perfect for large enterprises with unlimited API calls per month.",

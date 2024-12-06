@@ -43,6 +43,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { getPaymentDetailsAsync } from "../../features/actions/auth";
 import moment from "moment";
 import { getAllScretKeysAsync } from "../../features/actions/vendor";
+import { TiTick } from "react-icons/ti";
 
 import { config } from "../../constant";
 
@@ -54,8 +55,10 @@ export default function UserSubscription() {
   const { authLoading, paymentDetails } = useSelector((state) => state.auth);
   const { getAllKeys } = useSelector((state) => state.vendor);
 
-console.log(getAllKeys, "getAllKeys")
+  console.log(getAllKeys, "getAllKeys")
   const [timeFrame, setTimeFrame] = useState();
+
+  const [isCopied, setIsCopied] = useState(false);
 
   const [size, setSize] = useState(null);
   const [payementDetail, setpayementDetail] = useState({});
@@ -67,24 +70,51 @@ console.log(getAllKeys, "getAllKeys")
                 --header 'api-key: <api key here>' \
                 --form 'image=@"/path/to/file"' `);
 
-  const handleCopy = () => {
-    console.log(text, text)
-    if (text) {
-      navigator.clipboard
-        .writeText(text)
-        .then(() => alert("Text copied to clipboard!"))
-        .catch(() => alert("Failed to copy text.  "));
-    } else {
+  // const handleCopy = () => {
+  //   console.log(text, text)
+  //   if (text) {
+  //     navigator.clipboard
+  //       .writeText(text)
+  //       .then(() => alert("Text copied to clipboard!"))
+  //       .catch(() => alert("Failed to copy text.  "));
+  //   } else {
 
-          
-                navigator.clipboard
-                .writeText(`curl --location 'https://garfish-select-formerly.ngrok-free.app/prediction' \
-                --header 'api-key: <api key here>' \
-                --form 'image=@"/path/to/file"' `)
-                .then(() => alert("Text copied to clipboard!"))
-                .catch(() => alert("Failed to copy text.  "));
-    }
+
+  //     navigator.clipboard
+  //       .writeText(`curl --location 'https://garfish-select-formerly.ngrok-free.app/prediction' \
+  //               --header 'api-key: <api key here>' \
+  //               --form 'image=@"/path/to/file"' `)
+  //       .then(() => alert("Text copied to clipboard!"))
+  //       .catch(() => alert("Failed to copy text.  "));
+  //   }
+  // };
+
+
+  const handleCopy = () => {
+    // If `text` exists, copy it; otherwise, use the default curl command
+    const textToCopy = text
+      ? text
+      : `curl --location 'https://garfish-select-formerly.ngrok-free.app/prediction' \
+--header 'api-key: <api key here>' \
+--form 'image=@"/path/to/file"'`;
+
+    navigator.clipboard
+      .writeText(textToCopy)
+      .then(() => {
+        // After copying, set `isCopied` to true to change the tooltip text
+        setIsCopied(true);
+
+        // Reset the tooltip after 2 seconds
+        setTimeout(() => {
+          setIsCopied(false);
+        }, 2000);
+      })
+      .catch(() => {
+        // Handle errors (optional)
+        setIsCopied(false);
+      });
   };
+
 
   const handleOpenModel = () => {
     navigate("/labai/vendor/report/api");
@@ -194,14 +224,14 @@ console.log(getAllKeys, "getAllKeys")
   }, [paymentDetails]);
 
   useEffect(() => {
-      let config = {
-        headers: {
-           'ngrok-skip-browser-warning': 'true',
-           'token': localStorage.getItem('token'), 
-        },
-      };
+    let config = {
+      headers: {
+        'ngrok-skip-browser-warning': 'true',
+        'token': localStorage.getItem('token'),
+      },
+    };
 
-      dispatch(getAllScretKeysAsync(config));
+    dispatch(getAllScretKeysAsync(config));
   }, [])
   return (
     <div className="bg-white rounded-md p-2">
@@ -241,7 +271,13 @@ console.log(getAllKeys, "getAllKeys")
                 </select>
               </div>
               <div>
-                <span onClick={handleCopy}>{copyClipIcon}</span>
+                <span
+                  onClick={handleCopy}
+                  title={isCopied ? "Copied" : "Copy"} 
+                >
+
+                  {isCopied ? <TiTick className="text-2xl"/>  : copyClipIcon} 
+                </span>
               </div>
             </div>
             <textarea
@@ -263,16 +299,16 @@ console.log(getAllKeys, "getAllKeys")
                 {pricingIcon}
                 <div>
                   <h5 className="text-[#2C2C2C] font-medium text-xl md:text-2xl">
-                  {payementDetail?.plan ? payementDetail?.plan : "Starter Plan  " }
+                    {payementDetail?.plan ? payementDetail?.plan : "Starter Plan  "}
                   </h5>
                   <p className="text-[#109C73] text-sm md:text-base">
-                  {moment(paymentDetails?.data?.expiration_date).diff(
+                    {moment(paymentDetails?.data?.expiration_date).diff(
                       moment(),
                       "days"
-                    )? moment(paymentDetails?.data?.expiration_date).diff(
+                    ) ? moment(paymentDetails?.data?.expiration_date).diff(
                       moment(),
                       "days"
-                    ) : 36   }{" "}
+                    ) : 36}{" "}
                     days Remaining
                   </p>
                 </div>
@@ -289,13 +325,13 @@ console.log(getAllKeys, "getAllKeys")
             </div>
           </div>
           <div className="px-24">
-               {/* Render the Upgrade Subscription button only if the plan is NOT Enterprise Plan */}
-    {payementDetail?.plan !== "Enterprise Plan" && (
-      <p className=" mx-10 custom-gradient-text underline  cursor-pointer">
-        Upgrade Subscription
-        </p>
-    )}
-            
+            {/* Render the Upgrade Subscription button only if the plan is NOT Enterprise Plan */}
+            {payementDetail?.plan !== "Enterprise Plan" && (
+              <p className=" mx-10 custom-gradient-text underline  cursor-pointer">
+                Upgrade Subscription
+              </p>
+            )}
+
           </div>
 
           <div className=" text-white p-4 md:p-5 w-full rounded-lg">

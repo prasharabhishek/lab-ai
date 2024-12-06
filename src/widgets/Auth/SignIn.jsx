@@ -3,7 +3,7 @@ import { Logo, loginLogoIcon } from "../../assets/codSVG/AllSVG";
 import { useDispatch, useSelector } from "react-redux";
 import { loginAsync, registerAsync } from "../../features/actions/auth";
 import { NavLink, useNavigate, useParams } from "react-router-dom";
-
+import { FaEye, FaEyeSlash } from 'react-icons/fa';
 export default function SignIn() {
   const dispatch = useDispatch();
   const { name } = useParams();
@@ -16,11 +16,15 @@ export default function SignIn() {
     email: "",
     password: "",
   });
+
+
   console.log(values, "values");
   const [errors, setErrors] = useState({
     email: "",
     password: "",
   });
+
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
 
   const [submit, setSubmit] = useState(false);
 
@@ -28,6 +32,11 @@ export default function SignIn() {
     return (e) => {
       setValues({ ...values, [fieldName]: e.target.value });
     };
+  };
+
+
+  const togglePasswordVisibility = () => {
+    setIsPasswordVisible(!isPasswordVisible);
   };
 
   const validateForm = () => {
@@ -133,7 +142,7 @@ export default function SignIn() {
                 <input
                   type="text"
                   id="input-group-1"
-                  className="w-full pl-14 py-5 text-xl text-[#097254] border ps-10 p-2.5 bg-transparent border-[#097254] rounded-md"
+                  className="w-full pl-14 py-5 text-xl text-white border border ps-10 p-2.5 bg-transparent border-[#097254] rounded-md"
                   placeholder="Enter your Email"
                   value={values.email}
                   error={errors.email}
@@ -171,17 +180,35 @@ export default function SignIn() {
                 </div>
 
                 <input
-                  type="text"
+                  type={isPasswordVisible ? 'text' : 'password'}
                   id="input-group-1"
-                  className="w-full pl-14 py-5 text-xl text-[#097254] border ps-10 p-2.5 bg-transparent border-[#097254] rounded-md"
+                  className="w-full pl-14 py-5 text-xl text-white border ps-10 p-2.5 bg-transparent border-[#097254] rounded-md"
                   placeholder="Enter your Password"
                   value={values.password}
                   error={errors.password}
                   onChange={inputHandler("password")}
                 />
+
+                {/* Eye icon for toggle */}
+                <button
+                  type="button"
+                  onClick={togglePasswordVisibility}
+                  className="absolute top-1/2 right-4 transform -translate-y-1/2"
+                  style={{ background: 'none', border: 'none', cursor: 'pointer' }}
+                >
+                  {isPasswordVisible ? (
+                    <FaEyeSlash size={20} />
+                  ) : (
+                    <FaEye size={20} />
+                  )}
+                </button>
+
                 {errors.password ? (
                   <span className="error">{errors.password}</span>
                 ) : null}
+
+
+
               </div>
 
               <button

@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { registerAsync } from "../../features/actions/auth";
 import { useNavigate } from "react-router-dom";
 import Loader from "../../components/Loader";
+import { toast } from "react-toastify";
 
 export default function SignUp() {
   const dispatch = useDispatch();
@@ -145,7 +146,7 @@ export default function SignUp() {
                 <input
                   type="text"
                   id="input-group-1"
-                  className="w-full pl-16 py-5 text-xl text-[#097254] border ps-10 p-2.5 bg-transparent border-[#097254] rounded-md"
+                  className="w-full pl-16 py-5 text-xl text-white border border ps-10 p-2.5 bg-transparent border-[#097254] rounded-md"
                   placeholder="Enter your username"
                   value={values.username}
                   error={errors.username}
@@ -185,7 +186,7 @@ export default function SignUp() {
                 <input
                   type="text"
                   id="input-group-1"
-                  className="w-full pl-14 py-5 text-xl text-[#097254] border ps-10 p-2.5 bg-transparent border-[#097254] rounded-md"
+                  className="w-full pl-14 py-5 text-xl text-white border border ps-10 p-2.5 bg-transparent border-[#097254] rounded-md"
                   placeholder="Enter your Email"
                   value={values.email}
                   error={errors.email}
@@ -225,7 +226,7 @@ export default function SignUp() {
                 <input
                   type="text"
                   id="input-group-1"
-                  className="w-full pl-14 py-5 text-xl text-[#097254] border ps-10 p-2.5 bg-transparent border-[#097254] rounded-md"
+                  className="w-full pl-14 py-5 text-xl text-white border border ps-10 p-2.5 bg-transparent border-[#097254] rounded-md"
                   placeholder="Enter your Company Name"
                   value={values.company_name}
                   error={errors.company_name}
@@ -265,7 +266,7 @@ export default function SignUp() {
                 <input
                   type="text"
                   id="input-group-1"
-                  className="w-full pl-16 py-5 text-xl text-[#097254] border ps-10 p-2.5 bg-transparent border-[#097254] rounded-md"
+                  className="w-full pl-16 py-5 text-xl text-white border border ps-10 p-2.5 bg-transparent border-[#097254] rounded-md"
                   placeholder="Enter your Address"
                   value={values.address}
                   error={errors.address}
