@@ -105,16 +105,27 @@ const Sidebar = () => {
             <ul>
               {sideTabs.map((tab, index) => (
                 <li
-                  className={
-                    location.pathname == tab.path
-                      ? "py-2 ms-2  ps-2 rounded-lg my-3 flex gap-1 border-2 border-[#014933]  shadow-md"
-                      : "py-2 ms-2  ps-2 rounded-lg my-3 flex gap-1 border-2  hover:border-[#014933] hover:shadow-md"
-                  }
+                className={`py-2 ms-2 rounded-lg my-3 flex gap-1 border-2 cursor-pointer ${location.pathname === tab.path
+                  ? "border-[#014933] shadow-md"
+                  : "hover:border-[#014933] hover:shadow-md"
+                }`} 
+                style={{ paddingInlineStart: '1.5rem' }}
+                
+                  // className={
+                  //   location.pathname == tab.path
+                  //     ? "py-2 ms-2  ps-2 rounded-lg my-3 flex gap-1 border-2 border-[#014933] shadow-md"
+                  //     : "py-2 ms-2  ps-2 rounded-lg my-3 flex gap-1 border-2  cursor-pointer hover:border-[#014933] hover:shadow-md"
+                  // }
                   key={index}
                   onClick={() => handleNavigate(tab)}
                 >
                   {tab.icon}
                 </li>
+
+
+
+
+
               ))}
             </ul>
           </nav>
