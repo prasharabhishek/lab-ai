@@ -99,7 +99,7 @@ const ManageCustomer = () => {
   const inputHandler = (fieldName) => {
     return (e) => {
       console.log(fieldName, e.target.value, "jkaljsfkdljsal");
-      
+
       setValues({ ...values, [fieldName]: e.target.value });
     };
   };
@@ -299,7 +299,7 @@ const ManageCustomer = () => {
       {authLoading ? (<Loader />) : ""}
 
 
-      <div className="flex items-center justify-between gap-5 border-b px-10 pb-3 mx-2 my-2">
+      {/* <div className="flex items-center justify-between gap-5 border-b px-10 pb-3 mx-2 my-2">
         <div className="flex items-center">
           {" "}
           <div className="bg-[#F2FFFB] py-4 rounded-full w-[4rem] flex justify-center">
@@ -318,13 +318,33 @@ const ManageCustomer = () => {
             Add new user
           </button>
         </div>
+      </div> */}
+      <div className="flex flex-wrap items-center justify-between gap-5 border-b px-4 sm:px-6 lg:px-10 pb-3 mx-2 my-2">
+        <div className="flex items-center gap-3">
+          <div className="bg-[#F2FFFB] py-4 rounded-full w-[3rem] sm:w-[4rem] flex justify-center">
+            {DiagnosticIcon}
+          </div>
+          <h5 className="text-xl sm:text-2xl lg:text-3xl font-semibold text-greem-c">
+            Diagnostic App
+          </h5>
+        </div>
+        <div>
+          <button
+            onClick={handleOpenModel}
+            className="paymentFormBtn custom-gradient-background font-bold text-white px-4 py-3 sm:px-6 sm:py-4 rounded-lg mt-4 w-full sm:w-auto"
+          >
+            Add new user
+          </button>
+        </div>
       </div>
+
 
       <div className="grid grid-cols-1 mt-4 border-b pb-5  ">
         <div className="ps-2">
           <h5 className="text-xl text-greem-c pb-1">User Activity Log</h5>
         </div>
-        <div>
+
+        {/* <div>
           <table className="min-w-full table-auto border-collapse">
             <thead>
               <tr className="bg-[#DFEAE6] text-left">
@@ -357,7 +377,7 @@ const ManageCustomer = () => {
                     </td>
 
                     <td className="px-4 py-2">
-                      {user.deviceToken.slice(0,4)}....
+                      {user.deviceToken.slice(0, 4)}....
                       {user.deviceToken.slice(-4)}
                     </td>
 
@@ -377,7 +397,57 @@ const ManageCustomer = () => {
 
 
           </table>
+        </div> */}
+        <div className="overflow-x-auto">
+          <table className="min-w-full table-auto border-collapse">
+            <thead>
+              <tr className="bg-[#DFEAE6] text-left text-sm md:text-base">
+                <th className="px-2 md:px-4 py-3 md:py-6">Sr. No</th>
+                <th className="px-2 md:px-4 py-3 md:py-6">Name</th>
+                <th className="px-2 md:px-4 py-3 md:py-6">Email</th>
+                <th className="px-2 md:px-4 py-3 md:py-6">Phone Number</th>
+                <th className="px-2 md:px-4 py-3 md:py-6">Device Name</th>
+                <th className="px-2 md:px-4 py-3 md:py-6">Device Token</th>
+                <th className="px-2 md:px-4 py-3 md:py-6">Report Issue</th>
+                <th className="px-2 md:px-4 py-3 md:py-6">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {tableData.length === 0 ? (
+                <tr>
+                  <td colSpan="8" className="text-center py-4">
+                    No users found
+                  </td>
+                </tr>
+              ) : (
+                tableData.map((user, index) => (
+                  <tr key={user.id} className="border-b text-sm md:text-base">
+                    <td className="px-2 md:px-4 py-2">{index + 1}</td>
+                    <td className="px-2 md:px-4 py-2">{user.name}</td>
+                    <td className="px-2 md:px-4 py-2">{user.email}</td>
+                    <td className="px-2 md:px-4 py-2">{user.phone_number}</td>
+                    <td className="px-2 md:px-4 py-2">{user.device_name}</td>
+                    <td className="px-2 md:px-4 py-2">
+                      {user.deviceToken.slice(0, 4)}....
+                      {user.deviceToken.slice(-4)}
+                    </td>
+                    <td className="px-2 md:px-4 py-2">{user.report_issue}</td>
+                    <td className="px-2 md:px-4 py-2">
+                      <span
+                        className="custom-gradient-text underline cursor-pointer"
+                        onClick={() => handleOpen("lg", user)}
+                      >
+                        View Report
+                      </span>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
         </div>
+
+
 
         <Dialog
           open={
@@ -425,24 +495,24 @@ const ManageCustomer = () => {
               <div className="grid grid-cols-2 divide-y divide-[#E5E5EF]">
                 {selectedReport?.deviceData &&
                   Object.entries(selectedReport.deviceData).map(([key, value], index) => {
-                    // Skip certain keys
+                
                     if (key === "created_at" || key === "user_id" || key === "id" || key === "deviceName") {
                       return null;
                     }
 
                     return (
                       <div key={index} className="flex items-center justify-between p-4 m-1">
-                        {/* Key Display */}
+                 
                         <div className="flex items-center pr-2">
                           <span className="text-base text-[#2C2C2C] font-normal">
                             {key.replace(/_/g, " ")}
                           </span>
                         </div>
 
-                        {/* Value and Icon Display */}
+                       
                         <div className="flex items-center">
                           <span className="mx-1">
-                            {/* Green Tick */}
+           
                             <svg
                               width="18"
                               height="19"
@@ -459,7 +529,7 @@ const ManageCustomer = () => {
                             </svg>
                           </span>
                           <span className="mx-1">
-                            {/* Red Cross */}
+                   
                             <svg
                               width="18"
                               height="19"
@@ -489,6 +559,8 @@ const ManageCustomer = () => {
             </div>
           )}
         </Dialog>
+
+        
 
       </div>
 
@@ -572,20 +644,20 @@ const ManageCustomer = () => {
                 for="Device Name"
                 class="relative block rounded-md text-[#3E3E3E]  text-base	 font-medium	 shadow-sm bg-white"
               >
-                  <select
-              className="ps-3 peer text-base font-normal text-[#3F3F3F] border bg-transparent placeholder-transparent focus:border-transparent focus:outline-none focus:ring-0 h-[4rem] w-full"
-              onChange={inputHandler("device_name")}
-            >
-                <option selected>Device name</option>
-              <option value="i Phone">IPhone</option>
-              <option value="motorola">Motorola</option>
-              <option value="samsung">Samsung</option>
-              <option value="redmi">Redmi</option>
-              <option value="oneplus">Oneplus</option>
-              <option value="others">Others</option>
-            </select>
-            
-            {errors.device_name ? (
+                <select
+                  className="ps-3 peer text-base font-normal text-[#3F3F3F] border bg-transparent placeholder-transparent focus:border-transparent focus:outline-none focus:ring-0 h-[4rem] w-full"
+                  onChange={inputHandler("device_name")}
+                >
+                  <option selected>Device name</option>
+                  <option value="i Phone">IPhone</option>
+                  <option value="motorola">Motorola</option>
+                  <option value="samsung">Samsung</option>
+                  <option value="redmi">Redmi</option>
+                  <option value="oneplus">Oneplus</option>
+                  <option value="others">Others</option>
+                </select>
+
+                {errors.device_name ? (
                   <span className="error">{errors.device_name}</span>
                 ) : null}
                 <span class="pointer-events-none  absolute start-2.5 top-0 -translate-y-1/2  p-0.5 text-xs text-yellow peer-focus:text-[#3E3E3E] transition-all peer-placeholder-shown:top-1/2 peer-placeholder-shown:text-sm peer-focus:top-3 peer-focus:text-xs">
@@ -673,6 +745,7 @@ const ManageCustomer = () => {
         </div>
       </Dialog>
     </div>
+
   );
 }
 

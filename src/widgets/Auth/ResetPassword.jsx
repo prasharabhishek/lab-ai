@@ -60,11 +60,11 @@ export default function ResetPassword() {
     // }
 
     if (!values.new_password) {
-      newErrors.new_password = "new_password is required";
+      newErrors.new_password = "New password is required";
     }
 
     if (!values.confirm_password) {
-      newErrors.confirm_password = "confirm new_password is required";
+      newErrors.confirm_password = "Confirm new password is required";
     }
 
     return newErrors;

@@ -205,45 +205,6 @@ const Dashboard = () => {
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-2 mt-4 border-b pb-5 gap-4">
-        {/* <div className="px-2">
-          <h5 className="text-lg md:text-xl text-greem-c pb-1">
-            Subscription Plan Management
-          </h5>
-          <div className="bg-greem-c text-white p-4 md:p-5 w-full rounded-lg">
-            <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-              <div className="flex items-center gap-4 md:gap-5">
-                {pricingIcon}
-                <div>
-                  <h5 className="text-white font-medium text-xl md:text-2xl">
-                    {payementDetail?.plan ? payementDetail?.plan : "Starter Plan  "}
-                  </h5>
-                  <p className="text-[#109C73] text-sm md:text-base">
-                    {moment(paymentDetails?.data?.expiration_date).diff(
-                      moment(),
-                      "days"
-                    ) ? moment(paymentDetails?.data?.expiration_date).diff(
-                      moment(),
-                      "days"
-                    ) : 36}{" "}
-                    days Remaining
-                  </p>
-                </div>
-              </div>
-              <div>
-                <h5 className="text-white font-bold text-3xl md:text-4xl">
-                  ${payementDetail?.amount ? payementDetail?.amount : 9}{" "}
-                  <span className="text-lg md:text-base text-[#109C73]">
-                    {" "}
-                    per month
-                  </span>
-                </h5>
-              </div>
-            </div>
-            <button className="custom-gradient-background font-medium text-white px-4 md:px-6 py-2 rounded-lg mt-4 md:mt-6 group-hover:bg-white group-hover:text-white">
-              Upgrade Subscription
-            </button>
-          </div>
-        </div> */}
 
         <div className="px-2">
           <h5 className="text-lg md:text-xl text-greem-c pb-1">

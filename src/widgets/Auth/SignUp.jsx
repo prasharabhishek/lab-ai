@@ -47,7 +47,7 @@ export default function SignUp() {
 
     // Validate name
     if (!values.username) {
-      newErrors.username = "username is required";
+      newErrors.username = "Username is required";
     }
 
     // Validate password

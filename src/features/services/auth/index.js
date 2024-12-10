@@ -5,7 +5,7 @@ import { toast } from "react-toastify";
 
 
 let API_URL = config.url.API_URL
-// let IMAGE_UPLOAD = config.url.IMAGE_UPLOAD
+let IMAGE_UPLOAD = config.url.IMAGE_UPLOAD
 
 
 
