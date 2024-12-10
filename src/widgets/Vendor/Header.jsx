@@ -6,6 +6,7 @@ import routes from "../../Routes";
 import { useDispatch, useSelector } from "react-redux";
 import { logoutAsync } from "../../features/actions/auth/index.js"
 import { getProfileAsync } from "../../features/actions/vendor/index.js";
+import { toast } from "react-toastify";
 
 const Header = ({ toggleSidebar }) => {
   const location = useLocation();
@@ -30,20 +31,31 @@ const Header = ({ toggleSidebar }) => {
   const handleLogout = async () => {
     try {
       const resultAction = await dispatch(logoutAsync()).unwrap();
-
+  
       // Remove token from localStorage
       localStorage.removeItem("token");
-
+  
       // Extract company name and navigate to dynamic URL
       const companyName = resultAction?.data?.companyName;
+      const message = resultAction?.message; // Get the message from the response
+  
       if (companyName) {
         navigate(`/labai/auth/sign-in/${companyName}`);
       } else {
         console.error("Company name not found in the response.");
         navigate("/labai/auth/sign-in");
       }
+  
+      // Show the toast message from the response
+      if (message) {
+        toast.success(message);  // Use the message from the response
+      } else {
+        toast.success("Logged out successfully!");  // Default message in case the response doesn't include it
+      }
+  
     } catch (error) {
       console.error("Error during logout:", error);
+      toast.error("Failed to log out. Please try again.");
     }
   };
   

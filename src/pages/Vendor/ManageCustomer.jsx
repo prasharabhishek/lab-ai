@@ -210,9 +210,13 @@ const ManageCustomer = () => {
         })
         .catch((error) => {
           console.error("Error adding user:", error.message);
+          handleOpenModel(); // Close the modal on error
+        })
+        .finally(() => {
+          setSubmit(false); // Reset the submit flag
         });
 
-      setSubmit(false);
+      // setSubmit(false);
     }
   }, [submit, dispatch]);
 
@@ -250,15 +254,15 @@ const ManageCustomer = () => {
 
   // const handleOpen = (value) => setSize(value);
 
-  const data = [
-    { name: "MON", uv: 2000 },
-    { name: "TUE", uv: 1000 },
-    { name: "WED", uv: 1150 },
-    { name: "THU", uv: 2000 },
-    { name: "FRI", uv: 1500 },
-    { name: "SAT", uv: 3000 },
-    { name: "SUN", uv: 2000 },
-  ];
+  // const data = [
+  //   { name: "MON", uv: 2000 },
+  //   { name: "TUE", uv: 1000 },
+  //   { name: "WED", uv: 1150 },
+  //   { name: "THU", uv: 2000 },
+  //   { name: "FRI", uv: 1500 },
+  //   { name: "SAT", uv: 3000 },
+  //   { name: "SUN", uv: 2000 },
+  // ];
 
   const resetForm = () => {
     setValues({

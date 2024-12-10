@@ -3,8 +3,9 @@ import axios from "axios";
 import { config } from "../../../constant";
 import { toast } from "react-toastify";
 
+
 let API_URL = config.url.API_URL
-let IMAGE_UPLOAD = config.url.IMAGE_UPLOAD
+// let IMAGE_UPLOAD = config.url.IMAGE_UPLOAD
 
 
 
@@ -187,15 +188,60 @@ export const getReportedIssue = (payload) => {
 };
 
 // Report a device issue
+// export const reportDeviceIssue = (payload) => {
+//   return axios.post(`${API_URL}report-device-issue`, payload, {
+//     headers: {
+//       'ngrok-skip-browser-warning': 'true',
+//       'Content-Type': 'application/json',
+//       'token': localStorage.getItem('token'),
+//     },
+//   })
+// };
+
+
 export const reportDeviceIssue = (payload) => {
-  return axios.post(`${API_URL}report-device-issue`, payload, {
-    headers: {
-      'ngrok-skip-browser-warning': 'true',
-      'Content-Type': 'application/json',
-      'token': localStorage.getItem('token'),
-    },
+  return new Promise((resolve, reject) => {
+    axios
+      .post(`${API_URL}report-device-issue`, payload, {
+        headers: {
+          'ngrok-skip-browser-warning': 'true',
+           'Content-Type': 'application/json',
+           'token': localStorage.getItem('token'),
+        },
+      })
+      .then((response) => {
+        // Check the statusCode and show corresponding toast
+        if (response.data.statusCode === 200) {
+          toast.success(response.data.message); // Success message
+          resolve(response.data);
+        } else {
+          toast.error(response.data.message); // Any unexpected status
+          reject(response.data);
+        }
+      })
+      .catch((error) => {
+        // Handle error responses
+        if (error.response) {
+          const { data } = error.response;
+          if (data.statusCode === 400) {
+            toast.error(data.message); // Specific error message
+          } else {
+            toast.error("An unexpected error occurred"); // General error
+          }
+          reject(data);
+        } else if (error.request) {
+          toast.error("No response received from the server");
+          reject("No response received");
+        } else {
+          toast.error("An error occurred: " + error.message);
+          reject(error.message);
+        }
+      });
   });
 };
+
+
+
 
 
 // Logout user

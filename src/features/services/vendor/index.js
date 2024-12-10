@@ -108,7 +108,7 @@ export const updateProfile = (userData) => {
     axios
       .post(`${API_URL}update-profile`, userData, {
         headers: {
-          'token': localStorage.getItem('token'),
+          'ngrok-skip-browser-warning': 'true',
           'Content-Type': 'application/json',
           'token': localStorage.getItem('token'),
         },
@@ -135,7 +135,7 @@ export const changePassword = (userData) => {
     axios
       .post(`${API_URL}change-password`, userData, {
         headers: {
-          'token': localStorage.getItem('token'),
+          'ngrok-skip-browser-warning': 'true',
           'Content-Type': 'application/json',
           'token': localStorage.getItem('token'),
         },
@@ -203,7 +203,7 @@ export const getVenderHistory = () => {
         headers: {
           'ngrok-skip-browser-warning': 'true',
           'Content-Type': 'application/json',
-          token: localStorage.getItem("token"),
+          'token': localStorage.getItem('token'),
         },
       })
       .then((response) => {
@@ -237,7 +237,7 @@ export const deviceBreakdown = (payload) => {
         headers: { 
           'ngrok-skip-browser-warning': 'true',
           'Content-Type': 'application/json',
-          token: localStorage.getItem("token"),
+         'token': localStorage.getItem('token'),
         
         },
       })
@@ -266,7 +266,7 @@ export const fetchUserAnalytics = (payload) => {
         headers: { 
           'ngrok-skip-browser-warning': 'true',
           'Content-Type': 'application/json',
-          token: localStorage.getItem("token"),
+          'token': localStorage.getItem('token'),
         
         },
       })
