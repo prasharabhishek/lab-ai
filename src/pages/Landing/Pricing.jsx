@@ -4,7 +4,7 @@ import normalPain from "../../assets/normalPain.svg";
 import advancePain from "../../assets/advancePain.svg";
 import InnovationSection from "../../widgets/layouts/InnovationSection";
 import Footer from "../../widgets/layouts/Footer";
-import { loadStripe } from "@stripe/stripe-js";
+// import { loadStripe } from "@stripe/stripe-js";
 import { Elements } from "@stripe/react-stripe-js";
 import CheckoutForm from "../../widgets/layouts/CheckoutForm";
 import { Dialog } from "@material-tailwind/react";
@@ -22,9 +22,9 @@ import { useNavigate } from 'react-router-dom';
 //   "sk_test_51OOwdlSE17r0QKkUELrK8x4EPoRyucQKvMyUdV88NejslzX6neO3laADDJSwoQCR1CwiE3X6KpDKCnPCwU7aXiWS00pfgklJYb";
 // const STRIPE_PUBLISHABLE_KEY =
 //   "pk_test_51OOwdlSE17r0QKkUg0Z5G0t6hMhxFhbDIL1ALHzJ53HvmS7Vdlbbw9r18CQOjzoKylH5QJ6jufRfbirbYqxz2yWg00uR1PE7gV";
-const stripePromise = loadStripe(
-  "pk_test_51OOwdlSE17r0QKkUg0Z5G0t6hMhxFhbDIL1ALHzJ53HvmS7Vdlbbw9r18CQOjzoKylH5QJ6jufRfbirbYqxz2yWg00uR1PE7gV"
-);
+// const stripePromise = loadStripe(
+//   "pk_test_51OOwdlSE17r0QKkUg0Z5G0t6hMhxFhbDIL1ALHzJ53HvmS7Vdlbbw9r18CQOjzoKylH5QJ6jufRfbirbYqxz2yWg00uR1PE7gV"
+// );
 
 export default function Pricing() {
   const { saveTransactions } = useSelector((state) => state.auth);
@@ -37,11 +37,11 @@ export default function Pricing() {
   const [payingPrice, setPayingPrice] = useState(0);
   const [planName, setplanName] = useState("");
 
-  const handleOpen = (value, price, planName) => {
-    setPayingPrice(price);
-    setplanName(planName)
-    setSize(value);
-  };
+  // const handleOpen = (value, price, planName) => {
+  //   setPayingPrice(price);
+  //   setplanName(planName)
+  //   setSize(value);
+  // };
 
   const handleMouseEnter = (index) => {
     setIsHovered(index);
@@ -281,12 +281,12 @@ export default function Pricing() {
   );
 
 
-  useEffect(() => {
-    if (Object.keys(saveTransactions).length > 0) {
-      console.log(saveTransactions, "saveTransactions");
-      setSize(null);
-    }
-  }, [saveTransactions]);
+  // useEffect(() => {
+  //   if (Object.keys(saveTransactions).length > 0) {
+  //     console.log(saveTransactions, "saveTransactions");
+  //     setSize(null);
+  //   }
+  // }, [saveTransactions]);
 
   return (
     <>
@@ -311,7 +311,7 @@ export default function Pricing() {
         <InnovationSection />
       </div>
 
-      <Dialog
+      {/* <Dialog
         open={
           size === "xs" ||
           size === "sm" ||
@@ -347,7 +347,7 @@ export default function Pricing() {
           )}
           <div className="grid grid-cols-2 divide-y divide-[#E5E5EF]"></div>
         </div>
-      </Dialog>
+      </Dialog> */}
 
       <Footer />
     </>

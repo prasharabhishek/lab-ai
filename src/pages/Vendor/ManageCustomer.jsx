@@ -427,10 +427,11 @@ const ManageCustomer = () => {
                     <td className="px-2 md:px-4 py-2">{user.email}</td>
                     <td className="px-2 md:px-4 py-2">{user.phone_number}</td>
                     <td className="px-2 md:px-4 py-2">{user.device_name}</td>
-                    <td className="px-2 md:px-4 py-2">
+                    <td className="px-2 md:px-4 py-2">{user.deviceToken}</td>
+                    {/* <td className="px-2 md:px-4 py-2">
                       {user.deviceToken.slice(0, 4)}....
                       {user.deviceToken.slice(-4)}
-                    </td>
+                    </td> */}
                     <td className="px-2 md:px-4 py-2">{user.report_issue}</td>
                     <td className="px-2 md:px-4 py-2">
                       <span
@@ -447,8 +448,7 @@ const ManageCustomer = () => {
           </table>
         </div>
 
-
-
+        {/* 
         <Dialog
           open={
             size === "xs" ||
@@ -558,9 +558,123 @@ const ManageCustomer = () => {
 
             </div>
           )}
+        </Dialog> */}
+
+
+        <Dialog
+          open={["xs", "sm", "md", "lg", "xl", "xxl"].includes(size)}
+          size={size || "md"}
+          handler={() => setSize(null)}
+          className="flex items-center justify-center"
+        >
+          {selectedReport && (
+            <div
+              className="w-full max-w-[95vw] md:max-w-3/4 lg:max-w-2/3 bg-white rounded-lg shadow-lg p-5"
+            >
+              <div className="flex justify-between border-b-2 border-[#E5E5EF] pb-2">
+                <h5 className="text-greem-c text-2xl font-bold">View Report</h5>
+                <span
+                  className="cursor-pointer"
+                  onClick={() => setSize(null)}
+                >
+                  {crossIcon}
+                </span>
+              </div>
+
+              {/* User Details */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 text-left mt-4 border-b-2 pb-2 gap-4">
+                <div>
+                  <h5 className="text-[#2C2C2C] font-light text-sm">Name</h5>
+                  <p className="text-[#2C2C2C] font-medium text-base">
+                    {selectedReport.userDetails.name}
+                  </p>
+                </div>
+                <div>
+                  <h5 className="text-[#2C2C2C] font-light text-sm">Email</h5>
+                  <p className="text-[#2C2C2C] font-medium text-base">
+                    {selectedReport.userDetails.email}
+                  </p>
+                </div>
+                <div>
+                  <h5 className="text-[#2C2C2C] font-light text-sm">Phone Number</h5>
+                  <p className="text-[#2C2C2C] font-medium text-base">
+                    {selectedReport.userDetails.phone_number}
+                  </p>
+                </div>
+                <div>
+                  <h5 className="text-[#2C2C2C] font-light text-sm">Device Name</h5>
+                  <p className="text-[#2C2C2C] font-medium text-base">
+                    {selectedReport.userDetails.device_name}
+                  </p>
+                </div>
+              </div>
+
+              {/* Device Data */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 divide-y divide-[#E5E5EF] mt-4 overflow-y-auto h-[20rem]">
+                {selectedReport.deviceData &&
+                  Object.entries(selectedReport.deviceData).map(([key, value], index) => {
+                    if (
+                      ["created_at", "user_id", "id", "deviceName"].includes(key)
+                    ) {
+                      return null;
+                    }
+                    return (
+                      <div key={index} className="flex items-center justify-between p-2">
+                        <span className="text-base text-[#2C2C2C] font-normal">
+                          {key.replace(/_/g, " ")}
+                        </span>
+                        <div className="flex items-center">
+                          <span className="mx-1">
+                            {/* Check Icon */}
+                            <svg
+                              width="18"
+                              height="19"
+                              viewBox="0 0 18 19"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                fillRule="evenodd"
+                                clipRule="evenodd"
+                                d="M9 1C13.9697 1 18 5.03031 18 10C18 14.9697 13.9697 19 9 19C4.03031 19 0 14.9697 0 10C0 5.03031 4.03031 1 9 1ZM7.13104 12.9233L4.92762 10.718C4.55223 10.3424 4.55215 9.7299 4.92762 9.35437C5.30316 8.9789 5.91839 8.98126 6.2912 9.35437L7.8446 10.909L11.7089 7.04465C12.0845 6.66911 12.6971 6.66911 13.0725 7.04465C13.4481 7.42012 13.4475 8.03323 13.0725 8.40824L8.5253 12.9555C8.15029 13.3305 7.53717 13.331 7.16171 12.9555C7.15116 12.9449 7.14098 12.9342 7.13104 12.9233Z"
+                                fill={value === "1" ? "#00BA00" : "#554A4A33"}
+                              />
+                            </svg>
+                          </span>
+                          <span className="mx-1">
+                            {/* Cross Icon */}
+                            <svg
+                              width="18"
+                              height="19"
+                              viewBox="0 0 18 19"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                d="M9 1C4.0372 1 0 5.0372 0 10C0 14.9628 4.0372 19 9 19C13.9628 19 18 14.9628 18 10C18 5.0372 13.9628 1 9 1Z"
+                                fill={value === "0" ? "#F44336" : "#554A4A33"}
+                              />
+                              <path
+                                d="M12.7822 12.732C13.0726 13.0225 13.0726 13.4919 12.7822 13.7824C12.6374 13.9272 12.4473 14 12.257 14C12.0669 14 11.8767 13.9272 11.7319 13.7824L9.5 11.5503L7.2681 13.7824C7.12326 13.9272 6.93313 14 6.743 14C6.55274 14 6.36261 13.9272 6.21777 13.7824C5.92741 13.4919 5.92741 13.0225 6.21777 12.732L8.44981 10.5001L6.21777 8.26813C5.92741 7.97763 5.92741 7.50828 6.21777 7.21778C6.50827 6.92741 6.9776 6.92741 7.2681 7.21778L9.5 9.44987L11.7319 7.21778C12.0224 6.92741 12.4917 6.92741 12.7822 7.21778C13.0726 7.50828 13.0726 7.97763 12.7822 8.26813L10.5502 10.5001L12.7822 12.732Z"
+                                fill="#FAFAFA"
+                              />
+                            </svg>
+                          </span>
+                          {value !== "0" && value !== "1" && (
+                            <span className="text-red-500 font-semibold">
+                              <BsHourglass />
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+              </div>
+            </div>
+          )}
         </Dialog>
 
-        
+
 
       </div>
 

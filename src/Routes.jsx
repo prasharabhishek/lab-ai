@@ -19,6 +19,7 @@ import SignIn from "./widgets/Auth/SignIn";
 import UserSubscription from "./pages/Vendor/UserSubscription";
 import UserApiKeys from "./pages/Vendor/UserApiKeys";
 import ProtectedRoute from '../src/components/ProtectedRoute.jsx';
+import PublicRoute from "../src/components/PublicRoute.jsx";
 import Profile from "./pages/Vendor/Profile";
 import ForgotPassword from "./widgets/Auth/ForgotPassword.jsx";
 import ResetPassword from "./widgets/Auth/ResetPassword.jsx";
@@ -38,20 +39,30 @@ const routes = [
         icon: <ServerStackIcon {...icon} />,
         name: "landing",
         path: "/",
+        // element: (
+        //   <>
+        //     <Landing />
+        //   </>
+        // ),
         element: (
-          <>
+          <PublicRoute>
             <Landing />
-          </>
+          </PublicRoute>
         ),
       },
       {
         icon: <ServerStackIcon {...icon} />,
         name: "Pricing",
         path: "/pricing",
+        // element: (
+        //   <Elements stripe={stripePromise}>
+        //     <Pricing />
+        //   </Elements>
+        // ),
         element: (
-          <Elements stripe={stripePromise}>
-            <Pricing />
-          </Elements>
+          <PublicRoute>
+              <Pricing />
+          </PublicRoute>
         ),
       },
 
@@ -60,10 +71,17 @@ const routes = [
         icon: <ServerStackIcon {...icon} />,
         name: "Purchaseplan",
         path: "/purchaseplan",
+        // element: (
+        //   <Elements stripe={stripePromise}>
+        //     <Purchaseplan />
+        //   </Elements>
+        // ),
         element: (
-          <Elements stripe={stripePromise}>
-            <Purchaseplan />
-          </Elements>
+          <PublicRoute>
+            <Elements stripe={stripePromise}>
+              <Purchaseplan />
+            </Elements>
+          </PublicRoute>
         ),
       },
 
@@ -73,20 +91,30 @@ const routes = [
         icon: <ServerStackIcon {...icon} />,
         name: "Contactus",
         path: "/contactus",
+        // element: (
+        //   <>
+        //     <Contactus />
+        //   </>
+        // ),
         element: (
-          <>
+          <PublicRoute>
             <Contactus />
-          </>
+          </PublicRoute>
         ),
       },
       {
         icon: <ServerStackIcon {...icon} />,
-        name: "Contactus",
+        name: "Try",
         path: "/try",
+        // element: (
+        //   <>
+        //     <TryNow />
+        //   </>
+        // ),
         element: (
-          <>
+          <PublicRoute>
             <TryNow />
-          </>
+          </PublicRoute>
         ),
       },
     ],
@@ -146,22 +174,6 @@ const routes = [
           </ProtectedRoute>
         ),
       },
-      {
-        icon: <ServerStackIcon {...icon} />,
-        name: "report",
-        path: "/profile",
-        element: <Profile />,
-      },
-      {
-        icon: <ServerStackIcon {...icon} />,
-        name: "report",
-        path: "/profile",
-        element: (
-          <ProtectedRoute>
-            <Profile />
-          </ProtectedRoute>
-        ),
-      },
     ],
   },
   {
@@ -172,19 +184,34 @@ const routes = [
         icon: <ServerStackIcon {...icon} />,
         name: "Sign In",
         path: "/sign-in/:name",
-        element: <SignIn />,
+        // element: <SignIn />,
+        element: (
+          <PublicRoute>
+            <SignIn />
+          </PublicRoute>
+        ),
       },
       {
         icon: <ServerStackIcon {...icon} />,
         name: "Sign Up",
         path: "/sign-up",
-        element: <SignUp />,
+        // element: <SignUp />,
+        element: (
+          <PublicRoute>
+            <SignUp />
+          </PublicRoute>
+        ),
       },
       {
         icon: <ServerStackIcon {...icon} />,
         name: "Forgot password",
         path: "/forgot-password",
-        element: <ForgotPassword />,
+        // element: <ForgotPassword />,
+        element: (
+          <PublicRoute>
+            <ForgotPassword />
+          </PublicRoute>
+        ),
       },
       {
         icon: <ServerStackIcon {...icon} />,

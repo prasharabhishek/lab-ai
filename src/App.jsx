@@ -6,13 +6,15 @@ import Dashboard from "./layouts/Dashboard.jsx";
 import { Routes, Route, Navigate } from "react-router-dom";
 import VendorLayout from './layouts/vendorLayout.jsx';
 import Auth from './layouts/Auth.jsx';
-import ProtectedRoute from './components/ProtectedRoute'; // Import the ProtectedRoute component
+import PageNotFound from "./pages/PageNotFound.jsx"
+import ProtectedRoute from './components/ProtectedRoute.jsx'; // Import the ProtectedRoute component
 
 function App() {
-  const [count, setCount] = useState(0);
+  // const [count, setCount] = useState(0);
 
   return (
     <Routes>
+
       {/* Public Route */}
       <Route path="labai/*" element={<Dashboard />} />
 
@@ -20,14 +22,18 @@ function App() {
       <Route path="labai/auth/*" element={<Auth />} />
 
       {/* Protected Vendor Routes */}
-      <Route 
-        path="labai/vendor/*" 
+      <Route
+        path="labai/vendor/*"
         element={
           <ProtectedRoute>
             <VendorLayout />
           </ProtectedRoute>
-        } 
+        }
       />
+
+      {/* Catch-all route */}
+      <Route path="*" element={<PageNotFound />} />
+
     </Routes>
   );
 }

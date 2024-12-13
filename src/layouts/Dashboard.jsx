@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router-dom";
+import PageNotFound from "../pages/PageNotFound.jsx";
 
 import routes from "../Routes.jsx";
 import Header from "../widgets/layouts/Header.jsx";
@@ -13,6 +14,12 @@ export function Dashboard() {
             <Route key={path} path={path} element={element} />
           ))
       )}
+
+            {/* Catch-all route */}
+            <Route path="*" element={<PageNotFound />} />
+
+
+
     </Routes>
   );
 }
