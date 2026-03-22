@@ -11,7 +11,7 @@ const dev = {
          API_URL: `https://garfish-select-formerly.ngrok-free.app/`,
         // API_URL:`http://10.8.23.59:6969/`,
 
-        IMAGE_UPLOAD : `https://garfish-select-formerly.ngrok-free.app/`
+        // IMAGE_UPLOAD : `https://garfish-select-formerly.ngrok-free.app/`
 
         // IMAGE_UPLOAD : `http://10.8.23.59:6969/`
 
