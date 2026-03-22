@@ -21,9 +21,7 @@ import { clearloginState } from "../../features/reducers/auth";
 //   "sk_test_51OOwdlSE17r0QKkUELrK8x4EPoRyucQKvMyUdV88NejslzX6neO3laADDJSwoQCR1CwiE3X6KpDKCnPCwU7aXiWS00pfgklJYb";
 // const STRIPE_PUBLISHABLE_KEY =
 //   "pk_test_51OOwdlSE17r0QKkUg0Z5G0t6hMhxFhbDIL1ALHzJ53HvmS7Vdlbbw9r18CQOjzoKylH5QJ6jufRfbirbYqxz2yWg00uR1PE7gV";
-const stripePromise = loadStripe(
-  "pk_test_51OOwdlSE17r0QKkUg0Z5G0t6hMhxFhbDIL1ALHzJ53HvmS7Vdlbbw9r18CQOjzoKylH5QJ6jufRfbirbYqxz2yWg00uR1PE7gV"
-);
+const stripePromise = loadStripe(process.env.STRIPE_SECRET_KEY);
 
 export default function Pricing() {
   const dispatch =  useDispatch()
